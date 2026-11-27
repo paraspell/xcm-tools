@@ -50,12 +50,28 @@ export const parseCustomConfig = (text: string): TCustomConfigFile => {
 
   const { customChains, customAssets } = parsed;
 
-  if (customChains !== undefined && !isRecord(customChains)) {
-    throw new Error('"customChains" must be an object.');
+  if (customChains !== undefined) {
+    if (!isRecord(customChains)) throw new Error('"customChains" must be an object.');
+    for (const [key, val] of Object.entries(customChains)) {
+      if (!isRecord(val) || val === null || !isRecord((val as any).input)) {
+        throw new Error(`Invalid custom chain entry for ${key}. Must be a valid object containing an input definition.`);
+      }
+    }
   }
 
-  if (customAssets !== undefined && !isRecord(customAssets)) {
-    throw new Error('"customAssets" must be an object.');
+  if (customAssets !== undefined) {
+    if (!isRecord(customAssets)) throw new Error('"customAssets" must be an object.');
+    for (const [key, val] of Object.entries(customAssets)) {
+      if (!Array.isArray(val)) {
+        throw new Error(`Invalid custom assets entry for ${key}. Must be an array of assets.`);
+      }
+      for (const asset of val) {
+        if (!isRecord(asset) || asset === null) throw new Error(`Invalid asset object in ${key}.`);
+        if (typeof asset.decimals !== 'number' && (typeof asset.decimals !== 'string' || !/^\d+$/.test(asset.decimals))) {
+          throw new Error(`Invalid decimals for asset in ${key}. Must be a non-negative integer.`);
+        }
+      }
+    }
   }
 
   if (customChains === undefined && customAssets === undefined) {
