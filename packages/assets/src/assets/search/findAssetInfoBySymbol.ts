@@ -142,6 +142,7 @@ export const findAssetInfoBySymbol = <TCustomChain extends string = never>(
       nativeAssetsMatches = findBestMatches(nativeAssets, symbol)
 
       if (nativeAssetsMatches.length > 0 || otherAssetsMatches.length > 0) {
+        throwIfDuplicate(symbol, nativeAssetsMatches, otherAssetsMatches)
         return pickAny(nativeAssetsMatches, otherAssetsMatches)
       }
 

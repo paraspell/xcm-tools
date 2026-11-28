@@ -3,6 +3,7 @@
 import type { TLocation } from '@paraspell/sdk-common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { DuplicateAssetError } from '../../errors'
 import type { TAssetInfo } from '../../types'
 import { getNativeAssetsImpl, getOtherAssetsImpl } from '../assets'
 import { Foreign, ForeignAbstract, Native } from '../assetSelectors'
@@ -245,7 +246,7 @@ describe('findAssetInfo', () => {
     expect(asset).toHaveProperty('assetId')
   })
 
-  it('Should find asset ending with .e on AssetHubPolkadot ', () => {
+  it('Should throw when multiple foreign assets match a plain .e symbol', () => {
     vi.mocked(getOtherAssetsImpl).mockReturnValue([
       {
         ...ztgAsset,
@@ -258,9 +259,41 @@ describe('findAssetInfo', () => {
         symbol: 'WTH.e'
       }
     ])
+    expect(() => findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })).toThrow(
+      DuplicateAssetError
+    )
+  })
+
+  it('Should throw when a native and a foreign asset match a plain .e symbol', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([
+      {
+        ...ztgAsset,
+        assetId: '1',
+        symbol: 'WTH.e'
+      }
+    ])
+    vi.mocked(getNativeAssetsImpl).mockReturnValue([
+      {
+        ...ztgAsset,
+        symbol: 'WTH.e',
+        isNative: true
+      }
+    ])
+    expect(() => findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })).toThrow(
+      DuplicateAssetError
+    )
+  })
+
+  it('Should find a single foreign asset matching a plain .e symbol', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([
+      {
+        ...ztgAsset,
+        assetId: '1',
+        symbol: 'WTH.e'
+      }
+    ])
     const asset = findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })
-    expect(asset).toHaveProperty('symbol')
-    expect(asset).toHaveProperty('assetId')
+    expect(asset).toHaveProperty('assetId', '1')
   })
 
   it('should not find asset with xc prefix on Astar becuase of duplicates', () => {
