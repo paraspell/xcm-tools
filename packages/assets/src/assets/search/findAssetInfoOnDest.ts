@@ -65,14 +65,15 @@ const resolveAssetOnDest = <TCustomChain extends string = never>(
     if (match) return match
   }
 
-  // MYTH has two valid locations (native on Mythos, ERC-20 on Ethereum),
-  // so resolve by symbol for the Mythos -> Ethereum Snowbridge transfer.
   if (isSb && origin === 'Mythos' && resolvedOriginAsset.symbol === 'MYTH') {
     const match = findAssetInfoImpl(destination, { symbol: 'MYTH' }, null, ctx)
     if (match) return match
   }
 
-  return findAssetInfoImpl(destination, { location: resolvedOriginAsset.location }, null, ctx)
+  const foreignMatch = findAssetInfoImpl(destination, { location: resolvedOriginAsset.location }, null, ctx)
+  if (foreignMatch) return foreignMatch;
+
+  return null;
 }
 
 export const findAssetInfoOnDestImpl = <TCustomChain extends string = never>(
@@ -106,21 +107,12 @@ export const findAssetOnDestOrThrowImpl = <TCustomChain extends string = never>(
   origin: TChain | TCustomChain,
   destination: TChain | TCustomChain,
   currency: TCurrencyInput,
+  originAsset?: TAssetInfo | null,
   ctx?: TCustomCtx
 ): TAssetInfo => {
-  const asset = findAssetInfoOnDestImpl(origin, destination, currency, null, ctx)
-
-  if (!asset) {
-    throw new InvalidCurrencyError(
-      `Asset ${JSON.stringify(currency, replaceBigInt)} not found on ${destination}`
-    )
+  const result = findAssetInfoOnDest(origin, destination, currency, originAsset)
+  if (!result) {
+    throw new InvalidCurrencyError(`Asset not found for ${currency} on ${destination}`)
   }
-
-  return asset
+  return result
 }
-
-export const findAssetOnDestOrThrow = (
-  origin: TChain,
-  destination: TChain,
-  currency: TCurrencyInput
-): TAssetInfo => findAssetOnDestOrThrowImpl(origin, destination, currency)
