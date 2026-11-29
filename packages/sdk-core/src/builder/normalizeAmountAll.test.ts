@@ -157,7 +157,14 @@ describe('normalizeAmountAll', () => {
     const result = await normalizeAmountAll(mockApi, builder, options)
 
     expect(executeWithSwap).toHaveBeenCalledWith(
-      expect.objectContaining({ api: mockApi, swapOptions }),
+      expect.objectContaining({
+        api: mockApi,
+        swapOptions,
+        currency: {
+          ...(options.currency as Record<string, unknown>),
+          amount: MIN_AMOUNT
+        }
+      }),
       expect.any(Function)
     )
     expect(getTransferableAmountInternal).not.toHaveBeenCalled()

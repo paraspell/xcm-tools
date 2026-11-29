@@ -1331,6 +1331,139 @@ describe('Builder', () => {
           })
         )
       })
+
+      it('normalizes the amount for dryRun with swapOptions', async () => {
+        const mockDryRunResult = { success: true } as TDryRunResult
+        const getTransferableAmountSpy = vi.fn().mockResolvedValue(NORMALIZED_AMOUNT)
+        const dryRunSpy = vi.fn().mockResolvedValue(mockDryRunResult)
+
+        vi.mocked(executeWithSwap).mockImplementation(async (_opts, executor) =>
+          executor({
+            getTransferableAmount: getTransferableAmountSpy,
+            dryRun: dryRunSpy
+          } as unknown as Parameters<typeof executor>[0])
+        )
+
+        const result = await Builder(mockApi)
+          .from(CHAIN)
+          .to(CHAIN_2)
+          .currency({ ...CURRENCY, amount: AMOUNT_ALL })
+          .recipient(ADDRESS)
+          .sender(SENDER_ADDRESS)
+          .swap(SWAP_OPTIONS)
+          .dryRun()
+
+        expect(result).toBe(mockDryRunResult)
+        expect(executeWithSwap).toHaveBeenNthCalledWith(
+          1,
+          expect.objectContaining({
+            currency: expect.objectContaining({ amount: MIN_AMOUNT })
+          }),
+          expect.any(Function)
+        )
+        expect(executeWithSwap).toHaveBeenNthCalledWith(
+          2,
+          expect.objectContaining({
+            currency: expect.objectContaining({ amount: NORMALIZED_AMOUNT })
+          }),
+          expect.any(Function)
+        )
+      })
+
+      it('normalizes the amount for dryRunPreview with swapOptions', async () => {
+        const mockDryRunResult = { success: true } as TDryRunResult
+        const getTransferableAmountSpy = vi.fn().mockResolvedValue(NORMALIZED_AMOUNT)
+        const dryRunPreviewSpy = vi.fn().mockResolvedValue(mockDryRunResult)
+
+        vi.mocked(executeWithSwap).mockImplementation(async (_opts, executor) =>
+          executor({
+            getTransferableAmount: getTransferableAmountSpy,
+            dryRunPreview: dryRunPreviewSpy
+          } as unknown as Parameters<typeof executor>[0])
+        )
+
+        const result = await Builder(mockApi)
+          .from(CHAIN)
+          .to(CHAIN_2)
+          .currency({ ...CURRENCY, amount: AMOUNT_ALL })
+          .recipient(ADDRESS)
+          .sender(SENDER_ADDRESS)
+          .swap(SWAP_OPTIONS)
+          .dryRunPreview({ mintFeeAssets: true })
+
+        expect(result).toBe(mockDryRunResult)
+        expect(executeWithSwap).toHaveBeenNthCalledWith(
+          2,
+          expect.objectContaining({
+            currency: expect.objectContaining({ amount: NORMALIZED_AMOUNT })
+          }),
+          expect.any(Function)
+        )
+      })
+
+      it('normalizes the amount for signAndSubmit with swapOptions', async () => {
+        vi.mocked(isSenderSigner).mockReturnValue(true)
+        const getTransferableAmountSpy = vi.fn().mockResolvedValue(NORMALIZED_AMOUNT)
+        const signAndSubmitSpy = vi.fn().mockResolvedValue(['0xswaptx'])
+        const signerSpy = vi.fn().mockReturnValue({ signAndSubmit: signAndSubmitSpy })
+
+        vi.mocked(executeWithSwap).mockImplementation(async (_opts, executor) =>
+          executor({
+            getTransferableAmount: getTransferableAmountSpy,
+            signer: signerSpy
+          } as unknown as Parameters<typeof executor>[0])
+        )
+
+        const result = await Builder(mockApi)
+          .from(CHAIN)
+          .to(CHAIN_2)
+          .currency({ ...CURRENCY, amount: AMOUNT_ALL })
+          .recipient(ADDRESS)
+          .sender('//Alice')
+          .swap(SWAP_OPTIONS)
+          .signAndSubmit()
+
+        expect(result).toBe('0xswaptx')
+        expect(executeWithSwap).toHaveBeenNthCalledWith(
+          2,
+          expect.objectContaining({
+            currency: expect.objectContaining({ amount: NORMALIZED_AMOUNT })
+          }),
+          expect.any(Function)
+        )
+      })
+
+      it('normalizes the amount for signAndSubmitAll with swapOptions', async () => {
+        vi.mocked(isSenderSigner).mockReturnValue(true)
+        const getTransferableAmountSpy = vi.fn().mockResolvedValue(NORMALIZED_AMOUNT)
+        const signAndSubmitSpy = vi.fn().mockResolvedValue(['0xswaptx1', '0xswaptx2'])
+        const signerSpy = vi.fn().mockReturnValue({ signAndSubmit: signAndSubmitSpy })
+
+        vi.mocked(executeWithSwap).mockImplementation(async (_opts, executor) =>
+          executor({
+            getTransferableAmount: getTransferableAmountSpy,
+            signer: signerSpy
+          } as unknown as Parameters<typeof executor>[0])
+        )
+
+        const result = await Builder(mockApi)
+          .from(CHAIN)
+          .to(CHAIN_2)
+          .currency({ ...CURRENCY, amount: AMOUNT_ALL })
+          .recipient(ADDRESS)
+          .sender('//Alice')
+          .swap(SWAP_OPTIONS)
+          .signAndSubmitAll()
+
+        expect(result).toEqual(['0xswaptx1', '0xswaptx2'])
+        expect(executeWithSwap).toHaveBeenNthCalledWith(
+          2,
+          expect.objectContaining({
+            currency: expect.objectContaining({ amount: NORMALIZED_AMOUNT })
+          }),
+          expect.any(Function)
+        )
+      })
     })
   })
 
