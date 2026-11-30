@@ -97,7 +97,7 @@ const EvmApproveAmountSchema = z
   .pipe(
     z.coerce
       .bigint<number | `${bigint}`>()
-      .positive({ error: 'Amount must be a positive integer' }),
+      .nonnegative({ error: 'Amount must be a non-negative integer' }),
   );
 
 export const SymbolSpecifierSchema = z.object({

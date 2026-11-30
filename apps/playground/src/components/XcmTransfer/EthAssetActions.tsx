@@ -1,6 +1,6 @@
 import { Button, Group, Text } from '@mantine/core';
 import { useCounter } from '@mantine/hooks';
-import { approveToken, getTokenBalance } from '@paraspell/evm-snowbridge';
+import { getTokenBalance } from '@paraspell/evm-snowbridge';
 import type { FC } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import type { Chain, WalletClient } from 'viem';
@@ -8,7 +8,7 @@ import { formatUnits, parseUnits } from 'viem';
 import { mainnet } from 'viem/chains';
 
 import { BALANCE_FETCH_DEBOUNCE_MS } from '../../constants';
-import { submitEvmApproveFromApi } from '../../utils';
+import { useEthTokenApproval } from '../../hooks';
 import {
   showErrorNotification,
   showLoadingNotification,
@@ -40,6 +40,7 @@ export const EthAssetActions: FC<Props> = ({
   const [allowance, setAllowance] = useState<bigint>();
   const [approving, setApproving] = useState(false);
   const [refreshToken, refreshHandlers] = useCounter();
+  const { approve } = useEthTokenApproval(symbol, useApi);
 
   const fetchAllowance = useCallback(async () => {
     const client = getEvmWalletClient(mainnet);
@@ -93,18 +94,7 @@ export const EthAssetActions: FC<Props> = ({
         `Approving ${symbol}…`,
       );
       try {
-        if (useApi) {
-          const sender = client.account?.address;
-          if (!sender) {
-            throw Error('Connected wallet has no active account');
-          }
-          await submitEvmApproveFromApi(
-            { symbol, amount: parsedAmount, sender },
-            client,
-          );
-        } else {
-          await approveToken(client, parsedAmount, symbol);
-        }
+        await approve(client, parsedAmount, allowance);
         showSuccessNotification(notifId ?? '', 'Success', `${symbol} approved`);
         refreshHandlers.increment();
       } catch (e) {

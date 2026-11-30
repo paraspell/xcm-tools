@@ -3,6 +3,7 @@ export * from './useAssetCurrencyOptions';
 export * from './useCurrencyOptions';
 export * from './useCustomAssets';
 export * from './useCustomChains';
+export * from './useEthTokenApproval';
 export * from './useEvmWallet';
 export * from './useFeeCurrencyOptions';
 export * from './useMergedCurrencyOptions';
