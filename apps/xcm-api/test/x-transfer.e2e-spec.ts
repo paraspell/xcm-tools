@@ -1463,7 +1463,7 @@ describe('X-Transfer controller (e2e)', () => {
       .to(to)
       .currency(currency)
       .sender(sender)
-      .recipient(recipient)
+      .recipient(sender)
       .transact(
         transactOptions.call,
         transactOptions.originKind,
@@ -1476,7 +1476,7 @@ describe('X-Transfer controller (e2e)', () => {
         from,
         to,
         sender,
-        recipient,
+        recipient: sender,
         currency,
         transactOptions,
       })
