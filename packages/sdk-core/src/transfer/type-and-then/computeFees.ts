@@ -68,8 +68,9 @@ export const computeAllFees = async <TApi, TRes, TSigner, TCustomChain extends s
     skipEdDeposit: true
   })
 
+  const feeAsset = context.isRelayAsset || context.options.overriddenAsset ? context.assetInfo : (context.feeAssetInfo ?? context.systemAsset)
   const hopFees = sumHopFees(result, context)
-  const destFee = result.destination.fee
+  const destFee = isAssetEqual(result.destination.asset, feeAsset) ? result.destination.fee : 0n
 
   return {
     hopFees: padValueBy(hopFees, FEE_PADDING),
