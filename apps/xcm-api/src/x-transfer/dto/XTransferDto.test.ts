@@ -49,7 +49,13 @@ describe('amount schemas', () => {
     ).toBe(500n);
   });
 
-  it.each(['0.5', '1abc', '1.2.3', 'Infinity', '1e309', '0', '-1'])(
+  it('accepts a zero EVM approval amount for allowance reset', () => {
+    expect(
+      EvmApproveDtoSchema.parse({ symbol: 'USDT', amount: '0' }).amount,
+    ).toBe(0n);
+  });
+
+  it.each(['0.5', '1abc', '1.2.3', 'Infinity', '1e309', '-1'])(
     'rejects invalid EVM approval amount %s',
     (amount) => {
       expect(
