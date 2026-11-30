@@ -370,6 +370,10 @@ export const handleSwapExecuteTransfer = async <
     extractedFees.exchangeFee = MIN_FEE
   }
 
+  if (!hasSeparateFeeAsset) {
+    validateAmount(assetFrom.amount, calculateTotalFees(chain, extractedFees))
+  }
+
   extractedFees.exchangeFee = await getExchangeFeeAtPostTradePrice(
     options,
     extractedFees,

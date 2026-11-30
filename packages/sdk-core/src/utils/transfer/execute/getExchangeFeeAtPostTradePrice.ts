@@ -51,6 +51,8 @@ export const getExchangeFeeAtPostTradePrice = async <
 
   const soldAmount = assetInfoFrom.amount - originReserveFee - exchangeFee
 
+  if (soldAmount <= 0n) return exchangeFee
+
   const [nativeForFee, nativeForSoldAmount] = await Promise.all([
     calculateMinAmountOut(exchangeFee, nativeAsset, '0'),
     calculateMinAmountOut(soldAmount, nativeAsset, '0')
