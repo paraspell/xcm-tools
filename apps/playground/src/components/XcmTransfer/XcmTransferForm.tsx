@@ -73,7 +73,9 @@ import {
   isSwapActive,
   isValidPolkadotAddress,
   resolveCurrencyAsset,
+  validateAmount,
   validateCustomEndpoint,
+  validateSlippage,
   validateTransferAddress,
 } from '../../utils';
 import { AdvancedOptions } from '../AdvancedOptions';
@@ -209,7 +211,7 @@ const XcmTransferFormContent: FC<Props> = ({
           // Skip validation when MAX is selected for this currency
           const index = Number(path.split('.')[1]);
           if (values.currencies?.[index]?.isMax) return null;
-          return Number(value) > 0 ? null : 'Amount must be greater than 0';
+          return validateAmount(value);
         },
       },
       feeAsset(value, values) {
@@ -227,6 +229,7 @@ const XcmTransferFormContent: FC<Props> = ({
               : null;
           },
         },
+        slippage: validateSlippage,
       },
       ahAddress: (value) => {
         if (value.length === 0) return null;
