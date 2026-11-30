@@ -1,4 +1,4 @@
-import { isAssetEqual, type TAssetWithFee } from '@paraspell/assets'
+import { isAssetEqual, type TAssetInfo, type TAssetWithFee } from '@paraspell/assets'
 import { Version } from '@paraspell/sdk-common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -202,5 +202,31 @@ describe('computeAllFees', () => {
 
     expect(isAssetEqual).toHaveBeenCalledWith(feeAssetInfo, feeAssetInfo)
     expect(result).toEqual({ hopFees: 10n, destFee: 5n })
+  })
+
+  it('ignores the destination fee when it is denominated in a different asset', async () => {
+    const nativeAssetInfo = {
+      symbol: 'ACA',
+      decimals: 12,
+      existentialDeposit: '10000000000',
+      location: { parents: 1, interior: { X1: { Parachain: 2000 } } } as TAssetInfo['location']
+    }
+
+    const feeDetail: TXcmFeeDetail = { fee: 0n, feeType: 'dryRun', asset: context.assetInfo }
+
+    vi.mocked(getXcmFeeInternal).mockResolvedValue({
+      success: true,
+      origin: feeDetail,
+      destination: { ...feeDetail, fee: 5n, asset: nativeAssetInfo },
+      hops: [{ chain: 'AssetHubPolkadot', result: { ...feeDetail, fee: 10n } }]
+    })
+
+    // hop fee matches the fee asset, destination fee is native-denominated
+    vi.mocked(isAssetEqual).mockReturnValueOnce(true).mockReturnValueOnce(false)
+
+    const result = await computeAllFees({ ...context, systemAsset: context.assetInfo }, buildTx)
+
+    expect(result).toEqual({ hopFees: 10n, destFee: 0n })
+    expect(isAssetEqual).toHaveBeenLastCalledWith(nativeAssetInfo, context.assetInfo)
   })
 })

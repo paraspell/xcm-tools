@@ -1,4 +1,4 @@
-import { isAssetEqual } from '@paraspell/assets'
+import { isAssetEqual, type TAssetInfo } from '@paraspell/assets'
 
 import { ScenarioNotSupportedError } from '../../errors'
 import type {
@@ -12,22 +12,23 @@ import { getXcmFeeInternal } from '../fees'
 
 export const FEE_PADDING = 30
 
+const resolveFeeAsset = <TApi, TRes, TSigner, TCustomChain extends string = never>({
+  assetInfo,
+  feeAssetInfo,
+  isRelayAsset,
+  systemAsset,
+  options: { overriddenAsset }
+}: TTypeAndThenCallContext<TApi, TRes, TSigner, TCustomChain>) =>
+  isRelayAsset || overriddenAsset ? assetInfo : (feeAssetInfo ?? systemAsset)
+
 const sumHopFees = <TApi, TRes, TSigner, TCustomChain extends string = never>(
   result: TGetXcmFeeResult<false, TCustomChain>,
-  {
-    assetInfo,
-    feeAssetInfo,
-    isRelayAsset,
-    systemAsset,
-    options: { overriddenAsset }
-  }: TTypeAndThenCallContext<TApi, TRes, TSigner, TCustomChain>
-): bigint => {
-  const feeAsset = isRelayAsset || overriddenAsset ? assetInfo : (feeAssetInfo ?? systemAsset)
-  return result.hops.reduce((acc, hop) => {
+  feeAsset: TAssetInfo
+): bigint =>
+  result.hops.reduce((acc, hop) => {
     // only add if asset is equal
     return isAssetEqual(hop.result.asset, feeAsset) ? acc + hop.result.fee : acc
   }, 0n)
-}
 
 export const computeAllFees = async <TApi, TRes, TSigner, TCustomChain extends string = never>(
   context: TTypeAndThenCallContext<TApi, TRes, TSigner, TCustomChain>,
@@ -68,8 +69,13 @@ export const computeAllFees = async <TApi, TRes, TSigner, TCustomChain extends s
     skipEdDeposit: true
   })
 
-  const hopFees = sumHopFees(result, context)
-  const destFee = result.destination.fee
+  const feeAsset = resolveFeeAsset(context)
+  const hopFees = sumHopFees(result, feeAsset)
+
+  // The destination fee is not guaranteed to be denominated in the fee asset:
+  // the getXcmFee fallback branches force it to the destination native asset.
+  // Adding it to hopFees would spend mixed-denomination units as fee-asset units.
+  const destFee = isAssetEqual(result.destination.asset, feeAsset) ? result.destination.fee : 0n
 
   return {
     hopFees: padValueBy(hopFees, FEE_PADDING),
