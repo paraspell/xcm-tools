@@ -3,6 +3,7 @@
 import type { TLocation } from '@paraspell/sdk-common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { DuplicateAssetError } from '../../errors'
 import type { TAssetInfo } from '../../types'
 import { getNativeAssetsImpl, getOtherAssetsImpl } from '../assets'
 import { Foreign, ForeignAbstract, Native } from '../assetSelectors'
@@ -227,6 +228,33 @@ describe('findAssetInfo', () => {
     const asset = findAssetInfo('Ethereum', { symbol: Foreign('WETH') }, 'Ethereum')
     expect(asset).toHaveProperty('symbol')
     expect(asset).toHaveProperty('assetId')
+  })
+
+  it('should throw when multiple Ethereum assets share the symbol and destination is Ethereum', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wethAsset, { ...wethAsset, assetId: '4' }])
+    expect(() => findAssetInfo('Ethereum', { symbol: 'WETH' }, 'Ethereum')).toThrow(
+      DuplicateAssetError
+    )
+    expect(() => findAssetInfo('Ethereum', { symbol: Foreign('WETH') }, 'Ethereum')).toThrow(
+      DuplicateAssetError
+    )
+  })
+
+  it('should throw when multiple Ethereum assets match a symbol with .e suffix', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wethAsset, { ...wethAsset, assetId: '4' }])
+    expect(() => findAssetInfo('Ethereum', { symbol: 'WETH.e' })).toThrow(DuplicateAssetError)
+    expect(() => findAssetInfo('Ethereum', { symbol: Foreign('WETH.e') })).toThrow(
+      DuplicateAssetError
+    )
+  })
+
+  it('should keep symbol case when stripping .e suffix for Ethereum destination', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([
+      { ...wethAsset, symbol: 'tBTC', assetId: '4' },
+      { ...wethAsset, symbol: 'TBTC', assetId: '5' }
+    ])
+    const asset = findAssetInfo('AssetHubPolkadot', { symbol: 'tBTC.e' }, 'Ethereum')
+    expect(asset?.assetId).toBe('4')
   })
 
   it('Should find asset ending with .e on AssetHubPolkadot with duplicates', () => {

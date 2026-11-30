@@ -10,6 +10,13 @@ const removePrefix = (symbol: string) => symbol.slice(2)
 
 const removeSuffix = (symbol: string) => symbol.slice(0, -2)
 
+const pickOtherOrThrow = (input: string, otherMatches: TAssetInfo[]): TAssetInfo | undefined => {
+  if (otherMatches.length > 1) {
+    throwDuplicateAssetError(input, [], otherMatches)
+  }
+  return otherMatches[0]
+}
+
 const findEthAssetBySymbol = (
   symbol: string,
   otherAssets: TAssetInfo[]
@@ -21,7 +28,7 @@ const findEthAssetBySymbol = (
       }
     })
   )
-  return findBestMatches(ethCompatibleAssets, symbol)[0]
+  return pickOtherOrThrow(symbol, findBestMatches(ethCompatibleAssets, symbol))
 }
 
 const findEthMatch = (symbol: string, otherAssets: TAssetInfo[]): TAssetInfo | undefined => {
@@ -30,20 +37,13 @@ const findEthMatch = (symbol: string, otherAssets: TAssetInfo[]): TAssetInfo | u
 
   const altSymbol = symbol.toLowerCase().endsWith('.e') ? removeSuffix(symbol) : `${symbol}.e`
 
-  return findEthAssetBySymbol(altSymbol.toLowerCase(), otherAssets)
+  return findEthAssetBySymbol(altSymbol, otherAssets)
 }
 
 const findWithXcVariant = (items: TAssetInfo[], value: string): TAssetInfo[] => {
   const lower = value.toLowerCase()
   const candidate = lower.startsWith('xc') ? removePrefix(value) : `xc${value}`
   return findBestMatches(items, candidate)
-}
-
-const pickOtherOrThrow = (input: string, otherMatches: TAssetInfo[]): TAssetInfo | undefined => {
-  if (otherMatches.length > 1) {
-    throwDuplicateAssetError(input, [], otherMatches)
-  }
-  return otherMatches[0]
 }
 
 const pickAny = (native: TAssetInfo[], other: TAssetInfo[]) => {
