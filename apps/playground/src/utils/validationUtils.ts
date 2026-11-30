@@ -65,6 +65,21 @@ export const validateLocation = (value: string) => {
   return result.success ? null : z.prettifyError(result.error);
 };
 
+export const validateAmount = (value: string) => {
+  if (value.trim() === '') return 'Amount is required';
+  const amount = Number(value);
+  if (Number.isNaN(amount)) return 'Amount must be a valid number';
+  return amount > 0 ? null : 'Amount must be greater than 0';
+};
+
+export const validateSlippage = (value: string) => {
+  if (value.trim() === '') return null;
+  const slippage = Number(value);
+  if (Number.isNaN(slippage)) return 'Slippage must be a valid number';
+  if (slippage < 0) return 'Slippage must be at least 0';
+  return slippage > 100 ? 'Slippage must be 100 or less' : null;
+};
+
 export const CustomEndpointSchema = z.object({
   chain: z.enum(CHAINS),
   endpoints: z
