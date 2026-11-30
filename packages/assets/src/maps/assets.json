@@ -10362,14 +10362,14 @@
   },
   "NeuroWeb": {
     "relaychainSymbol": "DOT",
-    "nativeAssetSymbol": "NEURO",
+    "nativeAssetSymbol": "OTP",
     "isEVM": false,
     "ss58Prefix": 101,
     "supportsDryRunApi": true,
     "supportsXcmPaymentApi": true,
     "assets": [
       {
-        "symbol": "NEURO",
+        "symbol": "OTP",
         "isNative": true,
         "decimals": 12,
         "existentialDeposit": "100000000000",
