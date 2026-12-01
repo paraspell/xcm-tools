@@ -3,14 +3,17 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import {
-  getNativeAssetSymbol,
-  type TSubstrateChain,
-} from "@paraspell/sdk-core";
+import type { PolkadotApi, TSubstrateChain } from "@paraspell/sdk-core";
 
 import { getLocationTokenId } from "./getLocationTokenId";
 
-export const computeOriginFee = (
+export const computeOriginFee = <
+  TApi,
+  TRes,
+  TSigner,
+  TCustomChain extends string = never,
+>(
+  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
   dryRun: any,
   chain: TSubstrateChain,
   executionFee: bigint,
@@ -28,14 +31,14 @@ export const computeOriginFee = (
       for (const feeItem of e.palletEvent.data.fees) {
         if (feeItem.fun.type === "NonFungible") continue;
         const plancks = feeItem.fun.value;
-        const tokenSymbol = getLocationTokenId(feeItem.id, chain);
+        const tokenSymbol = getLocationTokenId(api, feeItem.id, chain);
         if (!tokenSymbol || !plancks) continue;
         deliveryFees.push({ plancks, tokenSymbol });
       }
     }
   }
 
-  const nativeAssetSymbol = getNativeAssetSymbol(chain);
+  const nativeAssetSymbol = api.getNativeAssetSymbol(chain);
   const totalDeliveryFees = deliveryFees
     .filter((df) => df.tokenSymbol === nativeAssetSymbol)
     .reduce((acc, df) => acc + df.plancks, 0n);

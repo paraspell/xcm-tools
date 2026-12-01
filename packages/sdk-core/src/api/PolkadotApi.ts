@@ -20,7 +20,7 @@ import {
   normalizeCustomAssets
 } from '@paraspell/assets'
 import type { TPallet, TPalletEntry } from '@paraspell/pallets'
-import { getXcmPalletImpl, hasPalletImpl } from '@paraspell/pallets'
+import { getSupportedPalletsDetailsImpl, getXcmPalletImpl, hasPalletImpl } from '@paraspell/pallets'
 import type {
   TChain,
   TLocation,
@@ -204,6 +204,10 @@ export abstract class PolkadotApi<TApi, TRes, TSigner, TCustomChain extends stri
 
   getXcmPallet(chain: TSubstrateChain | TCustomChain): TPallet {
     return getXcmPalletImpl(chain, this._customCtx)
+  }
+
+  getSupportedPalletsDetails(chain: TSubstrateChain | TCustomChain) {
+    return getSupportedPalletsDetailsImpl(chain, this._customCtx)
   }
 
   getRelayChainOf(chain: TSubstrateChain | TCustomChain): TRelaychain {

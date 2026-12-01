@@ -15,6 +15,7 @@ import {
   getPalletIndex,
   getSupportedPallets,
   getSupportedPalletsDetails,
+  getSupportedPalletsDetailsImpl,
   getXcmPallet,
   hasPallet,
   hasPalletImpl
@@ -173,6 +174,20 @@ describe('custom chain branches', () => {
 
   it('hasPalletImpl returns false for a custom chain not in ctx', () => {
     expect(hasPalletImpl<'MyCustom'>('MyCustom', 'PolkadotXcm')).toBe(false)
+  })
+
+  it('getSupportedPalletsDetailsImpl delegates to getSupportedPalletsDetails for built-in chains', () => {
+    expect(getSupportedPalletsDetailsImpl('Acala', ctx)).toBe(getSupportedPalletsDetails('Acala'))
+  })
+
+  it('getSupportedPalletsDetailsImpl reads supportedPallets from ctx for custom chains', () => {
+    expect(getSupportedPalletsDetailsImpl<'MyCustom'>('MyCustom', ctx)).toEqual(
+      customPallets.supportedPallets
+    )
+  })
+
+  it('getSupportedPalletsDetailsImpl returns an empty list for a custom chain not in ctx', () => {
+    expect(getSupportedPalletsDetailsImpl<'MyCustom'>('MyCustom')).toEqual([])
   })
 })
 

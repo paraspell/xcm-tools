@@ -17,7 +17,12 @@ import {
   isChainEvmImpl,
   type TChainAssetsInfo
 } from '@paraspell/assets'
-import { getXcmPalletImpl, hasPalletImpl, type TPalletEntry } from '@paraspell/pallets'
+import {
+  getSupportedPalletsDetailsImpl,
+  getXcmPalletImpl,
+  hasPalletImpl,
+  type TPalletEntry
+} from '@paraspell/pallets'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getChainProvidersImpl, getParaIdImpl } from '../chains/config'
@@ -308,6 +313,13 @@ describe('PolkadotApi', () => {
         args: [chain],
         expectedArgs: [chain, ctx],
         returnValue: 'PolkadotXcm'
+      },
+      {
+        method: 'getSupportedPalletsDetails',
+        impl: vi.mocked(getSupportedPalletsDetailsImpl),
+        args: [chain],
+        expectedArgs: [chain, ctx],
+        returnValue: [{ name: 'PolkadotXcm', index: 31 }]
       },
       {
         method: 'getRelayChainOf',

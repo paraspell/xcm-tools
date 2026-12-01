@@ -93,7 +93,8 @@ export const buildDestInfo = async <TApi, TRes, TSigner, TCustomChain extends st
   }
 
   let destXcmFeeBalance: bigint
-  const isDestFeeInNativeCurrency = destFeeDetail.asset.symbol === getNativeAssetSymbol(destination)
+  const isDestFeeInNativeCurrency =
+    destFeeDetail.asset.symbol === api.getNativeAssetSymbol(destination)
 
   if (isDestFeeInNativeCurrency) {
     const destRecipientNativeBalance = await getBalanceInternal({

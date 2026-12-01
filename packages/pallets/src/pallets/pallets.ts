@@ -5,7 +5,7 @@ import { isCustomChain } from '@paraspell/sdk-common'
 
 import { XcmPalletNotFoundError } from '../errors'
 import * as palletsMapJson from '../maps/pallets.json' with { type: 'json' }
-import type { TAssetsPallet, TPalletDetails, TPalletsCtx } from '../types'
+import type { TAssetsPallet, TPalletDetails, TPalletEntry, TPalletsCtx } from '../types'
 import { type TPallet, type TPalletJsonMap } from '../types'
 
 const palletsMap = palletsMapJson as TPalletJsonMap
@@ -29,6 +29,16 @@ export const getSupportedPallets = (chain: TSubstrateChain): TPallet[] =>
 
 export const getSupportedPalletsDetails = (chain: TSubstrateChain): TPalletDetails[] =>
   palletsMap[chain].supportedPallets
+
+export const getSupportedPalletsDetailsImpl = <TCustomChain extends string = never>(
+  chain: TSubstrateChain | TCustomChain,
+  ctx?: TPalletsCtx
+): Pick<TPalletEntry, 'name' | 'index'>[] => {
+  if (isCustomChain(chain)) {
+    return ctx?.customChainPallets?.[chain]?.supportedPallets ?? []
+  }
+  return getSupportedPalletsDetails(chain)
+}
 
 export const getPalletIndex = (chain: TSubstrateChain, pallet: TPallet): number | undefined =>
   palletsMap[chain].supportedPallets.find(p => p.name === pallet)?.index

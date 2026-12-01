@@ -329,8 +329,8 @@ describe('handleExecuteTransfer', () => {
 
     expect(getXcmWeightSpy).toHaveBeenCalledWith(mockXcm)
     expect(createExecuteCall).toHaveBeenCalledTimes(2)
-    expect(createExecuteCall).toHaveBeenNthCalledWith(1, input.chain, mockXcm, MAX_WEIGHT)
-    expect(createExecuteCall).toHaveBeenNthCalledWith(2, input.chain, mockXcm, {
+    expect(createExecuteCall).toHaveBeenNthCalledWith(1, mockApi, input.chain, mockXcm, MAX_WEIGHT)
+    expect(createExecuteCall).toHaveBeenNthCalledWith(2, mockApi, input.chain, mockXcm, {
       proofSize: 0n,
       refTime: 12000n
     })

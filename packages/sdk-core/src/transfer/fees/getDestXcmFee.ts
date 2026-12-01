@@ -115,7 +115,7 @@ export const getDestXcmFee = async <
 
   const dryRunResult = await api.getDryRunXcm({
     originLocation: addXcmVersionHeader(
-      createOriginLocation(hopChain, destination, version),
+      createOriginLocation(hopChain, destination, version, api._customCtx),
       version
     ),
     tx,

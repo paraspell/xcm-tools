@@ -418,7 +418,7 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
       if (execErr?.error) {
         const { type, value } = execErr.error;
         if (type === "Module") {
-          return resolveModuleError(chain, value as TModuleError);
+          return resolveModuleError(this, chain, value as TModuleError);
         }
         if (typeof value === "string") {
           return { reason: value };
@@ -438,7 +438,7 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
         const eventResult = erroredEvent.palletEvent.data.result;
         const err = eventResult?.err ?? eventResult?.value;
         if (err?.type === "Module") {
-          return resolveModuleError(chain, err.value as TModuleError);
+          return resolveModuleError(this, chain, err.value as TModuleError);
         }
         if (err?.type) {
           return {
@@ -570,7 +570,7 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
 
     const { partialFee: executionFee } = await this.getPaymentInfo(tx, address);
 
-    const fee = computeOriginFee(result, chain, executionFee);
+    const fee = computeOriginFee(this, result, chain, executionFee);
 
     return {
       success: true,

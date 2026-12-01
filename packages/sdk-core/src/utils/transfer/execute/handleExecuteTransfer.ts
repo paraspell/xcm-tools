@@ -104,6 +104,7 @@ export const handleExecuteTransfer = async <
     : MIN_FEE
 
   const call = createExecuteCall(
+    api,
     chain,
     await createDirectExecuteXcm({
       ...internalOptions,
@@ -158,5 +159,5 @@ export const handleExecuteTransfer = async <
 
   const weight = await api.getXcmWeight(xcm)
 
-  return createExecuteCall(chain, xcm, weight)
+  return createExecuteCall(api, chain, xcm, weight)
 }

@@ -1,16 +1,20 @@
 import {
   getJunctionValue,
-  getNativeAssetSymbol,
   getOtherAssets,
   hasJunction,
+  type PolkadotApi,
   type TLocation,
   type TSubstrateChain
 } from '@paraspell/sdk-core'
 
-export const getLocationTokenId = (location: TLocation, chain: TSubstrateChain): string | null => {
+export const getLocationTokenId = <TApi, TRes, TSigner, TCustomChain extends string = never>(
+  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
+  location: TLocation,
+  chain: TSubstrateChain
+): string | null => {
   if (location.interior === 'Here') {
     // native token
-    return getNativeAssetSymbol(chain)
+    return api.getNativeAssetSymbol(chain)
   }
 
   const foreignAssets = getOtherAssets(chain)

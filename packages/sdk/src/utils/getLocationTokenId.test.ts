@@ -1,10 +1,5 @@
-import type { TAssetInfo } from '@paraspell/sdk-core'
-import {
-  getNativeAssetSymbol,
-  getOtherAssets,
-  type TLocation,
-  type TSubstrateChain
-} from '@paraspell/sdk-core'
+import type { PolkadotApi, TAssetInfo } from '@paraspell/sdk-core'
+import { getOtherAssets, type TLocation, type TSubstrateChain } from '@paraspell/sdk-core'
 import { describe, expect, it, vi } from 'vitest'
 
 import { getLocationTokenId } from './getLocationTokenId'
@@ -13,6 +8,9 @@ vi.mock('@paraspell/sdk-core')
 
 describe('getLocationTokenId', () => {
   const mockChain: TSubstrateChain = 'Acala'
+  const api = {
+    getNativeAssetSymbol: vi.fn()
+  } as unknown as PolkadotApi<unknown, unknown, unknown>
 
   const location: TLocation = {
     parents: 1,
@@ -28,12 +26,12 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('DOT')
+    const nativeSymbolSpy = vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('DOT')
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBe('DOT')
-    expect(getNativeAssetSymbol).toHaveBeenCalledWith(mockChain)
+    expect(nativeSymbolSpy).toHaveBeenCalledWith(mockChain)
   })
 
   it('should return the asset ID of a valid foreign asset', () => {
@@ -54,7 +52,7 @@ describe('getLocationTokenId', () => {
 
     vi.mocked(getOtherAssets).mockReturnValue(foreignAssets)
 
-    const result = getLocationTokenId(locationPapi, mockChain)
+    const result = getLocationTokenId(api, locationPapi, mockChain)
 
     expect(result).toBe('123')
     expect(getOtherAssets).toHaveBeenCalledWith(mockChain)
@@ -78,7 +76,7 @@ describe('getLocationTokenId', () => {
 
     vi.mocked(getOtherAssets).mockReturnValue(foreignAssets)
 
-    const result = getLocationTokenId(locationPapi, mockChain)
+    const result = getLocationTokenId(api, locationPapi, mockChain)
 
     expect(result).toBeNull()
   })
@@ -94,7 +92,7 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBeNull()
   })
@@ -110,7 +108,7 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBeNull()
   })
@@ -126,7 +124,7 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBeNull()
   })

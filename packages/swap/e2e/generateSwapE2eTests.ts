@@ -78,7 +78,7 @@ export const generateSwapE2eTests = <TApi, TRes, TSigner>(
                 ],
               },
             },
-            amount: 500,
+            amount: 5000,
           })
           .sender(ACA_FUNDED_ADDRESS)
           .recipient('YkszY2JueDnb31wGtFiEQMSZVn9QpJyrn2rTC6tG6UFYKpg')
