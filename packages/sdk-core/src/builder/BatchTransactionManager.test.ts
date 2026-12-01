@@ -15,9 +15,10 @@ const mockApi = {
   callBatchMethod: vi.fn()
 } as unknown as PolkadotApi<unknown, unknown, unknown>
 
-const createBuilder = () =>
+const createBuilder = (maybePerformXcmFormatCheck = vi.fn()) =>
   ({
-    createTxFactory: vi.fn(() => vi.fn())
+    createTxFactory: vi.fn(() => vi.fn()),
+    maybePerformXcmFormatCheck
   }) as unknown as GeneralBuilder<
     unknown,
     unknown,
@@ -101,6 +102,31 @@ describe('BatchTransactionManager', () => {
       await manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
 
       expect(createTransferOrSwap).toHaveBeenCalled()
+    })
+
+    it('performs XCM format check for each batched transaction', async () => {
+      const formatCheck = vi.fn()
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions({ builder: createBuilder(formatCheck) }))
+      manager.addTransaction(createTransferOptions({ builder: createBuilder(formatCheck) }))
+      vi.mocked(createTransferOrSwap)
+        .mockResolvedValueOnce({ hash: 'tx1' })
+        .mockResolvedValueOnce({ hash: 'tx2' })
+
+      await manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+
+      expect(formatCheck).toHaveBeenNthCalledWith(
+        1,
+        { hash: 'tx1' },
+        expect.objectContaining({ from: 'Acala' }),
+        false
+      )
+      expect(formatCheck).toHaveBeenNthCalledWith(
+        2,
+        { hash: 'tx2' },
+        expect.objectContaining({ from: 'Acala' }),
+        false
+      )
     })
 
     it('should fail if different origins are used', async () => {
