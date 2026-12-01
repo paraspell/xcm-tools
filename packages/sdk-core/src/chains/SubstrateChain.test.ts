@@ -123,6 +123,7 @@ describe('Parachain', () => {
   const api = {
     hasMethod: vi.fn(),
     getXcmPallet: vi.fn().mockReturnValue('PolkadotXcm'),
+    isChainEvm: vi.fn().mockReturnValue(false),
     accountToHex: vi.fn(),
     createApiForChain: vi.fn(),
     deserializeExtrinsics: vi.fn((call: TSerializedExtrinsics) => call),

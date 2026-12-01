@@ -92,6 +92,7 @@ vi.mock("@paraspell/sdk-core", async (importOriginal) => ({
     .fn()
     .mockImplementation(
       (
+        _api: unknown,
         _chain: string,
         err: { type?: string; value?: { error?: { type?: string } } },
       ) => ({

@@ -1,10 +1,14 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
+import type { PolkadotApi } from '../../../api'
 import type { TSerializedExtrinsics, TWeight, TXcmVersioned } from '../../../types'
 import { createExecuteCall } from './createExecuteCall'
 
 describe('createExecuteCall', () => {
   const mockChain = 'Hydration'
+  const api = {
+    getXcmPallet: vi.fn().mockReturnValue('PolkadotXcm')
+  } as unknown as PolkadotApi<unknown, unknown, unknown>
 
   it('should return correct serialized api call with given xcm and maxWeight', () => {
     const fakeXcm = {
@@ -28,8 +32,11 @@ describe('createExecuteCall', () => {
       }
     }
 
-    const result = createExecuteCall(mockChain, fakeXcm, maxWeight)
+    const getXcmPalletSpy = vi.spyOn(api, 'getXcmPallet')
 
+    const result = createExecuteCall(api, mockChain, fakeXcm, maxWeight)
+
+    expect(getXcmPalletSpy).toHaveBeenCalledWith(mockChain)
     expect(result).toEqual(expected)
   })
 })

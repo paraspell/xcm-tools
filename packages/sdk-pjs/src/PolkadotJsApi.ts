@@ -333,7 +333,7 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
     const extractFailureReasonFromResult = (resultHuman: any, resultJson: any): TDryRunError => {
       const modErrHuman = resultHuman?.Ok?.executionResult?.Err?.error?.Module
       if (modErrHuman) {
-        return resolveModuleError(chain, modErrHuman as TModuleError)
+        return resolveModuleError(this, chain, modErrHuman as TModuleError)
       }
       const otherErrHuman = resultHuman?.Ok?.executionResult?.Err?.error?.Other
       if (otherErrHuman) {
@@ -347,7 +347,7 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
 
       const execErrJson = resultJson?.ok?.executionResult?.err?.error
       if (execErrJson?.module) {
-        return resolveModuleError(chain, execErrJson.module as TModuleError)
+        return resolveModuleError(this, chain, execErrJson.module as TModuleError)
       }
       if (execErrJson?.other) {
         return { reason: String(execErrJson.other) }
@@ -356,7 +356,7 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
       if (erroredEvent) {
         const err = erroredEvent.data?.result?.Err
         if (err?.Module) {
-          return resolveModuleError(chain, err.Module as TModuleError)
+          return resolveModuleError(this, chain, err.Module as TModuleError)
         }
         if (err) {
           return { reason: typeof err === 'string' ? err : JSON.stringify(err) }
@@ -484,7 +484,7 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
     }
 
     const { partialFee: executionFee } = await this.getPaymentInfo(tx, address)
-    const fee = computeOriginFee(resultHuman, chain, executionFee)
+    const fee = computeOriginFee(this, resultHuman, chain, executionFee)
 
     return {
       success: true,

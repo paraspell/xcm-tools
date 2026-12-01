@@ -1,18 +1,12 @@
 import type { TCurrencyInput, WithAmount } from '@paraspell/assets'
-import { isChainEvm } from '@paraspell/assets'
-import type { TChain } from '@paraspell/sdk-common'
 import { isAddress } from 'viem'
 
 import { Builder } from '../../builder'
 import type { TGetReverseTxFeeOptions } from '../../types'
 import { padFee } from '../../utils/fees'
 
-const determineAddress = <TCustomChain extends string = never>(
-  chain: TChain | TCustomChain,
-  recipient: string,
-  sender: string
-): string => {
-  if (isChainEvm(chain)) {
+const determineAddress = (isEvm: boolean, recipient: string, sender: string): string => {
+  if (isEvm) {
     return isAddress(recipient) ? recipient : sender
   }
   return isAddress(recipient) ? sender : recipient
@@ -31,8 +25,8 @@ export const getReverseTxFee = async <TApi, TRes, TSigner, TCustomChain extends 
 ) => {
   if (skipReverseFeeCalculation) return 0n
 
-  const toAddress = determineAddress(origin, recipient, sender)
-  const fromAddress = determineAddress(destination, recipient, sender)
+  const toAddress = determineAddress(api.isChainEvm(origin), recipient, sender)
+  const fromAddress = determineAddress(api.isChainEvm(destination), recipient, sender)
 
   const { tx } = await Builder(api)
     .from(destination)

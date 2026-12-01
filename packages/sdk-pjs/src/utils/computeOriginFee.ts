@@ -3,11 +3,12 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { getNativeAssetSymbol, type TSubstrateChain } from '@paraspell/sdk-core'
+import type { PolkadotApi, TSubstrateChain } from '@paraspell/sdk-core'
 
 import { getLocationTokenId } from './getLocationTokenId'
 
-export const computeOriginFee = (
+export const computeOriginFee = <TApi, TRes, TSigner, TCustomChain extends string = never>(
+  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
   dryRun: any,
   chain: TSubstrateChain,
   executionFee: bigint
@@ -23,13 +24,13 @@ export const computeOriginFee = (
       for (const feeItem of e.data.fees) {
         if (feeItem.fun.NonFungible) continue
         const plancks = BigInt(feeItem.fun.Fungible.replace(/,/g, ''))
-        const tokenSymbol = getLocationTokenId(feeItem.id, chain)
+        const tokenSymbol = getLocationTokenId(api, feeItem.id, chain)
         if (!tokenSymbol || !plancks) continue
         deliveryFees.push({ plancks, tokenSymbol })
       }
     }
   }
-  const nativeAssetSymbol = getNativeAssetSymbol(chain)
+  const nativeAssetSymbol = api.getNativeAssetSymbol(chain)
 
   // Sum the fees that match the feeToken
   const totalDeliveryFees = deliveryFees

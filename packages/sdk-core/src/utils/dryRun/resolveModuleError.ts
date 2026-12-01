@@ -1,6 +1,6 @@
-import { getSupportedPalletsDetails } from '@paraspell/pallets'
 import type { TSubstrateChain } from '@paraspell/sdk-common'
 
+import type { PolkadotApi } from '../../api'
 import { RoutingResolutionError, UnsupportedOperationError } from '../../errors'
 import type { TDryRunError } from '../../types'
 import {
@@ -10,8 +10,14 @@ import {
   XTokensError
 } from '../../types'
 
-export const resolveModuleError = (chain: TSubstrateChain, error: TModuleError): TDryRunError => {
-  const palletDetails = getSupportedPalletsDetails(chain).find(p => p.index === Number(error.index))
+export const resolveModuleError = <TApi, TRes, TSigner, TCustomChain extends string = never>(
+  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
+  chain: TSubstrateChain,
+  error: TModuleError
+): TDryRunError => {
+  const palletDetails = api
+    .getSupportedPalletsDetails(chain)
+    .find(p => p.index === Number(error.index))
 
   if (!palletDetails) {
     throw new RoutingResolutionError(`Pallet with index ${error.index} not found`)

@@ -22,7 +22,11 @@ vi.mock('../../chain', () => ({
 }))
 
 vi.mock('./createExecuteCall', () => ({
-  createExecuteCall: (xcm: any, weight: bigint) => ({ xcm, weight, call: true })
+  createExecuteCall: (_api: unknown, _chain: unknown, xcm: any, weight: bigint) => ({
+    xcm,
+    weight,
+    call: true
+  })
 }))
 
 vi.mock('./createSwapExecuteXcm', () => ({

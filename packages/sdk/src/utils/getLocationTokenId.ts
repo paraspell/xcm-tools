@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { getNativeAssetSymbol, getOtherAssets, type TSubstrateChain } from '@paraspell/sdk-core'
+import { getOtherAssets, type PolkadotApi, type TSubstrateChain } from '@paraspell/sdk-core'
 
-export const getLocationTokenId = (location: any, chain: TSubstrateChain): string | null => {
+export const getLocationTokenId = <TApi, TRes, TSigner, TCustomChain extends string = never>(
+  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
+  location: any,
+  chain: TSubstrateChain
+): string | null => {
   if (location.interior.type === 'Here') {
     // native token
-    return getNativeAssetSymbol(chain)
+    return api.getNativeAssetSymbol(chain)
   }
 
   const foreignAssets = getOtherAssets(chain)

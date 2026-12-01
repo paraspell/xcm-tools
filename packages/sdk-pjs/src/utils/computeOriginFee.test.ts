@@ -1,16 +1,16 @@
-import type { TLocation } from '@paraspell/sdk-core'
-import { getNativeAssetSymbol, type TSubstrateChain } from '@paraspell/sdk-core'
+import type { PolkadotApi, TLocation, TSubstrateChain } from '@paraspell/sdk-core'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { computeOriginFee } from './computeOriginFee'
 import { getLocationTokenId } from './getLocationTokenId'
 
-vi.mock('@paraspell/sdk-core')
-
 vi.mock('./getLocationTokenId')
 
 describe('computeOriginFee', () => {
   const mockChain: TSubstrateChain = 'Acala'
+  const api = {
+    getNativeAssetSymbol: vi.fn()
+  } as unknown as PolkadotApi<unknown, unknown, unknown>
 
   beforeEach(() => {
     vi.resetAllMocks()
@@ -43,16 +43,16 @@ describe('computeOriginFee', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('nativeSymbol')
-    vi.mocked(getLocationTokenId).mockImplementation((id: TLocation) =>
+    const nativeSymbolSpy = vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('nativeSymbol')
+    vi.mocked(getLocationTokenId).mockImplementation((_api, id: TLocation) =>
       Object.keys(id.interior)[0] === 'X1' ? 'nativeSymbol' : null
     )
 
     const executionFee = 200n
-    const result = computeOriginFee(dryRun, mockChain, executionFee)
+    const result = computeOriginFee(api, dryRun, mockChain, executionFee)
 
     expect(result).toBe(700n) // 500 (delivery fee) + 200 (execution fee)
-    expect(getNativeAssetSymbol).toHaveBeenCalledWith(mockChain)
+    expect(nativeSymbolSpy).toHaveBeenCalledWith(mockChain)
     expect(getLocationTokenId).toHaveBeenCalledTimes(2)
   })
 
@@ -76,14 +76,15 @@ describe('computeOriginFee', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('nativeSymbol')
+    vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('nativeSymbol')
     vi.mocked(getLocationTokenId).mockReturnValue(null)
 
     const executionFee = 200n
-    const result = computeOriginFee(dryRun, mockChain, executionFee)
+    const result = computeOriginFee(api, dryRun, mockChain, executionFee)
 
     expect(result).toBe(200n) // Only execution fee
     expect(getLocationTokenId).toHaveBeenCalledWith(
+      api,
       { parents: 1, interior: { X1: [{ Parachain: 1000 }] } },
       mockChain
     )
@@ -115,13 +116,13 @@ describe('computeOriginFee', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('nativeSymbol')
-    vi.mocked(getLocationTokenId).mockImplementation((id: TLocation) =>
+    vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('nativeSymbol')
+    vi.mocked(getLocationTokenId).mockImplementation((_api, id: TLocation) =>
       Object.keys(id.interior)[0] === 'X2' ? 'nativeSymbol' : null
     )
 
     const executionFee = 200n
-    const result = computeOriginFee(dryRun, mockChain, executionFee)
+    const result = computeOriginFee(api, dryRun, mockChain, executionFee)
 
     expect(result).toBe(500n) // 300 (delivery fee) + 200 (execution fee)
   })
@@ -139,13 +140,13 @@ describe('computeOriginFee', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('nativeSymbol')
+    const nativeSymbolSpy = vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('nativeSymbol')
 
     const executionFee = 0n
-    const result = computeOriginFee(dryRun, mockChain, executionFee)
+    const result = computeOriginFee(api, dryRun, mockChain, executionFee)
 
     expect(result).toBe(0n)
-    expect(getNativeAssetSymbol).toHaveBeenCalledWith(mockChain)
+    expect(nativeSymbolSpy).toHaveBeenCalledWith(mockChain)
     expect(getLocationTokenId).not.toHaveBeenCalled()
   })
 
@@ -156,10 +157,10 @@ describe('computeOriginFee', () => {
       }
     }
 
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('nativeSymbol')
+    vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('nativeSymbol')
 
     const executionFee = 300n
-    const result = computeOriginFee(dryRun, mockChain, executionFee)
+    const result = computeOriginFee(api, dryRun, mockChain, executionFee)
 
     expect(result).toBe(300n) // Only execution fee
   })

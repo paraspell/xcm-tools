@@ -1,11 +1,5 @@
-import type { TAssetInfo } from '@paraspell/sdk-core'
-import {
-  getNativeAssetSymbol,
-  getOtherAssets,
-  Parents,
-  type TLocation,
-  type TSubstrateChain
-} from '@paraspell/sdk-core'
+import type { PolkadotApi, TAssetInfo } from '@paraspell/sdk-core'
+import { getOtherAssets, Parents, type TLocation, type TSubstrateChain } from '@paraspell/sdk-core'
 import { describe, expect, it, vi } from 'vitest'
 
 import { getLocationTokenId } from './getLocationTokenId'
@@ -14,15 +8,18 @@ vi.mock('@paraspell/sdk-core', { spy: true })
 
 describe('getLocationTokenId', () => {
   const mockChain: TSubstrateChain = 'Acala'
+  const api = {
+    getNativeAssetSymbol: vi.fn()
+  } as unknown as PolkadotApi<unknown, unknown, unknown>
 
   it('should return the native asset symbol when location.interior is "Here"', () => {
     const location: TLocation = { parents: Parents.ONE, interior: 'Here' }
-    vi.mocked(getNativeAssetSymbol).mockReturnValue('DOT')
+    const nativeSymbolSpy = vi.spyOn(api, 'getNativeAssetSymbol').mockReturnValue('DOT')
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBe('DOT')
-    expect(getNativeAssetSymbol).toHaveBeenCalledWith(mockChain)
+    expect(nativeSymbolSpy).toHaveBeenCalledWith(mockChain)
   })
 
   it('should return the symbol of a valid foreign asset', () => {
@@ -40,7 +37,7 @@ describe('getLocationTokenId', () => {
 
     vi.mocked(getOtherAssets).mockReturnValue(foreignAssets)
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
 
     expect(result).toBe('USDT')
     expect(getOtherAssets).toHaveBeenCalledWith(mockChain)
@@ -61,7 +58,7 @@ describe('getLocationTokenId', () => {
 
     vi.mocked(getOtherAssets).mockReturnValue(foreignAssets)
 
-    expect(getLocationTokenId(location, mockChain)).toBe('USDT')
+    expect(getLocationTokenId(api, location, mockChain)).toBe('USDT')
   })
 
   it('should return null if foreign asset is not found', () => {
@@ -79,7 +76,7 @@ describe('getLocationTokenId', () => {
 
     vi.mocked(getOtherAssets).mockReturnValue(foreignAssets)
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
     expect(result).toBeNull()
   })
 
@@ -91,7 +88,7 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
     expect(result).toBeNull()
   })
 
@@ -103,7 +100,7 @@ describe('getLocationTokenId', () => {
       }
     }
 
-    const result = getLocationTokenId(location, mockChain)
+    const result = getLocationTokenId(api, location, mockChain)
     expect(result).toBeNull()
   })
 })
