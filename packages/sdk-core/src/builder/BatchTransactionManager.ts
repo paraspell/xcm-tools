@@ -52,6 +52,11 @@ class BatchTransactionManager<TApi, TRes, TSigner, TCustomChain extends string =
       })
     )
 
+    for (const [i, { builder }] of this.transactionOptions.entries()) {
+      const { options } = normalized[i]
+      await builder['maybePerformXcmFormatCheck'](txs[i], { ...options, from }, false)
+    }
+
     return api.callBatchMethod(txs, mode)
   }
 }
