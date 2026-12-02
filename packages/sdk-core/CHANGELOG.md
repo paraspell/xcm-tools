@@ -1,5 +1,14 @@
 # Changelog
 
+## [14.6.1](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.6.0...sdk-core-v14.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+* **sdk-core:** Fix transact validation code typo 🔧 ([fe8116a](https://github.com/paraspell/xcm-tools/commit/fe8116a9a3f92724c2063855c35e59fa3f851ce9))
+* **sdk-core:** Fix xcmFormatCheck for batch transfers 🔧 ([7b9d33c](https://github.com/paraspell/xcm-tools/commit/7b9d33c6691211d1d573dcfff8c315a65a116f04))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.5.4...sdk-core-v14.6.0) (2026-11-28)
 
 
