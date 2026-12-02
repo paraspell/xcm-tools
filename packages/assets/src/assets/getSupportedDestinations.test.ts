@@ -43,7 +43,7 @@ vi.mock('./isAdditionalSubstrateBridgeAsset', () => ({
 vi.mock('@paraspell/sdk-common', async importActual => ({
   ...(await importActual()),
   CHAINS: ['Polkadot', 'Kusama', 'Acala', 'Pendulum', 'Astar', 'AssetHubPolkadot'],
-  SUBSTRATE_CHAINS: ['Polkadot', 'BifrostPolkadot', 'Acala', 'Astar', 'Karura'],
+  SUBSTRATE_CHAINS: ['Polkadot', 'BifrostPolkadot', 'Acala', 'Astar', 'Karura', 'Curio'],
   isExternalChain: isExternalChainMock,
   isSubstrateBridge: isSubstrateBridgeMock
 }))
@@ -173,20 +173,30 @@ describe('getSupportedDestinations', () => {
     expect(getSupportedDestinations(origin, currency)).not.toContain('Kusama')
   })
 
-  it('should not return an AssetHub destination for the origin chain native asset', () => {
+  it('should return an AssetHub destination for the origin chain native asset', () => {
     vi.mocked(findAssetInfoOrThrow).mockReturnValue({ symbol: 'BNC' } as TAssetInfo)
 
-    expect(getSupportedDestinations('BifrostPolkadot', { symbol: 'BNC' })).not.toContain(
+    expect(getSupportedDestinations('BifrostPolkadot', { symbol: 'BNC' })).toContain(
       'AssetHubPolkadot'
     )
   })
 
-  it('should not return parachain destinations from an AssetHub for any chain native asset', () => {
-    vi.mocked(findAssetInfoOrThrow).mockReturnValue({ symbol: 'BNC' } as TAssetInfo)
+  it('should not return an AssetHub destination for Curio native asset', () => {
+    vi.mocked(findAssetInfoOrThrow).mockReturnValue({ symbol: 'SKUR' } as TAssetInfo)
+    vi.mocked(findNativeAssetInfoOrThrow).mockImplementation(
+      chain =>
+        ({ symbol: chain === 'Curio' ? 'SKUR' : (nativeSymbols[chain] ?? chain) }) as TAssetInfo
+    )
 
-    const result = getSupportedDestinations('AssetHubPolkadot', { symbol: 'BNC' })
+    expect(getSupportedDestinations('Curio', { symbol: 'SKUR' })).not.toContain('AssetHubPolkadot')
+  })
+
+  it('should not return parachain destinations from an AssetHub for another chain native asset, but allow its own native chain', () => {
+    vi.mocked(findAssetInfoOrThrow).mockReturnValue({ symbol: 'ACA' } as TAssetInfo)
+
+    const result = getSupportedDestinations('AssetHubPolkadot', { symbol: 'ACA' })
+    expect(result).toContain('Acala')
     expect(result).not.toContain('Astar')
-    expect(result).not.toContain('Acala')
   })
 
   it('should still allow non-native and system assets to cross to/from AssetHubs', () => {

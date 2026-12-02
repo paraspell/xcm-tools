@@ -1,6 +1,7 @@
 import {
   CHAINS,
   isExternalChain,
+  isRelayChain,
   isSubstrateBridge,
   SUBSTRATE_CHAINS,
   type TChain
@@ -29,6 +30,16 @@ const isUnsupportedAssetHubNative = (
   if (originIsAssetHub === destinationIsAssetHub) return false
 
   if (isSystemAsset(originAsset)) return false
+
+  const para = originIsAssetHub ? destination : origin
+  if (!isRelayChain(para) && para !== 'Curio') {
+    try {
+      const paraNative = findNativeAssetInfoOrThrow(para)
+      if (isAssetEqual(originAsset, paraNative)) return false
+    } catch {
+      // Fall through to nativeAssets check
+    }
+  }
 
   return nativeAssets.some(native => isAssetEqual(originAsset, native))
 }
