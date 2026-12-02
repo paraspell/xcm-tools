@@ -532,9 +532,14 @@ describe('XTransferService', () => {
 
   describe('getXcmFee', () => {
     it('delegates to builder.getXcmFee', async () => {
-      const res = await service.getXcmFee(xTransferDto);
+      const res = await service.getXcmFee({
+        ...xTransferDto,
+        disableFallback: true,
+      });
       expect(res).toBe(feeResult);
-      expect(builderMock.getXcmFee).toHaveBeenCalled();
+      expect(builderMock.getXcmFee).toHaveBeenCalledWith({
+        disableFallback: true,
+      });
     });
   });
 
