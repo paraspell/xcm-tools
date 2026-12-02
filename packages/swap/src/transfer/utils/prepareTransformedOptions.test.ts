@@ -1,6 +1,12 @@
-import type { TAssetInfo } from '@paraspell/sdk-core';
-import type { PolkadotApi } from '@paraspell/sdk-core';
-import { createChainClient, findAssetInfo, getSupportedAssetsImpl } from '@paraspell/sdk-core';
+import type { PolkadotApi, TAssetInfo } from '@paraspell/sdk-core';
+import {
+  AMOUNT_ALL,
+  createChainClient,
+  findAssetInfo,
+  getSupportedAssetsImpl,
+  MIN_AMOUNT,
+  MissingParameterError,
+} from '@paraspell/sdk-core';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import {
@@ -11,6 +17,7 @@ import {
 import type ExchangeChain from '../../exchanges/ExchangeChain';
 import { createExchangeInstance } from '../../exchanges/ExchangeChainFactory';
 import type { TTransferBaseOptions } from '../../types';
+import { getTransferableAmount } from '../getTransferableAmount';
 import { selectBestExchange } from '../selectBestExchange';
 import { prepareTransformedOptions } from './prepareTransformedOptions';
 import { determineFeeCalcAddress } from './utils';
@@ -22,6 +29,7 @@ const mockApi = {
 } as unknown as PolkadotApi<unknown, unknown, unknown>;
 
 vi.mock('../../exchanges/ExchangeChainFactory');
+vi.mock('../getTransferableAmount');
 vi.mock('../selectBestExchange');
 vi.mock('./utils');
 vi.mock('../../assets');
@@ -245,6 +253,102 @@ describe('prepareTransformedOptions', () => {
 
     await expect(prepareTransformedOptions({ ...mockOptions, api: mockApi })).rejects.toThrow(
       `Exchange ${mockDexChain.chain} does not support the pair ASTR -> ASTR`,
+    );
+  });
+
+  test('resolves AMOUNT_ALL using getTransferableAmount', async () => {
+    const mockOptions = {
+      from: 'Acala',
+      to: 'Astar',
+      currencyFrom: { symbol: 'ACA' },
+      currencyTo: { symbol: 'ASTR' },
+      exchange: 'Acala',
+      amount: AMOUNT_ALL,
+      sender: 'senderAddr',
+      recipient: 'recipientAddr',
+    } as TTransferBaseOptions<unknown, unknown, unknown>;
+
+    const mockDexChain = {
+      chain: 'Acala',
+      createApiInstance: vi.fn().mockResolvedValue({}),
+      createApiInstancePapi: vi.fn().mockResolvedValue({}),
+    } as unknown as ExchangeChain;
+
+    vi.mocked(createExchangeInstance).mockReturnValue(mockDexChain);
+    vi.mocked(findAssetInfo).mockReturnValue(acaAsset);
+    vi.mocked(getExchangeAsset).mockReturnValueOnce(acaAsset).mockReturnValueOnce(astrAsset);
+    vi.mocked(getSupportedAssetsImpl).mockReturnValue([astrAsset]);
+    vi.mocked(supportsExchangePair).mockReturnValue(true);
+    vi.mocked(determineFeeCalcAddress).mockReturnValue('feeCalcAddr');
+    vi.mocked(getTransferableAmount).mockResolvedValue(5000n);
+
+    const result = await prepareTransformedOptions({ ...mockOptions, api: mockApi });
+
+    expect(getTransferableAmount).toHaveBeenCalledWith(
+      expect.objectContaining({
+        exchange: 'Acala',
+        amount: AMOUNT_ALL,
+      }),
+    );
+    expect(result.options.amount).toBe(5000n);
+  });
+
+  test('uses MIN_AMOUNT for AMOUNT_ALL when skipAmountAllResolution is true', async () => {
+    const mockOptions = {
+      from: 'Acala',
+      to: 'Astar',
+      currencyFrom: { symbol: 'ACA' },
+      currencyTo: { symbol: 'ASTR' },
+      exchange: 'Acala',
+      amount: AMOUNT_ALL,
+      sender: 'senderAddr',
+      recipient: 'recipientAddr',
+    } as TTransferBaseOptions<unknown, unknown, unknown>;
+
+    const mockDexChain = {
+      chain: 'Acala',
+      createApiInstance: vi.fn().mockResolvedValue({}),
+      createApiInstancePapi: vi.fn().mockResolvedValue({}),
+    } as unknown as ExchangeChain;
+
+    vi.mocked(createExchangeInstance).mockReturnValue(mockDexChain);
+    vi.mocked(findAssetInfo).mockReturnValue(acaAsset);
+    vi.mocked(getExchangeAsset).mockReturnValueOnce(acaAsset).mockReturnValueOnce(astrAsset);
+    vi.mocked(getSupportedAssetsImpl).mockReturnValue([astrAsset]);
+    vi.mocked(supportsExchangePair).mockReturnValue(true);
+    vi.mocked(determineFeeCalcAddress).mockReturnValue('feeCalcAddr');
+    vi.mocked(getTransferableAmount).mockClear();
+
+    const result = await prepareTransformedOptions({ ...mockOptions, api: mockApi }, false, true);
+
+    expect(getTransferableAmount).not.toHaveBeenCalled();
+    expect(result.options.amount).toBe(MIN_AMOUNT);
+  });
+
+  test('throws MissingParameterError when amount is AMOUNT_ALL and sender is missing', async () => {
+    const mockOptions = {
+      from: 'Acala',
+      to: 'Astar',
+      currencyFrom: { symbol: 'ACA' },
+      currencyTo: { symbol: 'ASTR' },
+      exchange: 'Acala',
+      amount: AMOUNT_ALL,
+    } as TTransferBaseOptions<unknown, unknown, unknown>;
+
+    const mockDexChain = {
+      chain: 'Acala',
+      createApiInstance: vi.fn().mockResolvedValue({}),
+      createApiInstancePapi: vi.fn().mockResolvedValue({}),
+    } as unknown as ExchangeChain;
+
+    vi.mocked(createExchangeInstance).mockReturnValue(mockDexChain);
+    vi.mocked(findAssetInfo).mockReturnValue(acaAsset);
+    vi.mocked(getExchangeAsset).mockReturnValueOnce(acaAsset).mockReturnValueOnce(astrAsset);
+    vi.mocked(getSupportedAssetsImpl).mockReturnValue([astrAsset]);
+    vi.mocked(supportsExchangePair).mockReturnValue(true);
+
+    await expect(prepareTransformedOptions({ ...mockOptions, api: mockApi })).rejects.toThrow(
+      MissingParameterError,
     );
   });
 });

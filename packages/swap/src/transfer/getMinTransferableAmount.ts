@@ -49,7 +49,7 @@ export const getMinTransferableAmount = async <
 ): Promise<bigint> => {
   validateTransferOptions(initialOptions);
 
-  const { dex, options } = await prepareTransformedOptions(initialOptions);
+  const { dex, options } = await prepareTransformedOptions(initialOptions, false, true);
 
   const { origin, exchange, sender, evmSenderAddress, amount, api } = options;
 

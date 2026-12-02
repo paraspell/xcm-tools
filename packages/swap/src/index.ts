@@ -18,3 +18,4 @@ export {
 export * from './builder/SwapBuilder';
 export * from './consts';
 export * from './types';
+export { AMOUNT_ALL } from '@paraspell/sdk-core';

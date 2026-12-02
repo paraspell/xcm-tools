@@ -45,6 +45,7 @@ import type {
   TReceivedCurrencyInfo,
   TSender,
   TSubstrateTransferBaseOptions,
+  TSwapBuilder,
   TSwapOptions,
   TTransactionContext,
   TTransactOrigin,
@@ -496,6 +497,22 @@ export class GeneralBuilder<
     }
   }
 
+  private async executeNormalizedSwap<TReturn>(
+    this: GeneralBuilder<
+      TApi,
+      TRes,
+      TSigner,
+      TTransferBaseOptionsWithSender<TApi, TRes, TSigner> & TBuilderInternalOptions<TSigner>,
+      TCustomChain
+    >,
+    from: TSubstrateChain,
+    swapOptions: TSwapOptions<TApi, TRes, TSigner>,
+    executor: (builder: TSwapBuilder<TApi, TRes, TSigner, TCustomChain>) => Promise<TReturn>
+  ): Promise<TReturn> {
+    const { normalizedOptions } = await this.prepareNormalizedOptions(this._options)
+    return executeWithSwap({ ...normalizedOptions, from, swapOptions }, executor)
+  }
+
   async dryRun(
     this: GeneralBuilder<
       TApi,
@@ -509,10 +526,7 @@ export class GeneralBuilder<
     assertNotEvmTransfer(from, senderSource)
 
     if (swapOptions) {
-      const { normalizedOptions } = await this.prepareNormalizedOptions(this._options)
-      return executeWithSwap({ ...normalizedOptions, from, swapOptions }, builder =>
-        builder.dryRun()
-      )
+      return this.executeNormalizedSwap(from, swapOptions, builder => builder.dryRun())
     }
 
     const { tx, options } = await this.buildInternal()
@@ -533,8 +547,7 @@ export class GeneralBuilder<
     assertNotEvmTransfer(from, senderSource)
 
     if (swapOptions) {
-      const { normalizedOptions } = await this.prepareNormalizedOptions(this._options)
-      return executeWithSwap({ ...normalizedOptions, from, swapOptions }, builder =>
+      return this.executeNormalizedSwap(from, swapOptions, builder =>
         builder.dryRunPreview(dryRunOptions)
       )
     }
@@ -1044,32 +1057,8 @@ export class GeneralBuilder<
       TCustomChain
     >
   ): Promise<string> {
-    const { from, senderSource, swapOptions } = this._options
-    assertSenderSource(senderSource)
-
-    if (isViemSigner(senderSource)) {
-      return this.executeWithEvmSigner(senderSource)
-    }
-
-    assertSubstrateOrigin(from)
-
-    if (swapOptions) {
-      if (!isSenderSigner(senderSource)) {
-        throw new UnsupportedOperationError(
-          'Swap operations do not support local accounts yet. Please provider a signer'
-        )
-      }
-
-      const { normalizedOptions } = await this.prepareNormalizedOptions(this._options)
-      const txHashes = await executeWithSwap({ ...normalizedOptions, from, swapOptions }, builder =>
-        builder.signer(senderSource).signAndSubmit()
-      )
-
-      return txHashes[0]
-    }
-
-    const { tx } = await this.buildInternal()
-    return this.api.signAndSubmit(tx, senderSource)
+    const [txHash] = await this.signAndSubmitAll()
+    return txHash
   }
 
   async signAndSubmitAll(
@@ -1098,8 +1087,7 @@ export class GeneralBuilder<
         )
       }
 
-      const { normalizedOptions } = await this.prepareNormalizedOptions(this._options)
-      return executeWithSwap({ ...normalizedOptions, from, swapOptions }, builder =>
+      return this.executeNormalizedSwap(from, swapOptions, builder =>
         builder.signer(senderSource).signAndSubmit()
       )
     }

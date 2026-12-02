@@ -1,8 +1,10 @@
 import type { PolkadotApi, TAssetInfo, TExchangeChain, TParachain } from '@paraspell/sdk-core';
 import {
+  AMOUNT_ALL,
   applyDecimalAbstraction,
   findAssetInfo,
   getSupportedAssetsImpl,
+  MissingParameterError,
 } from '@paraspell/sdk-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -10,6 +12,7 @@ import { getExchangeAsset, getExchangeAssetByOriginAsset } from '../assets';
 import type ExchangeChain from '../exchanges/ExchangeChain';
 import { createExchangeInstance } from '../exchanges/ExchangeChainFactory';
 import type { TCommonRouterOptions } from '../types';
+import { getTransferableAmount } from './getTransferableAmount';
 import { selectBestExchangeCommon } from './selectBestExchangeCommon';
 
 const mockApi = { getConfig: () => undefined } as unknown as PolkadotApi<unknown, unknown, unknown>;
@@ -25,6 +28,7 @@ vi.mock('@paraspell/sdk-core', async (importActual) => ({
 
 vi.mock('../assets');
 vi.mock('../exchanges/ExchangeChainFactory');
+vi.mock('./getTransferableAmount');
 
 vi.mock('./canBuildToExchangeTx', () => ({
   canBuildToExchangeTx: vi.fn().mockResolvedValue({ success: true }),
@@ -243,5 +247,46 @@ describe('selectBestExchangeCommon', () => {
     ).rejects.toThrow();
 
     expect(computeAmountOut).not.toHaveBeenCalled();
+  });
+
+  it('resolves per-exchange transferable amount when amount is AMOUNT_ALL', async () => {
+    vi.mocked(findAssetInfo).mockReturnValue(asset1);
+    vi.mocked(getExchangeAssetByOriginAsset).mockReturnValue(asset1);
+    vi.mocked(getExchangeAsset).mockReturnValue(asset2);
+    vi.mocked(getTransferableAmount).mockResolvedValue(4200n);
+
+    const fakeDex = { chain: 'ex1', exchangeChain: 'ex1Ex' } as unknown as ExchangeChain;
+    vi.mocked(createExchangeInstance).mockReturnValue(fakeDex);
+
+    const computeAmountOut = vi.fn().mockResolvedValue(999n);
+    const allOptions = {
+      ...baseOptions,
+      amount: AMOUNT_ALL,
+      sender: 'senderAddr',
+    };
+
+    const best = await selectBestExchangeCommon(allOptions, undefined, computeAmountOut);
+
+    expect(best).toBe(fakeDex);
+    expect(getTransferableAmount).toHaveBeenCalledWith(
+      expect.objectContaining({
+        exchange: 'ex1',
+        amount: AMOUNT_ALL,
+        sender: 'senderAddr',
+      }),
+    );
+    expect(computeAmountOut).toHaveBeenCalledWith(fakeDex, asset1, asset2, allOptions, '4200');
+  });
+
+  it('throws MissingParameterError when amount is AMOUNT_ALL and sender is missing', async () => {
+    vi.mocked(findAssetInfo).mockReturnValue(asset1);
+
+    await expect(
+      selectBestExchangeCommon(
+        { ...baseOptions, amount: AMOUNT_ALL, sender: '' },
+        undefined,
+        vi.fn(),
+      ),
+    ).rejects.toThrow(MissingParameterError);
   });
 });

@@ -1,15 +1,18 @@
 import type { TAssetInfo } from '@paraspell/sdk';
 import type { PolkadotApi } from '@paraspell/sdk-core';
+import { AMOUNT_ALL, MissingParameterError } from '@paraspell/sdk-core';
 import { describe, expect, it, vi } from 'vitest';
 
 import type ExchangeChain from '../exchanges/ExchangeChain';
 import { createExchangeInstance } from '../exchanges/ExchangeChainFactory';
 import type { TGetBestAmountOutOptions } from '../types';
 import { getBestAmountOut } from './getBestAmountOut';
+import { getTransferableAmount } from './getTransferableAmount';
 import { selectBestExchangeAmountOut } from './selectBestExchangeAmountOut';
 import { resolveAssets } from './utils/resolveAssets';
 
 vi.mock('../exchanges/ExchangeChainFactory');
+vi.mock('./getTransferableAmount');
 vi.mock('./selectBestExchangeAmountOut');
 vi.mock('./utils/resolveAssets');
 
@@ -124,5 +127,72 @@ describe('getBestAmountOut', () => {
       exchange: fakeDex.chain,
       amountOut: 75,
     });
+  });
+
+  it('should resolve transferable amount when amount is AMOUNT_ALL', async () => {
+    const options = {
+      exchange: 'Hydration',
+      amount: AMOUNT_ALL,
+      currencyFrom: { symbol: 'DOT' },
+      currencyTo: { symbol: 'HDX' },
+      from: undefined,
+      to: 'Moonbeam',
+      sender: 'senderAddr',
+    } as unknown as TGetBestAmountOutOptions<unknown, unknown, unknown>;
+
+    const fakeDex = {
+      chain: 'Hydration',
+      createApiInstance: vi.fn().mockResolvedValue({}),
+      createApiInstancePapi: vi.fn().mockResolvedValue({}),
+      getAmountOut: vi.fn().mockResolvedValue(1234n),
+    } as unknown as ExchangeChain;
+
+    const fakeAssets = {
+      assetFromOrigin: undefined,
+      assetFromExchange: { symbol: 'DOT', decimals: 10 } as TAssetInfo,
+      assetTo: { symbol: 'HDX', decimals: 12 } as TAssetInfo,
+      feeAssetFromOrigin: undefined,
+      feeAssetFromExchange: undefined,
+    };
+
+    vi.mocked(createExchangeInstance).mockReturnValue(fakeDex);
+    vi.mocked(resolveAssets).mockReturnValue(fakeAssets);
+    vi.mocked(getTransferableAmount).mockResolvedValue(9999n);
+    const getAmountOutSpy = vi.spyOn(fakeDex, 'getAmountOut');
+
+    const result = await getBestAmountOut({ ...options, api: mockApi });
+
+    expect(getTransferableAmount).toHaveBeenCalledWith(
+      expect.objectContaining({
+        exchange: 'Hydration',
+        amount: AMOUNT_ALL,
+        sender: 'senderAddr',
+        to: undefined,
+      }),
+    );
+    expect(getAmountOutSpy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: 9999n,
+      }),
+    );
+    expect(result).toEqual({
+      exchange: 'Hydration',
+      amountOut: 1234n,
+    });
+  });
+
+  it('should throw MissingParameterError when amount is AMOUNT_ALL without sender', async () => {
+    const options = {
+      exchange: 'Hydration',
+      amount: AMOUNT_ALL,
+      currencyFrom: { symbol: 'DOT' },
+      currencyTo: { symbol: 'HDX' },
+      from: undefined,
+      to: undefined,
+    } as unknown as TGetBestAmountOutOptions<unknown, unknown, unknown>;
+
+    await expect(getBestAmountOut({ ...options, api: mockApi })).rejects.toThrow(
+      MissingParameterError,
+    );
   });
 });

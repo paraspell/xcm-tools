@@ -206,7 +206,13 @@ export type TGetBestAmountOutBaseOptions<TApi, TRes, TSigner> = Omit<
   | 'slippagePct'
   | 'sender'
   | 'evmSenderAddress'
->;
+> &
+  Partial<
+    Pick<
+      TTransferBaseOptions<TApi, TRes, TSigner>,
+      'recipient' | 'slippagePct' | 'sender' | 'evmSenderAddress'
+    >
+  >;
 
 export type TGetBestAmountOutOptions<
   TApi,

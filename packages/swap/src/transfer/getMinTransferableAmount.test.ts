@@ -1,6 +1,6 @@
 import type { TPapiApi } from '@paraspell/sdk';
 import type { PolkadotApi, TAssetInfo, TXcmFeeDetail } from '@paraspell/sdk-core';
-import { getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
+import { AMOUNT_ALL, getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
 import type { TSubstrateChain } from '@paraspell/sdk-pjs';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -186,5 +186,24 @@ describe('getMinTransferableAmount', () => {
 
     expect(getSwapFee).toHaveBeenCalledTimes(1);
     expect(result).toBe(31n);
+  });
+
+  it('passes skipAmountAllResolution when amount is AMOUNT_ALL', async () => {
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({
+      dex: createExchangeChainStub(),
+      options: createTransformedOptions({
+        origin: undefined,
+        exchange: createExchangeInfo('DOT'),
+      }),
+    });
+
+    vi.mocked(getExistentialDeposit).mockReturnValue(42n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+
+    const initialOptions = { ...createOptions({ amount: AMOUNT_ALL }), api: mockApi };
+    const result = await getMinTransferableAmount(initialOptions);
+
+    expect(prepareTransformedOptions).toHaveBeenCalledWith(initialOptions, false, true);
+    expect(result).toBe(43n);
   });
 });

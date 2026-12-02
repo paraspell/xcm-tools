@@ -1,6 +1,6 @@
 import type { TPapiApi, TPapiTransaction } from '@paraspell/sdk';
 import type { PolkadotApi, TAssetInfo, TParachain } from '@paraspell/sdk-core';
-import { ScenarioNotSupportedError } from '@paraspell/sdk-core';
+import { AMOUNT_ALL, MIN_AMOUNT, ScenarioNotSupportedError } from '@paraspell/sdk-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { TGetBestAmountOutOptions } from '../types';
@@ -179,5 +179,23 @@ describe('canBuildToExchangeTx', () => {
       exchange: { chain: exchangeChain },
       api: mockApi,
     });
+  });
+
+  it('uses MIN_AMOUNT when amount is AMOUNT_ALL', async () => {
+    vi.mocked(buildToExchangeExtrinsic).mockResolvedValue(mockTx);
+
+    const result = await canBuildToExchangeTx(
+      { ...defaultOptions, amount: AMOUNT_ALL },
+      'Hydration',
+      mockOriginApi,
+      mockAssetFromOrigin,
+    );
+
+    expect(result).toEqual({ success: true });
+    expect(buildToExchangeExtrinsic).toHaveBeenCalledWith(
+      expect.objectContaining({
+        amount: MIN_AMOUNT,
+      }),
+    );
   });
 });

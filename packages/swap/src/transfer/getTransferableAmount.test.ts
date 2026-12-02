@@ -1,6 +1,11 @@
 import type { TPapiApi } from '@paraspell/sdk';
 import type { PolkadotApi, TAssetInfo, TXcmFeeDetail } from '@paraspell/sdk-core';
-import { getBalance, getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
+import {
+  AMOUNT_ALL,
+  getBalance,
+  getExistentialDeposit,
+  getNativeAssetSymbol,
+} from '@paraspell/sdk-core';
 import type { TSubstrateChain } from '@paraspell/sdk-pjs';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -215,6 +220,58 @@ describe('getTransferableAmount', () => {
     const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
 
     expect(result).toBe(900n);
+    expect(getSwapFee).not.toHaveBeenCalled();
+  });
+
+  it('supports AMOUNT_ALL by skipping recursive resolution and quoting native swap fee with available balance', async () => {
+    const dex = createExchangeChainStub();
+    const transformed = createTransformedOptions({
+      origin: undefined,
+      exchange: createExchangeInfo('HDX'),
+      amount: 2n,
+    });
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({
+      dex,
+      options: transformed,
+    });
+
+    vi.mocked(getBalance).mockResolvedValue(2000n);
+    vi.mocked(getExistentialDeposit).mockReturnValue(200n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+    vi.mocked(getSwapFee).mockResolvedValue({
+      result: { fee: 150n } as TXcmFeeDetail,
+      amountOut: 0n,
+    });
+
+    const initialOptions = { ...createOptions({ amount: AMOUNT_ALL }), api: mockApi };
+    const result = await getTransferableAmount(initialOptions);
+
+    expect(prepareTransformedOptions).toHaveBeenCalledWith(initialOptions, false, true);
+    expect(getSwapFee).toHaveBeenCalledWith(dex, expect.objectContaining({ amount: 1800n }));
+    expect(result).toBe(1650n);
+  });
+
+  it('returns 0n without calling getSwapFee when amount is AMOUNT_ALL and balance does not exceed ED', async () => {
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({
+      dex: createExchangeChainStub(),
+      options: createTransformedOptions({
+        origin: undefined,
+        exchange: createExchangeInfo('HDX'),
+        amount: 2n,
+      }),
+    });
+
+    vi.mocked(getBalance).mockResolvedValue(100n);
+    vi.mocked(getExistentialDeposit).mockReturnValue(100n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+    vi.mocked(getSwapFee).mockClear();
+
+    const result = await getTransferableAmount({
+      ...createOptions({ amount: AMOUNT_ALL }),
+      api: mockApi,
+    });
+
+    expect(result).toBe(0n);
     expect(getSwapFee).not.toHaveBeenCalled();
   });
 });

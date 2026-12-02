@@ -1,4 +1,5 @@
 import type { PolkadotApi, TExchangeInput } from '@paraspell/sdk-core';
+import { AMOUNT_ALL } from '@paraspell/sdk-core';
 import type { TxCreator } from 'polkadot-api';
 import { beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 
@@ -359,7 +360,7 @@ describe('Builder', () => {
     });
   });
 
-  it.each([0.0000005, 2_000_000_000_000_000_000n])(
+  it.each([0.0000005, 2_000_000_000_000_000_000n, AMOUNT_ALL])(
     'should pass amount %s through unchanged',
     async (rawAmount) => {
       await SwapBuilder(mockApi)

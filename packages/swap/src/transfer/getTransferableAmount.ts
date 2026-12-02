@@ -1,5 +1,10 @@
 import type { TCurrencyCore, WithApi } from '@paraspell/sdk-core';
-import { getBalance, getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
+import {
+  AMOUNT_ALL,
+  getBalance,
+  getExistentialDeposit,
+  getNativeAssetSymbol,
+} from '@paraspell/sdk-core';
 
 import type ExchangeChain from '../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions } from '../types';
@@ -25,6 +30,7 @@ const computeLocalTransferableAmount = async <
     TSigner,
     TCustomChain
   >,
+  isAmountAll = false,
 ): Promise<bigint> => {
   const { exchange, sender } = options;
 
@@ -45,8 +51,17 @@ const computeLocalTransferableAmount = async <
   const nativeSymbol = getNativeAssetSymbol(exchange.chain);
 
   if (exchange.assetFrom.symbol === nativeSymbol) {
-    const { result } = await getSwapFee(dex, options);
-    swapFee = result.fee;
+    if (isAmountAll) {
+      const available = balance - existentialDeposit;
+      if (available <= 0n) {
+        return 0n;
+      }
+      const { result } = await getSwapFee(dex, { ...options, amount: available });
+      swapFee = result.fee;
+    } else {
+      const { result } = await getSwapFee(dex, options);
+      swapFee = result.fee;
+    }
   }
 
   const transferable = balance - existentialDeposit - swapFee;
@@ -69,7 +84,8 @@ export const getTransferableAmount = async <
 ): Promise<bigint> => {
   validateTransferOptions(initialOptions);
 
-  const { dex, options } = await prepareTransformedOptions(initialOptions);
+  const isAmountAll = initialOptions.amount === AMOUNT_ALL;
+  const { dex, options } = await prepareTransformedOptions(initialOptions, false, true);
   const transformedOptions = options;
 
   if (
@@ -88,5 +104,5 @@ export const getTransferableAmount = async <
     return builder.getTransferableAmount();
   }
 
-  return computeLocalTransferableAmount(dex, transformedOptions);
+  return computeLocalTransferableAmount(dex, transformedOptions, isAmountAll);
 };

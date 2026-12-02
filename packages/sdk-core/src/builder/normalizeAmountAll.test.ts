@@ -160,10 +160,7 @@ describe('normalizeAmountAll', () => {
       expect.objectContaining({
         api: mockApi,
         swapOptions,
-        currency: {
-          ...(options.currency as Record<string, unknown>),
-          amount: MIN_AMOUNT
-        }
+        currency: options.currency
       }),
       expect.any(Function)
     )

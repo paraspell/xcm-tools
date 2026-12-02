@@ -12,6 +12,7 @@ export {
 } from './chains/customChains'
 export * from './chains/getTChain'
 export {
+  AMOUNT_ALL,
   DEFAULT_TTL_MS,
   DRY_RUN_CLIENT_TIMEOUT_MS,
   ETH_MAINNET_CHAIN_ID,
@@ -19,6 +20,7 @@ export {
   EXCHANGE_CHAINS,
   EXTENSION_MS,
   MAX_CLIENTS,
+  MIN_AMOUNT,
   RELAY_LOCATION,
   TRANSACT_ORIGINS,
   TX_CLIENT_TIMEOUT_MS

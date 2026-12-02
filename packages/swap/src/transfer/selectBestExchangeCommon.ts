@@ -1,11 +1,14 @@
 import type { WithApi } from '@paraspell/sdk-core';
 import {
+  AMOUNT_ALL,
+  AmountTooLowError,
   applyDecimalAbstraction,
   EXCHANGE_CHAINS,
   findAssetInfo,
   getSupportedAssetsImpl,
   isAssetEqual,
   isConfig,
+  MissingParameterError,
   replaceBigInt,
   RoutingResolutionError,
   type TAssetInfo,
@@ -19,6 +22,7 @@ import { createExchangeInstance } from '../exchanges/ExchangeChainFactory';
 import Logger from '../Logger/Logger';
 import type { TCommonRouterOptions, TGetBestAmountOutOptions } from '../types';
 import { canBuildToExchangeTx } from './canBuildToExchangeTx';
+import { getTransferableAmount } from './getTransferableAmount';
 
 export const selectBestExchangeCommon = async <
   TApi,
@@ -39,7 +43,7 @@ export const selectBestExchangeCommon = async <
     parsedAmount: string,
   ) => Promise<bigint>,
 ): Promise<ExchangeChain> => {
-  const { api, from, exchange, to, currencyFrom, currencyTo } = options;
+  const { api, from, exchange, to, currencyFrom, currencyTo, sender } = options;
 
   const assetFromOrigin = from ? findAssetInfo(from, currencyFrom) : undefined;
 
@@ -53,6 +57,10 @@ export const selectBestExchangeCommon = async <
     throw new UnsupportedOperationError(
       'Cannot select currencyTo by ID when auto-selecting is enabled. Please specify currencyTo by symbol or location.',
     );
+  }
+
+  if (options.amount === AMOUNT_ALL && !sender) {
+    throw new MissingParameterError('sender', 'Sender address is required when amount is ALL.');
   }
 
   Logger.log(
@@ -104,13 +112,32 @@ export const selectBestExchangeCommon = async <
     }
 
     const { config } = api;
-    const parsedAmount = applyDecimalAbstraction(
-      options.amount,
-      assetFromExchange.decimals,
-      !(isConfig(config) && config.abstractDecimals === false),
-    ).toString();
+    const isAmountAll = options.amount === AMOUNT_ALL;
+    const staticParsedAmount = isAmountAll
+      ? ''
+      : applyDecimalAbstraction(
+          options.amount,
+          assetFromExchange.decimals,
+          !(isConfig(config) && config.abstractDecimals === false),
+        ).toString();
 
     try {
+      let parsedAmount = staticParsedAmount;
+      if (isAmountAll && sender) {
+        const transferable = await getTransferableAmount({
+          ...options,
+          to: options.recipient ? options.to : undefined,
+          sender,
+          slippagePct: options.slippagePct ?? '1',
+          exchange: dex.chain,
+          amount: AMOUNT_ALL,
+        });
+        if (transferable <= 0n) {
+          throw new AmountTooLowError();
+        }
+        parsedAmount = transferable.toString();
+      }
+
       const amountOut = await computeAmountOut(
         dex,
         assetFromExchange,
