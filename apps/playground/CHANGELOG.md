@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.6.1](https://github.com/paraspell/xcm-tools/compare/playground-v14.6.0...playground-v14.6.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* Allow EVM approve call with zero amount 🛠️ ([23185ec](https://github.com/paraspell/xcm-tools/commit/23185ec5a8959ff284ba2e4b85af4a80073e47f1))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/playground-v14.5.4...playground-v14.6.0) (2026-11-28)
 
 

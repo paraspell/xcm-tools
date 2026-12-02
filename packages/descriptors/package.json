@@ -1,6 +1,6 @@
 {
   "name": "@paraspell/descriptors",
-  "version": "14.6.0",
+  "version": "14.6.1",
   "description": "ParaSpell Polkadot-api type descriptors",
   "repository": {
     "type": "git",
