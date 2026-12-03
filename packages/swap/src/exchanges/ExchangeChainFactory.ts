@@ -1,4 +1,5 @@
 import type { TExchangeChain } from '@paraspell/sdk-core';
+import { ValidationError } from '@paraspell/sdk-core';
 
 import AcalaExchange from './Acala/AcalaExchange';
 import AssetHubExchange from './AssetHub/AssetHubExchange';
@@ -19,4 +20,12 @@ export const record: Record<TExchangeChain, ExchangeChain> = {
   BifrostKusama: new BifrostExchange('BifrostKusama'),
 };
 
-export const createExchangeInstance = (chain: TExchangeChain): ExchangeChain => record[chain];
+export const createExchangeInstance = (chain: TExchangeChain): ExchangeChain => {
+  const exchangeChain = record[chain];
+  if (!exchangeChain) {
+    throw new ValidationError(
+      `Unknown exchange chain "${chain}". Expected one of: ${Object.keys(record).join(', ')}.`,
+    );
+  }
+  return exchangeChain;
+};
