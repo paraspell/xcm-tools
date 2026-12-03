@@ -16,6 +16,12 @@ export const findAssetInfoImpl = <TCustomChain extends string = never>(
     return null
   }
 
+  // Guard the property lookups below: currency reaches this function from untyped
+  // callers (JS, `req.body`), and `'location' in null` throws a raw TypeError.
+  if (currency === null || typeof currency !== 'object') {
+    return null
+  }
+
   const otherAssets = getOtherAssetsImpl(chain, ctx)
   const nativeAssets = getNativeAssetsImpl(chain, ctx)
 

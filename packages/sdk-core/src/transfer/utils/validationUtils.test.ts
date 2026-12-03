@@ -62,6 +62,21 @@ describe('validateCurrency', () => {
     expect(() => validateCurrency(currency)).toThrow('Overridden assets cannot be empty')
   })
 
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['a string', 'DOT'],
+    ['a number', 1984]
+  ])(
+    'should throw InvalidCurrencyError instead of a raw TypeError when currency is %s',
+    (_label, currency) => {
+      const invalid = currency as unknown as TCurrencyInput
+
+      expect(() => validateCurrency(invalid)).toThrow(InvalidCurrencyError)
+      expect(() => validateCurrency(invalid)).not.toThrow(TypeError)
+    }
+  )
+
   it('should throw InvalidCurrencyError when currencies has length 1 and feeAsset is specified', () => {
     const currency = [{ symbol: 'DOT' }] as TCurrencyInput
 

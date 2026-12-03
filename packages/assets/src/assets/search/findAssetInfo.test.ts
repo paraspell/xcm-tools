@@ -4,7 +4,7 @@ import type { TLocation } from '@paraspell/sdk-common'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { DuplicateAssetError } from '../../errors'
-import type { TAssetInfo } from '../../types'
+import type { TAssetInfo, TCurrencyInput } from '../../types'
 import { getNativeAssetsImpl, getOtherAssetsImpl } from '../assets'
 import { Foreign, ForeignAbstract, Native } from '../assetSelectors'
 import { findAssetInfo } from './findAssetInfo'
@@ -67,6 +67,17 @@ describe('findAssetInfo', () => {
     assetId: '3',
     location: MOCK_ETH_LOCATION
   }
+
+  it.each([
+    ['null', null],
+    ['undefined', undefined],
+    ['a string', 'DOT'],
+    ['a number', 1984]
+  ])('returns null instead of throwing when currency is %s', (_label, currency) => {
+    const asset = findAssetInfo('Astar', currency as unknown as TCurrencyInput, null)
+
+    expect(asset).toBeNull()
+  })
 
   const glmrAsset: TAssetInfo = {
     symbol: 'GLMR',
