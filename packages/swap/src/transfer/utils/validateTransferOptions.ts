@@ -8,6 +8,7 @@ import { ethers } from 'ethers-v6';
 
 import type { TBuildTransactionsOptions } from '../../types';
 import { validateDestinationAddress } from '../../utils/validateDestinationAddress';
+import { isValidSubstrateAddress } from '../../utils/validateSubstrateAddress';
 
 export const validateTransferOptions = <TApi, TRes, TSigner, TCustomChain extends string = never>(
   options: TBuildTransactionsOptions<TApi, TRes, TSigner, TCustomChain>,
@@ -32,6 +33,12 @@ export const validateTransferOptions = <TApi, TRes, TSigner, TCustomChain extend
     throw new InvalidAddressError(
       'Injector address cannot be an Ethereum address. Please use an Evm injector address instead.',
     );
+  }
+
+  if (from && !isChainEvm(from) && typeof sender === 'string' && sender !== '') {
+    if (!isValidSubstrateAddress(sender)) {
+      throw new InvalidAddressError(`Invalid address: ${sender}`);
+    }
   }
 
   if (from && isChainEvm(from) && !evmSenderAddress) {
