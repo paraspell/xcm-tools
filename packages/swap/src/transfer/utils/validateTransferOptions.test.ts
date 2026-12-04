@@ -11,7 +11,7 @@ describe('validateTransferOptions', () => {
   it('should throw error if both from and exchange are undefined', () => {
     const mockOptions = {
       evmSenderAddress: undefined,
-      sender: 'someAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: 'someRecipient',
       from: undefined,
       to: 'Astar',
@@ -23,7 +23,7 @@ describe('validateTransferOptions', () => {
   it('should throw error if to is defined but recipient is undefined', () => {
     const mockOptions = {
       evmSenderAddress: undefined,
-      sender: 'someAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: undefined,
       from: 'Polkadot',
       to: 'Astar',
@@ -53,7 +53,7 @@ describe('validateTransferOptions', () => {
     const invalidEvmAddress = '0x123-not-valid-address';
     const mockOptions = {
       evmSenderAddress: invalidEvmAddress,
-      sender: 'someAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: 'someRecipient',
       from: 'Polkadot',
       to: 'Astar',
@@ -68,7 +68,7 @@ describe('validateTransferOptions', () => {
     const validEvmAddress = '0x0000000000000000000000000000000000000001';
     const mockOptions = {
       evmSenderAddress: validEvmAddress,
-      sender: 'somePolkadotAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: 'someRecipient',
       from: 'Polkadot',
       to: 'Astar',
@@ -95,7 +95,7 @@ describe('validateTransferOptions', () => {
   it('should not throw any error for a normal valid scenario', () => {
     const mockOptions = {
       evmSenderAddress: undefined,
-      sender: 'somePolkadotAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: 'someRecipient',
       from: 'Polkadot',
       to: 'Astar',
@@ -107,7 +107,7 @@ describe('validateTransferOptions', () => {
   it('should require an EVM sender address when origin chain is EVM', () => {
     const mockOptions = {
       evmSenderAddress: undefined,
-      sender: 'somePolkadotAddress',
+      sender: '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz',
       recipient: undefined,
       from: 'Darwinia',
       to: undefined,
