@@ -352,8 +352,8 @@ describe('getTransferInfo', () => {
 
     const result = await getTransferInfo(options)
 
-    expect(result.origin.xcmFee.balanceAfter).toBe(100000000n - sameCurrency.amount)
-    expect(result.origin.xcmFee.balanceAfter).toBe(50000000n)
+    expect(result.origin.xcmFee.balanceAfter).toBe(100000000n - sameCurrency.amount - 100000000n)
+    expect(result.origin.xcmFee.balanceAfter).toBe(-50000000n)
     expect(usesOriginFeeAsset).toHaveBeenCalledWith(
       mockApi,
       ahOrigin,
