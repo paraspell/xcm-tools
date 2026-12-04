@@ -2533,6 +2533,32 @@
         "alias": "WETH3"
       },
       {
+        "assetId": "1014",
+        "symbol": "awstETH",
+        "decimals": 18,
+        "existentialDeposit": "3244646333550",
+        "erc20": {
+          "balanceSlot": 52
+        },
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X2": [
+              {
+                "Parachain": 2034
+              },
+              {
+                "AccountKey20": {
+                  "network": null,
+                  "key": "0x5298b5bc5a8fbd3d80da4aae0877601dc14d6059"
+                }
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
+      },
+      {
         "assetId": "21",
         "symbol": "USDC",
         "decimals": 6,
@@ -2660,6 +2686,32 @@
             ]
           }
         }
+      },
+      {
+        "assetId": "1015",
+        "symbol": "ajitoSOL",
+        "decimals": 9,
+        "existentialDeposit": "2651",
+        "erc20": {
+          "balanceSlot": 52
+        },
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X2": [
+              {
+                "Parachain": 2034
+              },
+              {
+                "AccountKey20": {
+                  "network": null,
+                  "key": "0x779b44b07b994288f5fd4b9171a0cc21fb638636"
+                }
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
       },
       {
         "assetId": "30",
@@ -8412,6 +8464,50 @@
                   "network": null,
                   "key": "0x0e186357c323c806c1efdad36d217f7a54b63d18"
                 }
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
+      },
+      {
+        "assetId": "5",
+        "symbol": "ETH",
+        "decimals": 18,
+        "existentialDeposit": "5000000000000",
+        "location": {
+          "parents": 2,
+          "interior": {
+            "X1": [
+              {
+                "GlobalConsensus": {
+                  "Ethereum": {
+                    "chainId": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
+      },
+      {
+        "assetId": "6",
+        "symbol": "USDC",
+        "decimals": 6,
+        "existentialDeposit": "10000",
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X3": [
+              {
+                "Parachain": 1000
+              },
+              {
+                "PalletInstance": 50
+              },
+              {
+                "GeneralIndex": 1337
               }
             ]
           }
