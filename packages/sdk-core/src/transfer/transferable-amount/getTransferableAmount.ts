@@ -65,7 +65,9 @@ const computeTransferableAmount = async <TApi, TRes, TSigner, TCustomChain exten
     asset
   })
 
-  const transferable = balance - BigInt(asset.existentialDeposit) - fee
+  const isNativeAsset = isAssetEqual(api.findNativeAssetInfoOrThrow(chain), asset)
+  let transferable = balance - fee
+  if (!isNativeAsset) transferable -= BigInt(asset.existentialDeposit)
 
   return transferable > 0n ? transferable : 0n
 }
