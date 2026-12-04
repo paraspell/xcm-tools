@@ -54,8 +54,8 @@ describe('validateDestinationAddress', () => {
     expect(ethers.isAddress).toHaveBeenCalledWith(address);
   });
 
-  it('should not throw an error when destination is not EVM and address is not a valid Ethereum address', () => {
-    const address = 'some-non-ethereum-address';
+  it('should not throw an error when destination is not EVM and address is a valid SS58 address', () => {
+    const address = '5FNDaod3wYTvg48s73H1zSB3gVoKNg2okr6UsbyTuLutTXFz';
     const destination: TChain = 'Acala';
 
     vi.mocked(isChainEvm).mockReturnValue(false);
@@ -64,5 +64,28 @@ describe('validateDestinationAddress', () => {
     expect(() => validateDestinationAddress(address, destination)).not.toThrow();
     expect(isChainEvm).toHaveBeenCalledWith(destination);
     expect(ethers.isAddress).toHaveBeenCalledWith(address);
+  });
+
+  it('should throw an error when destination is not EVM and address is not a valid SS58 address', () => {
+    const address = 'not-an-address';
+    const destination: TChain = 'Acala';
+
+    vi.mocked(isChainEvm).mockReturnValue(false);
+    vi.spyOn(ethers, 'isAddress').mockReturnValue(false);
+
+    expect(() => validateDestinationAddress(address, destination)).toThrow(InvalidAddressError);
+    expect(() => validateDestinationAddress(address, destination)).toThrow(
+      'Invalid address: not-an-address',
+    );
+  });
+
+  it('should accept a hex public key on a non-EVM destination', () => {
+    const address = '0x' + '12'.repeat(32);
+    const destination: TChain = 'Acala';
+
+    vi.mocked(isChainEvm).mockReturnValue(false);
+    vi.spyOn(ethers, 'isAddress').mockReturnValue(false);
+
+    expect(() => validateDestinationAddress(address, destination)).not.toThrow();
   });
 });
