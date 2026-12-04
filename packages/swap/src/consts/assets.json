@@ -1116,6 +1116,22 @@
       {
         "parents": 1,
         "interior": {
+          "X2": [
+            {
+              "Parachain": 2034
+            },
+            {
+              "AccountKey20": {
+                "network": null,
+                "key": "0x5298b5bc5a8fbd3d80da4aae0877601dc14d6059"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "parents": 1,
+        "interior": {
           "X4": [
             {
               "Parachain": 2034
@@ -1158,6 +1174,22 @@
               "GeneralKey": {
                 "length": 32,
                 "data": "0x000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "parents": 1,
+        "interior": {
+          "X2": [
+            {
+              "Parachain": 2034
+            },
+            {
+              "AccountKey20": {
+                "network": null,
+                "key": "0x779b44b07b994288f5fd4b9171a0cc21fb638636"
               }
             }
           ]
@@ -5273,40 +5305,6 @@
         {
           "parents": 1,
           "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X2": [
-              {
-                "Parachain": 2000
-              },
-              {
-                "GeneralKey": {
-                  "length": 2,
-                  "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
             "X2": [
               {
                 "Parachain": 2032
@@ -5765,74 +5763,6 @@
                 "PalletInstance": 50
               },
               {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 22222012
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X2": [
-              {
-                "Parachain": 2032
-              },
-              {
-                "GeneralKey": {
-                  "length": 2,
-                  "data": "0x0001000000000000000000000000000000000000000000000000000000000000"
-                }
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 22222012
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
                 "GeneralIndex": 50000028
               }
             ]
@@ -5868,30 +5798,6 @@
                   "length": 2,
                   "data": "0x0002000000000000000000000000000000000000000000000000000000000000"
                 }
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "Here": null
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 1984
               }
             ]
           }
@@ -5967,34 +5873,6 @@
                 "PalletInstance": 50
               },
               {
-                "GeneralIndex": 1984
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X1": [
-              {
-                "Parachain": 2037
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
                 "GeneralIndex": 50000069
               }
             ]
@@ -6098,40 +5976,6 @@
                   "length": 2,
                   "data": "0x0002000000000000000000000000000000000000000000000000000000000000"
                 }
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000028
               }
             ]
           }
