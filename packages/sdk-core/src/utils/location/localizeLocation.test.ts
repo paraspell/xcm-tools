@@ -504,5 +504,71 @@ describe('localizeLocation', () => {
 
       expect(result).toEqual(input)
     })
+
+    it('should recognize a Sepolia location as being on the target external chain EthereumTestnet', () => {
+      const input: TLocation = {
+        parents: Parents.TWO,
+        interior: {
+          X2: [
+            {
+              GlobalConsensus: {
+                Ethereum: {
+                  chainId: 11155111
+                }
+              }
+            },
+            {
+              AccountKey20: {
+                network: null,
+                key: '0xfff9976782d46cc05630d1f6ebab18b2324d6b14'
+              }
+            }
+          ]
+        }
+      }
+
+      const result = localizeLocation('EthereumTestnet', input, 'AssetHubPolkadot')
+
+      expect(result).toEqual({
+        parents: Parents.ZERO,
+        interior: {
+          X1: [
+            {
+              AccountKey20: {
+                network: null,
+                key: '0xfff9976782d46cc05630d1f6ebab18b2324d6b14'
+              }
+            }
+          ]
+        }
+      })
+    })
+
+    it('should not strip a mainnet GlobalConsensus when localizing for EthereumTestnet', () => {
+      const input: TLocation = {
+        parents: Parents.TWO,
+        interior: {
+          X2: [
+            {
+              GlobalConsensus: {
+                Ethereum: {
+                  chainId: 1
+                }
+              }
+            },
+            {
+              AccountKey20: {
+                network: null,
+                key: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2'
+              }
+            }
+          ]
+        }
+      }
+
+      const result = localizeLocation('EthereumTestnet', input)
+
+      expect(result).toEqual(input)
+    })
   })
 })
