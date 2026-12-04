@@ -52,7 +52,7 @@ export const buildOriginInfo = async <TApi, TRes, TSigner, TCustomChain extends 
     : assets.find(asset => isAssetEqual(asset, originFeeAsset))
 
   const originBalanceFeeAfter = isOriginFeeAsset
-    ? originBalanceFee - amount
+    ? originBalanceFee - amount - originFee
     : originBalanceFee - originFee - (transferredFeeAsset?.amount ?? 0n)
 
   const ed = BigInt(originFeeAsset.existentialDeposit)
@@ -62,9 +62,7 @@ export const buildOriginInfo = async <TApi, TRes, TSigner, TCustomChain extends 
   return {
     selectedCurrency,
     xcmFee: {
-      sufficient: transferredFeeAsset
-        ? remaining === 0n || remaining >= ed
-        : originBalanceFee >= originFee,
+      sufficient: remaining === 0n || remaining >= ed,
       fee: originFee,
       balance: originBalanceFee,
       balanceAfter: originBalanceFeeAfter,
