@@ -14,8 +14,41 @@ import {
 
 import type { PolkadotApi } from '../../api'
 import { getParaId, getParaIdImpl } from '../../chains/config'
-import { RELAY_LOCATION } from '../../constants'
+import { ETH_MAINNET_CHAIN_ID, ETH_TESTNET_CHAIN_ID, RELAY_LOCATION } from '../../constants'
 import { getRelayChainOf, getRelayChainOfImpl } from '../chain'
+
+/**
+ * Consensus key and `chainId` an external chain expects inside a
+ * `GlobalConsensus` junction. Both Ethereum networks share the `Ethereum`
+ * consensus key, so the `chainId` is what tells mainnet and Sepolia apart.
+ */
+const getExternalConsensus = (chain: TChain): { consensus: string; chainId: bigint } | undefined => {
+  if (chain === 'Ethereum') return { consensus: 'ethereum', chainId: ETH_MAINNET_CHAIN_ID }
+  if (chain === 'EthereumTestnet') {
+    return { consensus: 'ethereum', chainId: ETH_TESTNET_CHAIN_ID }
+  }
+  return undefined
+}
+
+/**
+ * Reads the `chainId` carried by a `GlobalConsensus` entry, if the entry
+ * describes a chain rather than a bare consensus system.
+ */
+const getConsensusChainId = (consensus: Record<string, unknown> | undefined): bigint | undefined => {
+  const entry = consensus ? Object.values(consensus)[0] : undefined
+  if (!entry || typeof entry !== 'object') return undefined
+  const chainId = (entry as { chainId?: unknown }).chainId
+  if (typeof chainId === 'number') return BigInt(chainId)
+  if (typeof chainId === 'bigint') return chainId
+  if (typeof chainId === 'string' && chainId !== '') {
+    try {
+      return BigInt(chainId)
+    } catch {
+      return undefined
+    }
+  }
+  return undefined
+}
 
 /**
  * This function localizes a location by removing the `Parachain` junction
@@ -53,8 +86,16 @@ const localizeLocationInner = <TCustomChain extends string = never>(
 
   const isLocationOnTargetRelay = targetRelay !== undefined && locationRelay === targetRelay
 
-  // Check if target is an external chain and location's GlobalConsensus matches it
-  const isLocationOnTargetExternal = isExternalChain(chain) && locationRelay === chain.toLowerCase()
+  // Check if target is an external chain and location's GlobalConsensus matches it.
+  // Chains that share one consensus key (Ethereum mainnet and Sepolia) are told
+  // apart by the `chainId` the junction carries.
+  const externalConsensus = isExternalChain(chain) ? getExternalConsensus(chain) : undefined
+  const locationConsensusChainId = getConsensusChainId(locationConsensus)
+  const isLocationOnTargetExternal =
+    externalConsensus !== undefined &&
+    locationRelay === externalConsensus.consensus &&
+    (locationConsensusChainId === undefined ||
+      locationConsensusChainId === externalConsensus.chainId)
 
   const isConsensusAnchored = junctions.findIndex(junction => 'GlobalConsensus' in junction) === 0
 
