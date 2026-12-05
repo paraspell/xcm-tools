@@ -3,6 +3,7 @@ import {
   isChainEvm,
   MissingParameterError,
   ScenarioNotSupportedError,
+  validateAddress,
 } from '@paraspell/sdk-core';
 import { ethers } from 'ethers-v6';
 
@@ -28,10 +29,15 @@ export const validateTransferOptions = <TApi, TRes, TSigner, TCustomChain extend
     throw new InvalidAddressError('Evm injector address is not a valid Ethereum address');
   }
 
-  if (ethers.isAddress(sender)) {
-    throw new InvalidAddressError(
-      'Injector address cannot be an Ethereum address. Please use an Evm injector address instead.',
-    );
+  if (sender) {
+    if (ethers.isAddress(sender)) {
+      throw new InvalidAddressError(
+        'Injector address cannot be an Ethereum address. Please use an Evm injector address instead.',
+      );
+    }
+    if (from && !isChainEvm(from)) {
+      validateAddress(sender);
+    }
   }
 
   if (from && isChainEvm(from) && !evmSenderAddress) {

@@ -40,6 +40,20 @@ describe('X-Transfer controller (e2e)', () => {
     await app.close();
   });
 
+  it('Generate XCM call - Swap with invalid address - should return 400', () => {
+    return request(app.getHttpServer())
+      .post(xTransferUrl)
+      .send({
+        from: 'Hydration',
+        to: 'Hydration',
+        sender: 'not-an-address',
+        recipient: 'not-an-address',
+        currency: { symbol: 'HDX', amount: '100000000000000' },
+        swapOptions: { currencyTo: { symbol: 'DOT' }, exchange: 'Hydration' },
+      })
+      .expect(400);
+  });
+
   it(`Generate XCM call - No from or to provided - ${xTransferUrl}`, () => {
     return request(app.getHttpServer())
       .post(xTransferUrl)

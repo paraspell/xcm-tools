@@ -1,4 +1,4 @@
-import { InvalidAddressError, isChainEvm, type TChain } from '@paraspell/sdk-core';
+import { InvalidAddressError, isChainEvm, type TChain, validateAddress } from '@paraspell/sdk-core';
 import { ethers } from 'ethers-v6';
 
 export const validateDestinationAddress = (address: string, destination: TChain) => {
@@ -17,6 +17,7 @@ export const validateDestinationAddress = (address: string, destination: TChain)
       if (isEthereumAddress) {
         throw new InvalidAddressError('EVM address provided but destination is not an EVM chain.');
       }
+      validateAddress(address);
     }
   }
 };
