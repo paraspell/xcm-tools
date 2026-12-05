@@ -48,6 +48,7 @@ export const resolveTransferParams = <TApi, TRes, TSigner, TCustomChain extends 
 
   const assetCheckEnabled = !Array.isArray(currency)
 
+  validateCurrency(currency, feeAsset)
   validateAssetSpecifiers(assetCheckEnabled, currency)
   const asset = resolveAsset(currency, origin, destination, assetCheckEnabled, api)
 
