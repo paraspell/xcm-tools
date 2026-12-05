@@ -56,7 +56,8 @@ const computeTransferableAmount = async <TApi, TRes, TSigner, TCustomChain exten
   sender: string,
   chain: TSubstrateChain,
   asset: TAssetInfo,
-  fee: bigint
+  fee: bigint,
+  isNative: boolean
 ): Promise<bigint> => {
   const balance = await getAssetBalanceInternal({
     api,
@@ -65,7 +66,10 @@ const computeTransferableAmount = async <TApi, TRes, TSigner, TCustomChain exten
     asset
   })
 
-  const transferable = balance - BigInt(asset.existentialDeposit) - fee
+  // Native balances come from SystemPallet as spendable (ED already excluded).
+  // Foreign-asset pallets return raw balances, so ED must still be subtracted.
+  const ed = isNative ? 0n : BigInt(asset.existentialDeposit)
+  const transferable = balance - ed - fee
 
   return transferable > 0n ? transferable : 0n
 }
@@ -103,7 +107,7 @@ const getTransferableAmountForAsset = async <
 
   const fee = originFee && isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n
 
-  return computeTransferableAmount(api, sender, chain, asset, fee)
+  return computeTransferableAmount(api, sender, chain, asset, fee, isNativeAsset)
 }
 
 const getTransferableAmountForAssets = async <
@@ -127,6 +131,8 @@ const getTransferableAmountForAssets = async <
 
   const originFee = await getOriginFeeOrThrow(options, currency)
 
+  const nativeAssetInfo = api.findNativeAssetInfoOrThrow(chain)
+
   return Promise.all(
     assets.map(asset =>
       computeTransferableAmount(
@@ -134,7 +140,8 @@ const getTransferableAmountForAssets = async <
         sender,
         chain,
         asset,
-        isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n
+        isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n,
+        isAssetEqual(nativeAssetInfo, asset)
       )
     )
   )

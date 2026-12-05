@@ -46,9 +46,8 @@ describe('getTransferableAmount', () => {
     vi.mocked(abstractDecimals).mockImplementation(amount => BigInt(amount))
   })
 
-  test('subtracts XCM fee for native asset', async () => {
+  test('subtracts XCM fee for native asset (balance is already ED-adjusted)', async () => {
     const balance = 1000n
-    const ed = 100n
     const fee = 200n
 
     findAssetInfoOrThrowSpy.mockReturnValue({
@@ -63,7 +62,8 @@ describe('getTransferableAmount', () => {
 
     const result = await getTransferableAmount(baseOptions)
 
-    expect(result).toBe(balance - ed - fee)
+    // Native balance from SystemPallet is spendable (ED already excluded).
+    expect(result).toBe(balance - fee)
     expect(getOriginXcmFee).toHaveBeenCalledWith({
       api: mockApi,
       buildTx,
@@ -99,7 +99,7 @@ describe('getTransferableAmount', () => {
   })
 
   test('returns 0 when transferable amount is negative', async () => {
-    const balance = 250n
+    const balance = 150n
     const fee = 200n
 
     findAssetInfoOrThrowSpy.mockReturnValue({
@@ -114,6 +114,28 @@ describe('getTransferableAmount', () => {
 
     const result = await getTransferableAmount(baseOptions)
     expect(result).toBe(0n)
+  })
+
+  test('does not subtract ED twice for native asset', async () => {
+    const spendableBalance = 150n
+    const ed = 100n
+    const fee = 40n
+
+    findAssetInfoOrThrowSpy.mockReturnValue({
+      symbol: 'DOT',
+      decimals: 10,
+      existentialDeposit: String(ed)
+    } as TAssetInfo)
+    findNativeAssetInfoOrThrowSpy.mockReturnValue({ symbol: 'DOT' } as TAssetInfo)
+    vi.mocked(isAssetEqual).mockReturnValue(true)
+    // SystemPallet already returns spendable balance (ED excluded).
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(spendableBalance)
+    vi.mocked(getOriginXcmFee).mockResolvedValue({ fee } as TXcmFeeDetail)
+
+    const result = await getTransferableAmount(baseOptions)
+
+    // Correct: spendable - fee. Buggy old behavior would give spendable - ed - fee = 10.
+    expect(result).toBe(spendableBalance - fee)
   })
 
   test('does not subtract the fee when the selected fee asset does not pay the origin fee', async () => {
@@ -141,7 +163,6 @@ describe('getTransferableAmount', () => {
 
   test('subtracts the fee for native asset paid in native when a fee asset is selected', async () => {
     const balance = 1000n
-    const ed = 100n
     const fee = 200n
     const doton = { symbol: 'DOTON', decimals: 18, existentialDeposit: '100' } as TAssetInfo
 
@@ -158,7 +179,8 @@ describe('getTransferableAmount', () => {
       feeAsset: { symbol: 'DOT' }
     })
 
-    expect(result).toBe(balance - ed - fee)
+    // Native balance is already ED-adjusted.
+    expect(result).toBe(balance - fee)
   })
 
   test('throws error when XCM fee is undefined for native asset', async () => {
