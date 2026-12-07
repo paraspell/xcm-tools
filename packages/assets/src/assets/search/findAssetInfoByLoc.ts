@@ -2,7 +2,11 @@ import { deepEqual, type TLocation } from '@paraspell/sdk-common'
 
 import { compareLocations } from '../../location'
 import type { TAssetInfo } from '../../types'
+import { normalizeAccountKey20Case } from '../normalizeHexCase'
 import { canonicalizeLocation } from '../normalizeLocation'
+
+const comparable = (location: TLocation) =>
+  normalizeAccountKey20Case(canonicalizeLocation(location))
 
 export const findAssetInfoByLoc = (
   foreignAssets: TAssetInfo[],
@@ -12,8 +16,6 @@ export const findAssetInfoByLoc = (
     return foreignAssets.find(asset => compareLocations(location, asset))
   }
 
-  const normalizedLocation = canonicalizeLocation(location)
-  return foreignAssets.find(asset =>
-    deepEqual(normalizedLocation, canonicalizeLocation(asset.location))
-  )
+  const normalizedLocation = comparable(location)
+  return foreignAssets.find(asset => deepEqual(normalizedLocation, comparable(asset.location)))
 }

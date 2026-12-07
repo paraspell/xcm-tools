@@ -29,4 +29,19 @@ describe('findAssetInfoById', () => {
 
     expect(() => findAssetInfoById(assets, '1')).toThrow(new DuplicateAssetIdError('1'))
   })
+  it('matches a 0x address regardless of letter case', () => {
+    const weth = {
+      assetId: '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2',
+      symbol: 'WETH'
+    } as TAssetInfo
+
+    expect(findAssetInfoById([weth], '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2')).toEqual(weth)
+    expect(findAssetInfoById([weth], '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2')).toEqual(weth)
+  })
+
+  it('keeps non-hex ids case-sensitive', () => {
+    const assets = [{ assetId: 'vDOT', symbol: 'vDOT' } as TAssetInfo]
+
+    expect(findAssetInfoById(assets, 'VDOT')).toBeUndefined()
+  })
 })
