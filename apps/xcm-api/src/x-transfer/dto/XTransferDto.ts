@@ -27,7 +27,9 @@ export const CustomAssetInfoSchema = z.object({
   decimals: z.number().int().nonnegative(),
   location: LocationSchema,
   assetId: z.string().optional(),
-  existentialDeposit: z.string(),
+  existentialDeposit: z.string().regex(/^\d+$/, {
+    message: 'Existential deposit must be a non-negative integer string',
+  }),
   isFeeAsset: z.boolean().optional(),
   isNative: z.boolean().optional(),
   alias: z.string().optional(),

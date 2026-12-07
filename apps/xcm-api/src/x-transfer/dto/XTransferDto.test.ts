@@ -109,3 +109,62 @@ describe('endpoint schemas', () => {
     ).toBe(false);
   });
 });
+
+describe('custom asset existentialDeposit schema', () => {
+  const baseCustomAsset = {
+    symbol: 'USDT_CUSTOM',
+    decimals: 6,
+    assetId: '1984',
+    location: {
+      parents: 1,
+      interior: {
+        X3: [
+          { Parachain: 1000 },
+          { PalletInstance: 50 },
+          { GeneralIndex: 1984 },
+        ],
+      },
+    },
+  };
+
+  it.each(['0', '1', '10000000', '1000000000000000000'])(
+    'accepts valid non-negative integer string %s',
+    (existentialDeposit) => {
+      const parsed = CustomAssetInfoSchema.parse({
+        ...baseCustomAsset,
+        existentialDeposit,
+      });
+      expect(parsed.existentialDeposit).toBe(existentialDeposit);
+      expect(typeof parsed.existentialDeposit).toBe('string');
+    },
+  );
+
+  it.each([
+    '0.1',
+    '1.5',
+    '-10000000',
+    '-1',
+    '1e6',
+    'abc',
+    '',
+    '   ',
+    ' 100 ',
+    '1_000',
+  ])(
+    'rejects fractional, negative, empty, or non-numeric existentialDeposit %j',
+    (existentialDeposit) => {
+      const directResult = CustomAssetInfoSchema.safeParse({
+        ...baseCustomAsset,
+        existentialDeposit,
+      });
+      expect(directResult.success).toBe(false);
+
+      const optionsResult = BuilderOptionsSchema.safeParse({
+        customAssets: {
+          AssetHubPolkadot: [{ ...baseCustomAsset, existentialDeposit }],
+        },
+      });
+      expect(optionsResult.success).toBe(false);
+    },
+  );
+});
