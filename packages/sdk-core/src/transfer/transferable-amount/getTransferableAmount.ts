@@ -7,14 +7,12 @@ import type {
   WithOptionalAmount
 } from '@paraspell/assets'
 import { isAssetEqual } from '@paraspell/assets'
-import type { TSubstrateChain } from '@paraspell/sdk-common'
 import { replaceBigInt } from '@paraspell/sdk-common'
 
-import type { PolkadotApi } from '../../api'
 import { getAssetBalanceInternal } from '../../balance'
 import { UnableToComputeError } from '../../errors'
-import type { TGetTransferableAmountOptions, TPerAssetResult } from '../../types'
-import { abstractDecimals, validateAddress } from '../../utils'
+import type { TGetTransferableAmountOptions, TPerAssetResult, TTxFactory } from '../../types'
+import { abstractDecimals, formatUnits, validateAddress } from '../../utils'
 import { getOriginXcmFee } from '../fees'
 import { resolveCurrency, resolveFeeAsset } from '../utils'
 
@@ -51,23 +49,21 @@ const getOriginFeeOrThrow = async <TApi, TRes, TSigner, TCustomChain extends str
   return result
 }
 
-const computeTransferableAmount = async <TApi, TRes, TSigner, TCustomChain extends string = never>(
-  api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
-  sender: string,
-  chain: TSubstrateChain,
-  asset: TAssetInfo,
-  fee: bigint
-): Promise<bigint> => {
-  const balance = await getAssetBalanceInternal({
-    api,
-    address: sender,
-    chain,
-    asset
-  })
+const overrideBuildTxAmount =
+  <TRes>(buildTx: TTxFactory<TRes>, amount: bigint, decimals: number): TTxFactory<TRes> =>
+  (overrideAmount, relative, isDryRunBypass) =>
+    overrideAmount === undefined
+      ? buildTx(formatUnits(amount, decimals), false, isDryRunBypass)
+      : buildTx(overrideAmount, relative, isDryRunBypass)
 
-  const isNativeAsset = isAssetEqual(api.findNativeAssetInfoOrThrow(chain), asset)
-  let transferable = balance - fee
-  if (!isNativeAsset) transferable -= BigInt(asset.existentialDeposit)
+const computeTransferableAmount = (
+  balance: bigint,
+  asset: TAssetInfo,
+  fee: bigint,
+  reserveEd = true
+): bigint => {
+  const ed = reserveEd ? BigInt(asset.existentialDeposit) : 0n
+  const transferable = balance - ed - fee
 
   return transferable > 0n ? transferable : 0n
 }
@@ -87,7 +83,7 @@ const getTransferableAmountForAsset = async <
   >,
   resolvedFeeAsset: WithOptionalAmount<TAssetInfo> | undefined
 ): Promise<bigint> => {
-  const { api, sender, origin: chain, currency } = options
+  const { api, sender, origin: chain, currency, buildTx } = options
 
   const asset = api.findAssetInfoOrThrow(chain, currency)
 
@@ -99,13 +95,22 @@ const getTransferableAmountForAsset = async <
   const mayPayOriginInSendingAsset =
     isNativeAsset || (resolvedFeeAsset && isAssetEqual(resolvedFeeAsset, asset))
 
+  const balance = await getAssetBalanceInternal({ api, address: sender, chain, asset })
+  const estimateWithBalance = isNativeAsset && balance > amount
+
   const originFee = mayPayOriginInSendingAsset
-    ? await getOriginFeeOrThrow(options, { ...currency, amount })
+    ? await getOriginFeeOrThrow(
+        estimateWithBalance
+          ? { ...options, buildTx: overrideBuildTxAmount(buildTx, balance, asset.decimals) }
+          : options,
+        { ...currency, amount: estimateWithBalance ? balance : amount }
+      )
     : undefined
 
-  const fee = originFee && isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n
+  const isFeePaidInAsset = originFee !== undefined && isAssetEqual(originFee.asset, asset)
+  const fee = isFeePaidInAsset ? originFee.fee : 0n
 
-  return computeTransferableAmount(api, sender, chain, asset, fee)
+  return computeTransferableAmount(balance, asset, fee, !(isNativeAsset && isFeePaidInAsset))
 }
 
 const getTransferableAmountForAssets = async <
@@ -130,11 +135,9 @@ const getTransferableAmountForAssets = async <
   const originFee = await getOriginFeeOrThrow(options, currency)
 
   return Promise.all(
-    assets.map(asset =>
+    assets.map(async asset =>
       computeTransferableAmount(
-        api,
-        sender,
-        chain,
+        await getAssetBalanceInternal({ api, address: sender, chain, asset }),
         asset,
         isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n
       )
