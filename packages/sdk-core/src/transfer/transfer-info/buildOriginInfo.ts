@@ -30,8 +30,16 @@ export const buildOriginInfo = async <TApi, TRes, TSigner, TCustomChain extends 
 
     const balanceAfter = balance - assetAmount
 
+    // The native asset balance is already net of the existential deposit: the system pallet
+    // reports free minus max(frozen - reserved, ED). Comparing the remainder against ED again
+    // would require 2 x ED to stay on chain. Non-native balances are the raw pallet balance,
+    // so there the ED floor still applies.
+    const isNativeAsset = isAssetEqual(asset, api.findNativeAssetInfoOrThrow(origin))
+
     return {
-      sufficient: balanceAfter >= BigInt(asset.existentialDeposit),
+      sufficient: isNativeAsset
+        ? balanceAfter >= 0n
+        : balanceAfter >= BigInt(asset.existentialDeposit),
       balance,
       balanceAfter,
       asset
