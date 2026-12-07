@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import type { PolkadotApi } from '../../api'
 import { getAssetBalanceInternal } from '../../balance'
 import type { TGetTransferableAmountOptions, TXcmFeeDetail } from '../../types'
-import { abstractDecimals } from '../../utils'
+import { abstractDecimals, formatUnits } from '../../utils'
 import { getOriginXcmFee } from '../fees'
 import { resolveCurrency, resolveFeeAsset } from '../utils'
 import { getTransferableAmount } from './getTransferableAmount'
@@ -140,7 +140,7 @@ describe('getTransferableAmount', () => {
   })
 
   test('subtracts the fee for native asset paid in native when a fee asset is selected', async () => {
-    const balance = 1000n
+    const balance = 5000n
     const fee = 200n
     const doton = { symbol: 'DOTON', decimals: 18, existentialDeposit: '100' } as TAssetInfo
 
@@ -158,6 +158,55 @@ describe('getTransferableAmount', () => {
     })
 
     expect(result).toBe(balance - fee)
+    expect(getOriginXcmFee).toHaveBeenCalledWith(
+      expect.objectContaining({ currency: { symbol: 'DOTON', amount: balance } })
+    )
+  })
+
+  test('estimates the native origin fee with the full balance when it exceeds the amount', async () => {
+    const balance = 5000n
+    const fee = 200n
+    const dot = { symbol: 'DOT', decimals: 10, existentialDeposit: '100' } as TAssetInfo
+
+    findAssetInfoOrThrowSpy.mockReturnValue(dot)
+    vi.mocked(isAssetEqual).mockReturnValue(true)
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(balance)
+    vi.mocked(getOriginXcmFee).mockResolvedValue({ fee, asset: dot } as TXcmFeeDetail)
+    vi.mocked(formatUnits).mockReturnValue('0.0000005')
+
+    const result = await getTransferableAmount(baseOptions)
+
+    expect(result).toBe(balance - fee)
+    expect(getOriginXcmFee).toHaveBeenCalledWith(
+      expect.objectContaining({ currency: { symbol: 'DOT', amount: balance } })
+    )
+
+    const [{ buildTx: feeBuildTx }] = vi.mocked(getOriginXcmFee).mock.calls[0]
+    await feeBuildTx()
+
+    expect(formatUnits).toHaveBeenCalledWith(balance, dot.decimals)
+    expect(buildTx).toHaveBeenCalledWith('0.0000005', false, undefined)
+  })
+
+  test('reserves the existential deposit for native asset when a foreign fee asset pays the origin fee', async () => {
+    const balance = 1000n
+    const ed = 100n
+    const dot = { symbol: 'DOT', decimals: 10, existentialDeposit: '100' } as TAssetInfo
+    const usdt = { symbol: 'USDT', decimals: 6, existentialDeposit: '100' } as TAssetInfo
+
+    findAssetInfoOrThrowSpy.mockReturnValue(dot)
+    findNativeAssetInfoOrThrowSpy.mockReturnValue(dot)
+    vi.mocked(resolveFeeAsset).mockReturnValue(usdt)
+    vi.mocked(isAssetEqual).mockImplementation((a, b) => a.symbol === b.symbol)
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(balance)
+    vi.mocked(getOriginXcmFee).mockResolvedValue({ fee: 50n, asset: usdt } as TXcmFeeDetail)
+
+    const result = await getTransferableAmount({ ...baseOptions, feeAsset: { symbol: 'USDT' } })
+
+    expect(result).toBe(balance - ed)
+    expect(getOriginXcmFee).toHaveBeenCalledWith(
+      expect.objectContaining({ buildTx, currency: { symbol: 'DOT', amount: 1000n } })
+    )
   })
 
   test('throws error when XCM fee is undefined for native asset', async () => {
