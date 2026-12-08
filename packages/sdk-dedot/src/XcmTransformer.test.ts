@@ -1,4 +1,5 @@
 import { NumberFormatError } from "@paraspell/sdk-core";
+import type { PortableType } from "dedot/codecs";
 import { decodeAddress, isEvmAddress } from "dedot/utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -133,6 +134,54 @@ describe("XcmTransformer", () => {
       [{ X1: "Here" }, { type: "X1", value: { type: "Here" } }],
     ])("transforms a single-key variant %#", (input, expected) => {
       expect(transform(input)).toEqual(expected);
+    });
+
+    it("keeps string values of variants that wrap a unit-only enum in the registry", () => {
+      const enumType = (
+        id: number,
+        members: [name: string, typeId?: number][],
+      ): PortableType => ({
+        id,
+        path: [],
+        params: [],
+        docs: [],
+        typeDef: {
+          type: "Enum",
+          value: {
+            members: members.map(([name, typeId], index) => ({
+              name,
+              index,
+              docs: [],
+              fields:
+                typeId === undefined
+                  ? []
+                  : [
+                      {
+                        name: undefined,
+                        typeId,
+                        typeName: undefined,
+                        docs: [],
+                      },
+                    ],
+            })),
+          },
+        },
+      });
+      const types = {
+        0: enumType(0, [
+          ["Token", 1],
+          ["NetworkId", 2],
+        ]),
+        1: enumType(1, [["DOT"]]),
+        2: enumType(2, [["Polkadot"], ["ByGenesis", 1]]),
+      };
+
+      expect(
+        transform([{ Token: "DOT" }, { NetworkId: "Polkadot" }], { types }),
+      ).toEqual([
+        { type: "Token", value: "DOT" },
+        { type: "NetworkId", value: { type: "Polkadot" } },
+      ]);
     });
 
     it("transforms fields in a multi-key object", () => {
