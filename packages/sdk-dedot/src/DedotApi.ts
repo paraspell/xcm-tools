@@ -59,6 +59,7 @@ import { DedotClient, WsProvider } from "dedot";
 import {
   blake2AsHex,
   decodeAddress,
+  encodeAddress,
   hexToU8a,
   isHex,
   stringToU8a,
@@ -71,6 +72,37 @@ import { findCodecByType } from "./utils";
 import { computeOriginFee } from "./utils/computeOriginFee";
 import { createKeyringPair } from "./utils/signer";
 import { transform } from "./XcmTransformer";
+
+const ACCOUNT_ID_HEX_LENGTH = 66;
+
+const isAccountIdHex = (value: string) =>
+  value.length === ACCOUNT_ID_HEX_LENGTH && /^0x[0-9a-fA-F]+$/.test(value);
+
+// A raw 32-byte hex public key is rejected by the node with `-32602: Invalid
+// params` on account-keyed system calls; SS58 is accepted by every adapter.
+const normalizeRpcKey = (module: string, method: string, key: string): string => {
+  if (module === "system" && method === "accountNextIndex" && isAccountIdHex(key)) {
+    return encodeAddress(key);
+  }
+  return key;
+};
+
+const u8aToHexString = (value: Uint8Array) =>
+  `0x${Array.from(value)
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")}`;
+
+// getFromRpc is typed Promise<string> and its consumers hash the text
+// (generateMessageId) or strip the 0x prefix (getParaEthTransferFees), so raw
+// dedot values are normalised to the hex string the rest of the SDK expects.
+const toRpcResultHex = (value: unknown): string => {
+  if (value === null || value === undefined) return "0x";
+  if (typeof value === "string") return value;
+  if (typeof value === "number") return `0x${value.toString(16).padStart(8, "0")}`;
+  if (typeof value === "bigint") return `0x${value.toString(16).padStart(8, "0")}`;
+  if (value instanceof Uint8Array) return u8aToHexString(value);
+  return String(value);
+};
 
 const clientPool = createClientCache<TDedotApi>(
   MAX_CLIENTS,
@@ -282,7 +314,8 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
         `RPC method ${module}.${method} not available`,
       );
     }
-    return await rpcModule(key);
+    const value = await rpcModule(normalizeRpcKey(module, method, key));
+    return toRpcResultHex(value);
   }
 
   blake2AsHex(data: Uint8Array) {

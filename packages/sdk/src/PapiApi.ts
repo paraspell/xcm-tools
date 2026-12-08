@@ -315,6 +315,7 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
     const value = await this.api._request(`${module}_${method}`, [
       module === 'system' && isHex(key) && !isAddress(key) ? AccountId().dec(key) : key
     ])
+    if (value === null || value === undefined) return '0x'
     return isHex(value) ? value : '0x' + value.toString(16).padStart(8, '0')
   }
 

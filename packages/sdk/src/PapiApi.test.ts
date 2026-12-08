@@ -2752,6 +2752,15 @@ describe('PapiApi', () => {
       expect(result).toBe('0x0000007b')
     })
 
+    it('should return 0x when the RPC returns null or undefined', async () => {
+      vi.spyOn(mockPolkadotClient, '_request')
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(undefined)
+
+      await expect(papiApi.getFromRpc('state', 'getStorage', '0xkey')).resolves.toBe('0x')
+      await expect(papiApi.getFromRpc('state', 'getStorage', '0xkey')).resolves.toBe('0x')
+    })
+
     it('should call _request with converted key for system module when key is hex', async () => {
       const module = 'system'
       const method = 'doSomething'

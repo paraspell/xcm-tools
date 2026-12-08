@@ -41,6 +41,7 @@ vi.mock("dedot", () => ({
 vi.mock("dedot/utils", () => ({
   blake2AsHex: vi.fn().mockReturnValue("0xabcdef"),
   decodeAddress: vi.fn().mockReturnValue(new Uint8Array([1, 2, 3])),
+  encodeAddress: vi.fn((key: string) => `ss58(${key})`),
   hexToU8a: vi
     .fn()
     .mockImplementation(
@@ -1334,6 +1335,47 @@ describe("DedotApi", () => {
         dedotApi.getFromRpc("state", "getStorage", "0xkey"),
       ).resolves.toBe("0xvalue");
       expect(rpcMethod).toHaveBeenCalledExactlyOnceWith("0xkey");
+    });
+
+    it("normalises a numeric RPC result to the 32-bit hex string", async () => {
+      const rpcMethod = vi.fn().mockReturnValue(58);
+      Object.assign(mockApiRaw.rpc, { system_accountNextIndex: rpcMethod });
+
+      await expect(
+        dedotApi.getFromRpc("system", "accountNextIndex", "5GrwvaEF"),
+      ).resolves.toBe("0x0000003a");
+    });
+
+    it("normalises null and undefined RPC results to 0x", async () => {
+      const rpcMethod = vi.fn().mockReturnValueOnce(null).mockReturnValueOnce(undefined);
+      Object.assign(mockApiRaw.rpc, { state_getStorage: rpcMethod });
+
+      await expect(
+        dedotApi.getFromRpc("state", "getStorage", "0xkey"),
+      ).resolves.toBe("0x");
+      await expect(
+        dedotApi.getFromRpc("state", "getStorage", "0xkey"),
+      ).resolves.toBe("0x");
+    });
+
+    it("normalises a Uint8Array RPC result to hex", async () => {
+      const rpcMethod = vi.fn().mockReturnValue(new Uint8Array([0xde, 0xad]));
+      Object.assign(mockApiRaw.rpc, { state_getStorage: rpcMethod });
+
+      await expect(
+        dedotApi.getFromRpc("state", "getStorage", "0xkey"),
+      ).resolves.toBe("0xdead");
+    });
+
+    it("converts a 32-byte hex account key to SS58 for system.accountNextIndex", async () => {
+      const rpcMethod = vi.fn().mockReturnValue(1);
+      Object.assign(mockApiRaw.rpc, { system_accountNextIndex: rpcMethod });
+      const hexKey = `0x${"11".repeat(32)}`;
+
+      await expect(
+        dedotApi.getFromRpc("system", "accountNextIndex", hexKey),
+      ).resolves.toBe("0x00000001");
+      expect(rpcMethod).toHaveBeenCalledWith(`ss58(${hexKey})`);
     });
 
     it("rejects missing RPC methods", async () => {
