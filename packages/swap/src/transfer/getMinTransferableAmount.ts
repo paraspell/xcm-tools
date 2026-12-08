@@ -1,9 +1,9 @@
-import { getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
+import { getExistentialDeposit, getNativeAssetSymbol, isAssetEqual } from '@paraspell/sdk-core';
 
 import type ExchangeChain from '../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions } from '../types';
 import type { TTransformedOptions } from '../types/TRouter';
-import { getSwapFee } from './fees';
+import { getSwapOriginFee } from './getSwapOriginFee';
 import {
   createToExchangeBuilder,
   prepareTransformedOptions,
@@ -33,10 +33,10 @@ const computeExchangeMinAmount = async <TApi, TRes, TSigner, TCustomChain extend
     return existentialDeposit + 1n;
   }
 
-  const { result } = await getSwapFee(dex, options);
-  const swapFee = result.fee;
+  const { fee, asset } = await getSwapOriginFee(dex, options, false);
+  const originFee = isAssetEqual(asset, exchange.assetFrom) ? fee : 0n;
 
-  return existentialDeposit + swapFee + 1n;
+  return existentialDeposit + originFee + 1n;
 };
 
 export const getMinTransferableAmount = async <

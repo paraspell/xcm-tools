@@ -1,6 +1,11 @@
 import type { TPapiApi } from '@paraspell/sdk';
-import type { PolkadotApi, TAssetInfo, TXcmFeeDetail } from '@paraspell/sdk-core';
-import { getBalance, getExistentialDeposit, getNativeAssetSymbol } from '@paraspell/sdk-core';
+import type { PolkadotApi, TAssetInfo, TXcmFeeDetailWithForwardedXcm } from '@paraspell/sdk-core';
+import {
+  getAssetBalanceInternal,
+  getBalance,
+  getExistentialDeposit,
+  getNativeAssetSymbol,
+} from '@paraspell/sdk-core';
 import type { TSubstrateChain } from '@paraspell/sdk-pjs';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -13,10 +18,13 @@ import type {
   TOriginInfo,
   TTransformedOptions,
 } from '../types/TRouter';
-import { getSwapFee } from './fees';
+import { getSwapOriginFee } from './getSwapOriginFee';
 import { getTransferableAmount } from './getTransferableAmount';
 import {
+  canUseExecuteTransfer,
   createToExchangeBuilder,
+  getSwapExecuteOriginXcmFee,
+  isFilteredError,
   prepareTransformedOptions,
   validateTransferOptions,
 } from './utils';
@@ -24,7 +32,7 @@ import {
 vi.mock('@paraspell/sdk-core', { spy: true });
 
 vi.mock('./utils');
-vi.mock('./fees');
+vi.mock('./getSwapOriginFee');
 
 const mockApi = {} as PolkadotApi<unknown, unknown, unknown>;
 
@@ -131,6 +139,7 @@ const createExchangeChainStub = (): ExchangeChain =>
 describe('getTransferableAmount', () => {
   it('delegates to the SDK builder when origin differs from exchange chain', async () => {
     const builderMock = { getTransferableAmount: vi.fn().mockResolvedValue(123n) };
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue(sdkAsset);
 
     vi.mocked(prepareTransformedOptions).mockResolvedValue({
       dex: createExchangeChainStub(),
@@ -157,31 +166,101 @@ describe('getTransferableAmount', () => {
       api: mockApi,
     });
     expect(getBalance).not.toHaveBeenCalled();
-    expect(getSwapFee).not.toHaveBeenCalled();
+    expect(getSwapOriginFee).not.toHaveBeenCalled();
     expect(validateTransferOptions).toHaveBeenCalledWith({ ...initialOptions, api: mockApi });
   });
 
-  it('computes transferable amount locally when already on exchange chain', async () => {
+  it('subtracts the execute fee when the swap is an execute on origin', async () => {
+    const dex = createExchangeChainStub();
+    const options = createTransformedOptions({
+      origin: createOriginInfo('Polkadot'),
+      exchange: createExchangeInfo('DOT'),
+      amount: 1000n,
+    });
+
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({ dex, options });
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue(sdkAsset);
+    vi.mocked(canUseExecuteTransfer).mockReturnValue(true);
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(10_000n);
+    vi.mocked(getSwapExecuteOriginXcmFee).mockResolvedValue({
+      fee: 150n,
+      asset: sdkAsset,
+    } as TXcmFeeDetailWithForwardedXcm<false>);
+
+    const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(result).toBe(9_850n);
+    expect(getSwapExecuteOriginXcmFee).toHaveBeenCalledWith(
+      dex,
+      { ...options, amount: 10_000n },
+      false,
+    );
+    expect(createToExchangeBuilder).not.toHaveBeenCalled();
+  });
+
+  it('does not subtract execute fees paid in a different asset', async () => {
     vi.mocked(prepareTransformedOptions).mockResolvedValue({
       dex: createExchangeChainStub(),
       options: createTransformedOptions({
-        origin: undefined,
-        exchange: createExchangeInfo('HDX'),
+        origin: createOriginInfo('Polkadot'),
+        exchange: createExchangeInfo('DOT'),
+        amount: 1000n,
       }),
     });
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue(sdkAsset);
+    vi.mocked(canUseExecuteTransfer).mockReturnValue(true);
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(10_000n);
+    vi.mocked(getSwapExecuteOriginXcmFee).mockResolvedValue({
+      fee: 100n,
+      asset: routerAsset,
+    } as TXcmFeeDetailWithForwardedXcm<false>);
+
+    const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(result).toBe(10_000n);
+  });
+
+  it('falls back to the SDK builder when the execute is filtered', async () => {
+    const builderMock = { getTransferableAmount: vi.fn().mockResolvedValue(123n) };
+
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({
+      dex: createExchangeChainStub(),
+      options: createTransformedOptions({
+        origin: createOriginInfo('Polkadot'),
+        exchange: createExchangeInfo('DOT'),
+        amount: 1000n,
+      }),
+    });
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue(sdkAsset);
+    vi.mocked(canUseExecuteTransfer).mockReturnValue(true);
+    vi.mocked(getAssetBalanceInternal).mockResolvedValue(10_000n);
+    vi.mocked(getSwapExecuteOriginXcmFee).mockRejectedValue(new Error('Filtered'));
+    vi.mocked(isFilteredError).mockReturnValue(true);
+    vi.mocked(createToExchangeBuilder).mockReturnValue(builderMock as never);
+
+    const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(result).toBe(123n);
+    expect(builderMock.getTransferableAmount).toHaveBeenCalledTimes(1);
+  });
+
+  it('computes transferable amount locally when already on exchange chain', async () => {
+    const dex = createExchangeChainStub();
+    const options = createTransformedOptions({
+      origin: undefined,
+      exchange: createExchangeInfo('HDX'),
+    });
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({ dex, options });
 
     vi.mocked(getBalance).mockResolvedValue(2000n);
     vi.mocked(getExistentialDeposit).mockReturnValue(100n);
     vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
-    const swapDetail: TXcmFeeDetail = {
+    const originFeeDetail: TXcmFeeDetailWithForwardedXcm<false> = {
       fee: 300n,
       feeType: 'dryRun',
-      asset: {
-        ...sdkAsset,
-        symbol: 'HDX',
-      },
+      asset: options.exchange.assetFrom,
     };
-    vi.mocked(getSwapFee).mockResolvedValue({ result: swapDetail, amountOut: 0n });
+    vi.mocked(getSwapOriginFee).mockResolvedValue(originFeeDetail);
 
     const result = await getTransferableAmount({
       ...createOptions({ from: undefined }),
@@ -196,7 +275,30 @@ describe('getTransferableAmount', () => {
       currency: expect.objectContaining({ location: routerAsset.location }),
     });
     expect(getExistentialDeposit).toHaveBeenCalledWith('Hydration', expect.anything());
-    expect(getSwapFee).toHaveBeenCalledTimes(1);
+    expect(getSwapOriginFee).toHaveBeenCalledWith(dex, options, false);
+  });
+
+  it('does not subtract origin fee paid in a different fee asset', async () => {
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({
+      dex: createExchangeChainStub(),
+      options: createTransformedOptions({
+        origin: undefined,
+        exchange: createExchangeInfo('HDX'),
+      }),
+    });
+
+    vi.mocked(getBalance).mockResolvedValue(2000n);
+    vi.mocked(getExistentialDeposit).mockReturnValue(100n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+    vi.mocked(getSwapOriginFee).mockResolvedValue({
+      fee: 300n,
+      feeType: 'dryRun',
+      asset: sdkAsset,
+    });
+
+    const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(result).toBe(1900n);
   });
 
   it('does not subtract swap fee when the sent asset is not the native token', async () => {
@@ -215,6 +317,6 @@ describe('getTransferableAmount', () => {
     const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
 
     expect(result).toBe(900n);
-    expect(getSwapFee).not.toHaveBeenCalled();
+    expect(getSwapOriginFee).not.toHaveBeenCalled();
   });
 });

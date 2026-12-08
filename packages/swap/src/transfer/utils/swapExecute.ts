@@ -10,6 +10,10 @@ import {
   getOriginXcmFee,
   getXcmFee,
   handleSwapExecuteTransfer,
+  isAssetEqual,
+  isExternalChain,
+  localizeLocation,
+  pickCompatibleXcmVersion,
   RoutingResolutionError,
 } from '@paraspell/sdk-core';
 
@@ -158,6 +162,11 @@ export const getSwapExecuteXcmFee = async <
     );
   }
 
+  if (!feeAsset && result.origin.fee !== undefined) {
+    const { fee } = await getSwapExecuteOriginXcmFee(dex, options, disableFallback);
+    if (fee !== undefined) result.origin.fee = fee;
+  }
+
   return { result, amountOut };
 };
 
@@ -188,14 +197,40 @@ export const getSwapExecuteOriginXcmFee = async <
 
   assertCurrencyCore(currencyFrom);
 
-  return getOriginXcmFee({
+  const chain = origin?.chain ?? exchange.chain;
+  const destChain = destination?.chain ?? exchange.chain;
+
+  const result = await getOriginXcmFee({
     api,
     buildTx,
-    origin: origin?.chain ?? exchange.chain,
-    destination: destination?.chain ?? exchange.chain,
+    origin: chain,
+    destination: destChain,
     sender: evmSenderAddress ?? sender,
     currency: { ...currencyFrom, amount },
     feeAsset,
     disableFallback,
   });
+
+  const nativeAsset = api.findNativeAssetInfoOrThrow(chain);
+
+  if (
+    result.fee === undefined ||
+    feeAsset ||
+    isExternalChain(destChain) ||
+    !isAssetEqual(result.asset, nativeAsset)
+  ) {
+    return result;
+  }
+
+  const deliveryFee = await api.getDeliveryFee(
+    chain,
+    Array.isArray(result.forwardedXcms) ? result.forwardedXcms : [],
+    nativeAsset,
+    localizeLocation(chain, nativeAsset.location),
+    pickCompatibleXcmVersion(api, chain, destChain),
+  );
+
+  result.fee += deliveryFee;
+
+  return result;
 };

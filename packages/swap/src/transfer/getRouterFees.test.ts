@@ -7,8 +7,10 @@ import type {
 } from '@paraspell/sdk-core';
 import {
   DryRunFailedError,
+  getOriginXcmFee,
   getXcmFee,
   handleSwapExecuteTransfer,
+  isAssetEqual,
   RoutingResolutionError,
 } from '@paraspell/sdk-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -95,6 +97,9 @@ describe('getRouterFees', () => {
     vi.mocked(getToExchangeFee).mockResolvedValue(toExchangeFeeValue);
     vi.mocked(getFromExchangeFee).mockResolvedValue(toDestFeeValue);
     vi.mocked(getXcmFee).mockResolvedValue(executeTransferResult);
+    vi.mocked(getOriginXcmFee).mockResolvedValue(executeTransferResult.origin);
+    vi.mocked(isAssetEqual).mockReturnValue(false);
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue({ symbol: 'DOT' });
     vi.mocked(handleSwapExecuteTransfer).mockResolvedValue('mock-tx');
   });
 
@@ -202,11 +207,7 @@ describe('getRouterFees', () => {
           ...toExchangeFeeValue.hops,
           {
             chain: exchangeChain,
-            result: {
-              ...swapFee,
-              fee: (swapFee.fee ?? 0n) + (toDestFeeValue.origin.fee ?? 0n),
-              isExchange: true,
-            },
+            result: { ...swapFee, isExchange: true },
           },
           ...toDestFeeValue.hops,
         ],

@@ -2,6 +2,7 @@ import { isAssetEqual, type TAsset, type TAssetInfo } from '@paraspell/assets'
 import { isExternalChain, type TSubstrateChain } from '@paraspell/sdk-common'
 
 import { getParaId } from '../../../chains/config'
+import { AmountTooLowError } from '../../../errors'
 import { getParaEthTransferFees } from '../../../transfer'
 import type { TCreateSwapXcmInternalOptions, TTransferFeeEstimates } from '../../../types'
 import { createAsset } from '../../asset'
@@ -257,6 +258,12 @@ export const createSwapExecuteXcm = async <
             suffixXcm: snowbridgeInstructions
           })
   } else if (destChain) {
+    if (!hasSeparateFeeAsset && amountOut <= destReserveFee) {
+      throw new AmountTooLowError(
+        'Asset amount is too low to cover the fees, please increase the amount.'
+      )
+    }
+
     exchangeToDestXcm = createBaseExecuteXcm({
       api,
       chain: exchangeChain,

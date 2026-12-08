@@ -133,7 +133,7 @@ export const getSwapInfo = async <TApi, TRes, TSigner, TCustomChain extends stri
           result: {
             asset: exchange.assetTo,
             xcmFee: {
-              fee: swapChain.fee + receivingInfo.origin.xcmFee.fee,
+              fee: swapChain.fee,
               asset: swapChain.asset,
             },
             isExchange: true,

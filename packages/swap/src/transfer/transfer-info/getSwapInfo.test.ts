@@ -294,7 +294,7 @@ describe('getSwapInfo', () => {
           chain: 'Hydration',
           result: {
             asset: usdtAsset,
-            xcmFee: { fee: swapFee.fee + receivingInfo.origin.xcmFee.fee, asset: dotAsset },
+            xcmFee: { fee: swapFee.fee, asset: dotAsset },
             isExchange: true,
           },
         },

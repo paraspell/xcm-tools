@@ -340,6 +340,14 @@ export abstract class PolkadotApi<TApi, TRes, TSigner, TCustomChain extends stri
     version: Version,
     transformXcm: boolean
   ): Promise<bigint>
+  abstract getDeliveryFee(
+    chain: TSubstrateChain,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    forwardedXcm: any[],
+    asset: TAssetInfo,
+    assetLocalizedLoc: TLocation,
+    version: Version
+  ): Promise<bigint>
   abstract getFromRpc(module: string, method: string, key: string): Promise<string>
   abstract blake2AsHex(data: Uint8Array): string
   abstract xxhashAsHex(data: Uint8Array): string

@@ -4,7 +4,7 @@ import type {
   TExchangeChain,
   TXcmFeeDetailWithForwardedXcm,
 } from '@paraspell/sdk-core';
-import { DryRunFailedError, getOriginXcmFee } from '@paraspell/sdk-core';
+import { DryRunFailedError, getOriginXcmFee, isAssetEqual } from '@paraspell/sdk-core';
 import type { PolkadotClient } from 'polkadot-api';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -84,6 +84,8 @@ describe('getSwapOriginFee', () => {
     });
     vi.mocked(getToExchangeOriginFee).mockResolvedValue(toExchangeOriginValue);
     vi.mocked(getOriginXcmFee).mockResolvedValue(executeOriginValue);
+    mockApi.findNativeAssetInfoOrThrow = vi.fn().mockReturnValue({ symbol: 'DOT' });
+    vi.mocked(isAssetEqual).mockReturnValue(false);
   });
 
   describe('Execute transfer path', () => {
