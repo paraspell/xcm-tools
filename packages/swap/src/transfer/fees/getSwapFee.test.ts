@@ -1,15 +1,22 @@
 import type { PolkadotApi, TAssetInfo } from '@paraspell/sdk-core';
-import { AmountTooLowError, applyDecimalAbstraction, getOriginXcmFee } from '@paraspell/sdk-core';
+import {
+  AmountTooLowError,
+  applyDecimalAbstraction,
+  BatchMode,
+  getOriginXcmFee,
+} from '@paraspell/sdk-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type ExchangeChain from '../../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions, TTransformedOptions } from '../../types';
 import { createSwapTx } from '../createSwapTx';
+import { buildFromExchangeExtrinsic } from '../utils';
 import { getSwapFee } from './getSwapFee';
 
 const mockApi = {} as PolkadotApi<unknown, unknown, unknown>;
 
 vi.mock('../createSwapTx');
+vi.mock('../utils');
 vi.mock('@paraspell/sdk-core', { spy: true });
 
 describe('getSwapFee', () => {
@@ -103,6 +110,42 @@ describe('getSwapFee', () => {
       }),
       true,
     );
+  });
+
+  it('batches swap with exchange -> destination transfer when destination is set', async () => {
+    const callBatchMethod = vi.fn().mockReturnValue('batchTx');
+    const destOptions = {
+      ...options,
+      exchange: { ...options.exchange, api: { callBatchMethod } },
+      destination: { chain: 'AssetHubPolkadot', address: 'Bob' },
+      api: mockApi,
+    } as unknown as typeof options;
+
+    vi.mocked(createSwapTx).mockResolvedValue({ tx: 'swapTx', amountOut: 150n });
+    vi.mocked(buildFromExchangeExtrinsic).mockResolvedValue('toDestTx');
+    vi.mocked(getOriginXcmFee).mockResolvedValue({
+      fee: 1n,
+      asset: dotAsset,
+      feeType: 'dryRun',
+    });
+
+    await getSwapFee(exchange, destOptions);
+
+    expect(getOriginXcmFee).toHaveBeenCalledWith(
+      expect.objectContaining({ origin: 'TEST_CHAIN', destination: 'AssetHubPolkadot' }),
+    );
+
+    const buildTx = vi.mocked(getOriginXcmFee).mock.calls[0][0].buildTx;
+
+    expect(await buildTx()).toBe('batchTx');
+    expect(buildFromExchangeExtrinsic).toHaveBeenCalledWith({
+      exchange: destOptions.exchange,
+      destination: destOptions.destination,
+      amount: 150n,
+      sender: '0xSender',
+      api: mockApi,
+    });
+    expect(callBatchMethod).toHaveBeenCalledWith(['swapTx', 'toDestTx'], BatchMode.BATCH_ALL);
   });
 
   it('propagates non-AmountTooLowError from createSwapTx', async () => {

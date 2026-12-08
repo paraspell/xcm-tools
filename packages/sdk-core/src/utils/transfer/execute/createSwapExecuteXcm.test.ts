@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest'
 
 import { PolkadotApi } from '../../../api'
 import { getParaId } from '../../../chains/config'
+import { AmountTooLowError } from '../../../errors'
 import { getParaEthTransferFees } from '../../../transfer'
 import type { TCreateSwapXcmInternalOptions } from '../../../types'
 import { createAsset } from '../../asset'
@@ -206,6 +207,20 @@ describe('createSwapExecuteXcm', () => {
     expect(result).toEqual({
       [Version.V4]: [...PREPARED_XCM.prefix, { RefundSurplus: undefined }]
     })
+  })
+
+  it('throws AmountTooLowError when amount out does not cover the destination reserve fee', async () => {
+    vi.mocked(isMultiHopSwap).mockReturnValue(false)
+    vi.mocked(createAsset).mockReturnValue(ASSET)
+    vi.mocked(prepareCommonExecuteXcm).mockReturnValue(PREPARED_XCM)
+
+    const options = createOptions({
+      destChain: 'AssetHubPolkadot',
+      assetInfoTo: { ...ASSET_TO, amount: 20n }
+    })
+
+    await expect(createSwapExecuteXcm(options)).rejects.toThrow(AmountTooLowError)
+    expect(createBaseExecuteXcm).not.toHaveBeenCalled()
   })
 
   describe('Ethereum destination', () => {

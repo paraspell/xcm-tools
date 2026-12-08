@@ -80,6 +80,7 @@ class ConcreteApi extends PolkadotApi<unknown, unknown, unknown, 'MyCustom'> {
   getPaymentInfo = () => Promise.resolve({ partialFee: 0n, weight: { refTime: 0n, proofSize: 0n } })
   getXcmWeight = () => Promise.resolve({ refTime: 0n, proofSize: 0n })
   getXcmPaymentApiFee = () => Promise.resolve(0n)
+  getDeliveryFee = () => Promise.resolve(0n)
   getFromRpc = () => Promise.resolve('')
   blake2AsHex = () => ''
   xxhashAsHex = () => ''

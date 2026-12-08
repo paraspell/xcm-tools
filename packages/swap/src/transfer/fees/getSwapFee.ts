@@ -1,9 +1,15 @@
 import type { TConditionalXcmFeeDetail } from '@paraspell/sdk-core';
-import { AmountTooLowError, applyDecimalAbstraction, getOriginXcmFee } from '@paraspell/sdk-core';
+import {
+  AmountTooLowError,
+  applyDecimalAbstraction,
+  BatchMode,
+  getOriginXcmFee,
+} from '@paraspell/sdk-core';
 
 import type ExchangeChain from '../../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions, TTransformedOptions } from '../../types';
 import { createSwapTx } from '../createSwapTx';
+import { buildFromExchangeExtrinsic } from '../utils';
 
 export const getSwapFee = async <
   TApi,
@@ -25,6 +31,7 @@ export const getSwapFee = async <
   const {
     sender,
     exchange: { assetFrom, api },
+    destination,
     amount,
   } = options;
   let amountOut: bigint;
@@ -45,15 +52,23 @@ export const getSwapFee = async <
         ? { amount: applyDecimalAbstraction(overrideAmount, assetFrom.decimals, true) }
         : {}),
     };
-    const { tx } = await createSwapTx(exchange, txOptions, isForFeeEstimation);
-    return tx;
+    const { tx, amountOut } = await createSwapTx(exchange, txOptions, isForFeeEstimation);
+    if (!destination) return tx;
+    const toDestTx = await buildFromExchangeExtrinsic({
+      exchange: options.exchange,
+      destination,
+      amount: amountOut,
+      sender,
+      api: options.api,
+    });
+    return api.callBatchMethod([tx, toDestTx], BatchMode.BATCH_ALL);
   };
 
   const result = await getOriginXcmFee({
     api,
     buildTx,
     origin: exchange.chain,
-    destination: exchange.chain,
+    destination: destination?.chain ?? exchange.chain,
     sender,
     currency: {
       location: assetFrom.location,
