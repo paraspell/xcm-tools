@@ -5,6 +5,7 @@
 
 import { snakeToCamel } from "@paraspell/sdk-common";
 import { NumberFormatError } from "@paraspell/sdk-core";
+import type { TypeRegistry } from "dedot/codecs";
 import { decodeAddress, isEvmAddress } from "dedot/utils";
 
 const isValidSubstrateAddress = (address: string): boolean => {
@@ -32,9 +33,33 @@ export const checkAndConvertToNumberOrBigInt = (input: string) => {
   return bigIntValue;
 };
 
-export const transform = (obj: any): any => {
+const isFlatEnumVariant = (
+  { types }: Pick<TypeRegistry, "types">,
+  key: string,
+  value: string,
+) =>
+  Object.values(types).some(
+    ({ typeDef }) =>
+      typeDef.type === "Enum" &&
+      typeDef.value.members.some(({ name, fields }) => {
+        if (name !== key || fields.length !== 1) return false;
+        const { typeDef: fieldTypeDef } = types[fields[0].typeId];
+        return (
+          fieldTypeDef.type === "Enum" &&
+          fieldTypeDef.value.members.every(
+            (member) => member.fields.length === 0,
+          ) &&
+          fieldTypeDef.value.members.some((member) => member.name === value)
+        );
+      }),
+  );
+
+export const transform = (
+  obj: any,
+  registry?: Pick<TypeRegistry, "types">,
+): any => {
   if (Array.isArray(obj)) {
-    return obj.map(transform);
+    return obj.map((item): unknown => transform(item, registry));
   } else if (typeof obj === "object" && obj !== null) {
     const keys = Object.keys(obj);
 
@@ -59,7 +84,7 @@ export const transform = (obj: any): any => {
       } else if (key === "system") {
         return {
           type: "System",
-          value: transform(value),
+          value: transform(value, registry),
         };
       } else if (key === "Id" || key === "Signed") {
         return {
@@ -123,18 +148,22 @@ export const transform = (obj: any): any => {
         return {
           type: key,
           value: {
-            asset: transform(value.asset),
+            asset: transform(value.asset, registry),
           },
-        };
-      } else if (key === "X1" && Array.isArray(value)) {
-        return {
-          type: key,
-          value: value.map(transform),
         };
       } else if (key === "Fungible") {
         return {
           type: key,
           value: value,
+        };
+      } else if (
+        typeof value === "string" &&
+        registry &&
+        isFlatEnumVariant(registry, key, value)
+      ) {
+        return {
+          type: key,
+          value,
         };
       } else if (typeof value === "string" && !value.startsWith("0x")) {
         return {
@@ -151,7 +180,7 @@ export const transform = (obj: any): any => {
       } else {
         return {
           type: key,
-          value: transform(value),
+          value: transform(value, registry),
         };
       }
     } else {
@@ -217,7 +246,7 @@ export const transform = (obj: any): any => {
             type: v,
           };
         } else {
-          newObj[k] = transform(v);
+          newObj[k] = transform(v, registry);
         }
       }
       return newObj;

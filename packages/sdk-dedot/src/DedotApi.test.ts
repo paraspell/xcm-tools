@@ -245,7 +245,10 @@ describe("DedotApi", () => {
 
       const result = dedotApi.deserializeExtrinsics(serialized);
 
-      expect(transform).toHaveBeenCalledWith({ key: "value" });
+      expect(transform).toHaveBeenCalledWith(
+        { key: "value" },
+        mockApiRaw.registry,
+      );
       expect(mockApiRaw.tx.xcmPallet.methodName).toHaveBeenCalled();
       expect(result).toBe(mockTx);
     });
@@ -280,7 +283,7 @@ describe("DedotApi", () => {
       vi.mocked(transform).mockReturnValue({ val: "transformed" });
 
       const result = await dedotApi.queryState(serialized);
-      expect(transform).toHaveBeenCalledWith("addr");
+      expect(transform).toHaveBeenCalledWith("addr", mockApiRaw.registry);
       expect(mockApiRaw.query.system.account).toHaveBeenCalledWith({
         val: "transformed",
       });
@@ -301,7 +304,10 @@ describe("DedotApi", () => {
       ]);
 
       const result = await dedotApi.queryState(serialized);
-      expect(transform).toHaveBeenCalledWith(["addr", "extra"]);
+      expect(transform).toHaveBeenCalledWith(
+        ["addr", "extra"],
+        mockApiRaw.registry,
+      );
       expect(mockApiRaw.query.system.account).toHaveBeenCalledWith([
         { val: "transformed" },
         { val: "transformed" },

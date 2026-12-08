@@ -162,7 +162,7 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
 
   deserializeExtrinsics(serialized: TSerializedExtrinsics) {
     const { params } = serialized;
-    const transformedParams = transform(params);
+    const transformedParams = transform(params, this.api.registry);
     const values = Object.values(transformedParams);
     const { module, method } = this.convertToDedotCall(serialized);
     return this.api.tx[module][method](...values);
@@ -188,14 +188,16 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
     const { params } = serialized;
     const { module, method } = this.convertToDedotCall(serialized);
     return this.api.query[module][method](
-      transform(params.length > 1 ? params : params[0]),
+      transform(params.length > 1 ? params : params[0], this.api.registry),
     );
   }
 
   queryRuntimeApi<T>(serialized: TSerializedRuntimeApiQuery): Promise<T> {
     const { params } = serialized;
     const { module, method } = this.convertToDedotCall(serialized);
-    return this.api.call[module][method](...params.map(transform));
+    return this.api.call[module][method](
+      ...params.map((param) => transform(param, this.api.registry)),
+    );
   }
 
   callBatchMethod(calls: TDedotExtrinsic[], mode: BatchMode) {
