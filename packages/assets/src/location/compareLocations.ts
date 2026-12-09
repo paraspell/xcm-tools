@@ -1,10 +1,24 @@
 import type { TAssetInfo } from '../types'
 
-const sanitizeLocation = (location: string): string => location.replace(/"(\d+),(\d+)"/g, '"$1$2"')
+/**
+ * Removes quotes around comma‑separated numbers inside a stringified location.
+ * This is used to make a best‑effort comparison between a raw location string
+ * (which may contain numbers as strings) and the parsed `TAssetInfo.location`.
+ */
+const sanitizeLocation = (location: string): string =>
+  location.replace(/"(\d+),(\d+)"/g, '"$1$2"')
+
+// JSON.stringify throws when it encounters a bigint. The replacer converts any
+// bigint values to their string representation so that the location can be
+// safely stringified and compared.
+const bigintReplacer = (_key: string, value: unknown) =>
+  typeof value === 'bigint' ? value.toString() : value
 
 export const compareLocations = (input: string, asset: TAssetInfo): boolean => {
   const sanitizedInput = sanitizeLocation(input)
-  const assetMLStr = JSON.stringify(asset.location)
+
+  // Safely stringify the asset location, handling possible bigint junctions.
+  const assetMLStr = JSON.stringify(asset.location, bigintReplacer)
 
   const sanitizedAssetMLStr = sanitizeLocation(assetMLStr)
 

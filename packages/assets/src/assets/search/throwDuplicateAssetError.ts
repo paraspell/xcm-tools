@@ -1,6 +1,12 @@
 import { DuplicateAssetError } from '../../errors'
 import type { TAssetInfo } from '../../types'
 
+// Replacer for JSON.stringify that converts bigint values to strings.
+// This prevents `TypeError: Do not know how to serialize a BigInt` when
+// an asset's location contains bigint junctions.
+const bigintReplacer = (_key: string, value: unknown) =>
+  typeof value === 'bigint' ? value.toString() : value
+
 export const throwDuplicateAssetError = (
   symbol: string,
   nativeMatches: TAssetInfo[],
@@ -16,7 +22,7 @@ export const throwDuplicateAssetError = (
         const idOrLocation =
           asset.assetId !== undefined
             ? `ID:${asset.assetId}`
-            : `Location:${JSON.stringify(asset.location)}`
+            : `Location:${JSON.stringify(asset.location, bigintReplacer)}`
         return `${asset.alias} (${idOrLocation})`
       })
       .join(', ')
