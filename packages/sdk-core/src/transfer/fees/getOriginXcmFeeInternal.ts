@@ -90,7 +90,7 @@ export const getOriginXcmFeeInternal = async <
 
     return {
       fee: paddedFee,
-      asset: dryRunResult.asset,
+      asset: api.findNativeAssetInfoOrThrow(origin),
       feeType: 'paymentInfo',
       dryRunError: dryRunResult.dryRunError,
       sufficient: false

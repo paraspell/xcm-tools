@@ -202,7 +202,7 @@ describe('getOriginXcmFeeInternal', () => {
 
     expect(res).toEqual({
       fee: 999n,
-      asset: mockAsset,
+      asset: nativeAsset,
       feeType: 'paymentInfo',
       dryRunError: { reason: 'fail' },
       sufficient: false
