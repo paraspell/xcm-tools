@@ -115,29 +115,10 @@ describe('normalizeAmountAll', () => {
     expect(result.options.currency).not.toBe(options.currency)
   })
 
-  it('uses executeWithSwap when swapOptions is provided and amount is AMOUNT_ALL', async () => {
-    const transferable = 456n
-    const initialBuildTx = vi.fn()
-    const finalBuildTx = vi.fn()
-
-    const swapOptions = {
-      currencyTo: { symbol: 'DOT' },
-      exchange: undefined,
-      slippage: 1
-    }
-
-    vi.mocked(executeWithSwap).mockImplementation(async (_opts, executor) => {
-      const routerBuilder = {
-        getTransferableAmount: vi.fn<() => Promise<bigint>>().mockResolvedValue(transferable)
-      }
-      return executor(routerBuilder as never)
-    })
-
-    const createTxFactory = vi.fn()
-    const currencyMock = vi
-      .fn()
-      .mockImplementationOnce(() => ({ createTxFactory: vi.fn(() => initialBuildTx) }))
-      .mockImplementationOnce(() => ({ createTxFactory: vi.fn(() => finalBuildTx) }))
+  it('returns original options when swapOptions is provided and amount is AMOUNT_ALL', async () => {
+    const buildTx = vi.fn()
+    const createTxFactory = vi.fn(() => buildTx)
+    const currencyMock = vi.fn()
 
     const builder = {
       currency: currencyMock,
@@ -151,20 +132,19 @@ describe('normalizeAmountAll', () => {
 
     const options = createOptions({
       currency: { symbol: 'ACA', amount: AMOUNT_ALL },
-      swapOptions
+      swapOptions: {
+        currencyTo: { symbol: 'DOT' },
+        exchange: undefined,
+        slippage: 1
+      }
     })
 
     const result = await normalizeAmountAll(mockApi, builder, options)
 
-    expect(executeWithSwap).toHaveBeenCalledWith(
-      expect.objectContaining({ api: mockApi, swapOptions }),
-      expect.any(Function)
-    )
+    expect(executeWithSwap).not.toHaveBeenCalled()
     expect(getTransferableAmountInternal).not.toHaveBeenCalled()
-    expect(result.buildTx).toBe(finalBuildTx)
-    expect(result.options.isAmountAll).toBe(true)
-    expect(Array.isArray(result.options.currency)).toBe(false)
-    if (Array.isArray(result.options.currency)) throw new Error('Expected single asset currency')
-    expect(result.options.currency.amount).toBe(transferable)
+    expect(currencyMock).not.toHaveBeenCalled()
+    expect(result.buildTx).toBe(buildTx)
+    expect(result.options).toEqual({ api: mockApi, isAmountAll: true, ...options })
   })
 })
