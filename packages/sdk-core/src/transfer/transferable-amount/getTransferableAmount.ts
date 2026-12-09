@@ -83,9 +83,9 @@ const getTransferableAmountForAsset = async <
   >,
   resolvedFeeAsset: WithOptionalAmount<TAssetInfo> | undefined
 ): Promise<bigint> => {
-  const { api, sender, origin: chain, currency, buildTx } = options
+  const { api, sender, origin: chain, destination, currency, buildTx } = options
 
-  const asset = api.findAssetInfoOrThrow(chain, currency)
+  const asset = api.findAssetInfoOrThrow(chain, currency, destination)
 
   const amount = abstractDecimals(currency.amount, asset.decimals, api)
 
