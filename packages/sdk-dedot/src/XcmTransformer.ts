@@ -126,7 +126,7 @@ export const transform = (
         return {
           type: key,
           value: {
-            chainId: value.chainId,
+            chainId: BigInt(value.chainId),
           },
         };
       } else if (key === "AccountKey20") {
