@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { PolkadotApi } from '../../api'
+import { AMOUNT_ALL, MIN_AMOUNT } from '../../constants'
 import { UnsupportedOperationError } from '../../errors'
 import type { TSwapExtension } from '../../extensions'
 import { registerSwapExtension } from '../../extensions'
@@ -30,7 +31,8 @@ const mockBuilderInstance = {
   evmSenderAddress: vi.fn().mockReturnThis(),
   recipient: vi.fn().mockReturnThis(),
   slippagePct: vi.fn().mockReturnThis(),
-  onStatusChange: vi.fn().mockReturnThis()
+  onStatusChange: vi.fn().mockReturnThis(),
+  getTransferableAmount: vi.fn()
 }
 
 const MockSwapBuilder = vi.fn(() => mockBuilderInstance) as unknown as TSwapExtension['SwapBuilder']
@@ -290,6 +292,21 @@ describe('swapUtils', () => {
 
       expect(executor).toHaveBeenCalledWith(mockBuilderInstance)
       expect(result).toBe(expectedResult)
+    })
+
+    it('should resolve AMOUNT_ALL to the transferable amount before calling executor', async () => {
+      const transferable = 123n
+      mockBuilderInstance.getTransferableAmount.mockResolvedValue(transferable)
+      const options = createBaseOptions({ currency: { symbol: 'DOT', amount: AMOUNT_ALL } })
+      const executor = vi.fn().mockResolvedValue('execution-result')
+
+      const result = await executeWithSwap(options, executor)
+
+      expect(mockBuilderInstance.amount).toHaveBeenCalledWith(MIN_AMOUNT)
+      expect(mockBuilderInstance.getTransferableAmount).toHaveBeenCalledOnce()
+      expect(mockBuilderInstance.amount).toHaveBeenLastCalledWith(transferable)
+      expect(executor).toHaveBeenCalledWith(mockBuilderInstance)
+      expect(result).toBe('execution-result')
     })
   })
 

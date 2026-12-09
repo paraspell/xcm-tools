@@ -1,4 +1,4 @@
-import { DEFAULT_SWAP_SLIPPAGE, EXCHANGE_CHAINS } from '../../constants'
+import { AMOUNT_ALL, DEFAULT_SWAP_SLIPPAGE, EXCHANGE_CHAINS, MIN_AMOUNT } from '../../constants'
 import { UnsupportedOperationError } from '../../errors'
 import { getSwapExtensionOrThrow } from '../../extensions'
 import type {
@@ -115,8 +115,13 @@ export const executeWithSwap = async <TApi, TRes, TSigner, T, TCustomChain exten
   options: TTransferOptionsWithSwap<TApi, TRes, TSigner, TCustomChain>,
   executor: (builder: TSwapBuilder<TApi, TRes, TSigner, TCustomChain>) => Promise<T>
 ) => {
+  const { currency } = options
   const swapBuilder = createSwapBuilder(options)
-  return executor(swapBuilder)
+
+  if (Array.isArray(currency) || currency.amount !== AMOUNT_ALL) return executor(swapBuilder)
+
+  const transferable = await swapBuilder.amount(MIN_AMOUNT).getTransferableAmount()
+  return executor(swapBuilder.amount(transferable))
 }
 
 export const normalizeExchange = (exchange: TExchangeInput): TExchangeInput =>

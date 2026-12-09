@@ -2,13 +2,7 @@ import type { PolkadotApi } from '../api'
 import { AMOUNT_ALL, MIN_AMOUNT } from '../constants'
 import { getTransferableAmountInternal } from '../transfer'
 import type { TTransferBaseOptions, TTransferOptions, TTxFactory } from '../types'
-import {
-  assertCurrencyCore,
-  assertSender,
-  assertSubstrateOrigin,
-  assertToIsString,
-  executeWithSwap
-} from '../utils'
+import { assertCurrencyCore, assertSender, assertSubstrateOrigin, assertToIsString } from '../utils'
 import type { GeneralBuilder } from './Builder'
 
 export const normalizeAmountAll = async <
@@ -29,7 +23,7 @@ export const normalizeAmountAll = async <
 
   const isAmountAll = !Array.isArray(currency) && currency.amount === AMOUNT_ALL
 
-  if (!isAmountAll)
+  if (!isAmountAll || swapOptions)
     return { options: { api, isAmountAll, ...options }, buildTx: builder['createTxFactory']() }
 
   assertSubstrateOrigin(from)
@@ -44,20 +38,16 @@ export const normalizeAmountAll = async <
   assertSender(options.sender)
   assertCurrencyCore(currency)
 
-  const transferable = swapOptions
-    ? await executeWithSwap({ ...options, api, from, swapOptions }, builder =>
-        builder.getTransferableAmount()
-      )
-    : await getTransferableAmountInternal({
-        api,
-        buildTx,
-        origin: from,
-        destination: options.to,
-        sender: options.sender,
-        feeAsset: options.feeAsset,
-        version: options.version,
-        currency: { ...currency, amount: MIN_AMOUNT }
-      })
+  const transferable = await getTransferableAmountInternal({
+    api,
+    buildTx,
+    origin: from,
+    destination: options.to,
+    sender: options.sender,
+    feeAsset: options.feeAsset,
+    version: options.version,
+    currency: { ...currency, amount: MIN_AMOUNT }
+  })
 
   const finalBuildTx = builder
     .currency({
