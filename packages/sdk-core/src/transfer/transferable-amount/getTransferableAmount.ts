@@ -110,7 +110,10 @@ const getTransferableAmountForAsset = async <
   const isFeePaidInAsset = originFee !== undefined && isAssetEqual(originFee.asset, asset)
   const fee = isFeePaidInAsset ? originFee.fee : 0n
 
-  return computeTransferableAmount(balance, asset, fee, !(isNativeAsset && isFeePaidInAsset))
+  // Native balances come from SystemPallet.getBalance, which already returns the
+  // spendable balance (free - max(frozen - reserved, ED)), so the ED must never be
+  // subtracted again for native assets, regardless of which asset pays the fee.
+  return computeTransferableAmount(balance, asset, fee, !isNativeAsset)
 }
 
 const getTransferableAmountForAssets = async <
@@ -134,12 +137,17 @@ const getTransferableAmountForAssets = async <
 
   const originFee = await getOriginFeeOrThrow(options, currency)
 
+  const nativeAssetInfo = api.findNativeAssetInfoOrThrow(chain)
+
   return Promise.all(
     assets.map(async asset =>
       computeTransferableAmount(
         await getAssetBalanceInternal({ api, address: sender, chain, asset }),
         asset,
-        isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n
+        isAssetEqual(originFee.asset, asset) ? originFee.fee : 0n,
+        // Native balances are already spendable (ED reserved by getBalance), so
+        // never subtract the ED again for the native asset. See single-asset path.
+        !isAssetEqual(nativeAssetInfo, asset)
       )
     )
   )

@@ -188,9 +188,8 @@ describe('getTransferableAmount', () => {
     expect(buildTx).toHaveBeenCalledWith('0.0000005', false, undefined)
   })
 
-  test('reserves the existential deposit for native asset when a foreign fee asset pays the origin fee', async () => {
+  test('does not subtract the existential deposit for native asset when a foreign fee asset pays the origin fee', async () => {
     const balance = 1000n
-    const ed = 100n
     const dot = { symbol: 'DOT', decimals: 10, existentialDeposit: '100' } as TAssetInfo
     const usdt = { symbol: 'USDT', decimals: 6, existentialDeposit: '100' } as TAssetInfo
 
@@ -203,7 +202,9 @@ describe('getTransferableAmount', () => {
 
     const result = await getTransferableAmount({ ...baseOptions, feeAsset: { symbol: 'USDT' } })
 
-    expect(result).toBe(balance - ed)
+    // Native balance is already spendable (ED reserved by getBalance) and the fee
+    // is paid in USDT, so nothing is subtracted from the DOT balance.
+    expect(result).toBe(balance)
     expect(getOriginXcmFee).toHaveBeenCalledWith(
       expect.objectContaining({ buildTx, currency: { symbol: 'DOT', amount: 1000n } })
     )
@@ -273,6 +274,38 @@ describe('getTransferableAmount', () => {
     expect(getOriginXcmFee).toHaveBeenCalledWith(
       expect.objectContaining({ currency: currenciesOptions.currency })
     )
+  })
+
+  test('does not subtract the existential deposit for the native element of a currency array', async () => {
+    const fee = 200n
+    const ed = 100n
+    const dot = {
+      symbol: 'DOT',
+      decimals: 10,
+      existentialDeposit: '100',
+      amount: 1000n,
+      isFeeAsset: false
+    } as WithAmount<TAssetInfo>
+
+    findNativeAssetInfoOrThrowSpy.mockReturnValue(dot)
+    mockResolvedAssets([dot, usdt])
+    vi.mocked(getAssetBalanceInternal).mockResolvedValueOnce(1000n).mockResolvedValueOnce(500n)
+    vi.mocked(getOriginXcmFee).mockResolvedValue({
+      fee,
+      asset: { symbol: 'USDT' }
+    } as TXcmFeeDetail)
+
+    const result = await getTransferableAmount({
+      ...currenciesOptions,
+      currency: [
+        { symbol: 'DOT', amount: 1000n },
+        { symbol: 'USDT', amount: 1000n }
+      ]
+    })
+
+    // DOT is native: its balance is already spendable and the fee is paid in USDT,
+    // so neither ED nor fee is subtracted. USDT is non-native: ED and fee apply.
+    expect(result).toEqual([1000n, 500n - ed - fee])
   })
 
   test('returns 0 for array elements with negative transferable amounts', async () => {
