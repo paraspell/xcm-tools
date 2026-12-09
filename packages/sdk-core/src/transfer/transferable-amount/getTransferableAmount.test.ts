@@ -64,6 +64,11 @@ describe('getTransferableAmount', () => {
     const result = await getTransferableAmount(baseOptions)
 
     expect(result).toBe(balance - fee)
+    expect(findAssetInfoOrThrowSpy).toHaveBeenCalledWith(
+      'Astar',
+      { symbol: 'DOT', amount: 1000n },
+      'BifrostPolkadot'
+    )
     expect(getOriginXcmFee).toHaveBeenCalledWith({
       api: mockApi,
       buildTx,
