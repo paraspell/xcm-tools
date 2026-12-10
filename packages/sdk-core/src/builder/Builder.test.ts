@@ -537,6 +537,54 @@ describe('Builder', () => {
       expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
     })
 
+    it('should not carry per-transfer options such as keepAlive across batched items', async () => {
+      await Builder(mockApi)
+        .from('Polkadot')
+        .to('Polkadot')
+        .currency({ symbol: 'DOT', amount: AMOUNT })
+        .recipient(ADDRESS)
+        .sender(ADDRESS)
+        .ahAddress(ADDRESS)
+        .feeAsset({ symbol: 'DOT' })
+        .xcmVersion(Version.V4)
+        .customPallet('Balances', 'transfer_allow_death')
+        .keepAlive(false)
+        .addToBatch()
+        .from('Polkadot')
+        .to('Polkadot')
+        .currency({ symbol: 'DOT', amount: AMOUNT })
+        .recipient(ADDRESS)
+        .addToBatch()
+        .buildBatch()
+
+      expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
+      expect(createTransferOrSwap).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({
+          from: 'Polkadot',
+          to: 'Polkadot',
+          keepAlive: false,
+          version: Version.V4,
+          pallet: 'Balances',
+          method: 'transfer_allow_death',
+          sender: ADDRESS,
+          ahAddress: ADDRESS,
+          feeAsset: { symbol: 'DOT' }
+        })
+      )
+
+      const secondCallOptions = vi.mocked(createTransferOrSwap).mock.calls[1][0]
+      expect(secondCallOptions.from).toBe('Polkadot')
+      expect(secondCallOptions.to).toBe('Polkadot')
+      expect(secondCallOptions.keepAlive).toBeUndefined()
+      expect(secondCallOptions.version).toBeUndefined()
+      expect(secondCallOptions.pallet).toBeUndefined()
+      expect(secondCallOptions.method).toBeUndefined()
+      expect(secondCallOptions.sender).toBeUndefined()
+      expect(secondCallOptions.ahAddress).toBeUndefined()
+      expect(secondCallOptions.feeAsset).toBeUndefined()
+    })
+
     it('should throw if trying to build when transactions are batched', async () => {
       await expect(
         Builder(mockApi)
