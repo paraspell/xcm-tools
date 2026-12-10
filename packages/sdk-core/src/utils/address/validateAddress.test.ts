@@ -7,7 +7,10 @@ import { InvalidAddressError } from '../../errors'
 import type { TAddress } from '../../types'
 import { validateAddress } from './validateAddress'
 
-vi.mock('viem')
+vi.mock('viem', async importActual => ({
+  ...(await importActual()),
+  isAddress: vi.fn()
+}))
 
 describe('validateAddress', () => {
   const mockApi = {
@@ -94,14 +97,29 @@ describe('validateAddress', () => {
     )
   })
 
-  it('should skip validation for public key format (0x prefix but not EVM address)', () => {
-    const address: TAddress = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef12'
+  it('should not throw for a 32-byte public key on non-EVM chain', () => {
+    const address: TAddress = '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef'
     const chain: TChain = 'Polkadot'
 
     vi.spyOn(mockApi, 'isChainEvm').mockReturnValue(false)
     vi.mocked(isAddress).mockReturnValue(false)
 
     expect(() => validateAddress(mockApi, address, chain)).not.toThrow()
+  })
+
+  it.each([
+    ['33 bytes', '0x021234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef'],
+    ['odd length', '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdefa'],
+    ['31 bytes', '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcd'],
+    ['non-hex characters', '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdeg']
+  ])('should throw InvalidAddressError for invalid public key (%s)', (_, address) => {
+    const chain: TChain = 'Polkadot'
+
+    vi.spyOn(mockApi, 'isChainEvm').mockReturnValue(false)
+    vi.mocked(isAddress).mockReturnValue(false)
+
+    expect(() => validateAddress(mockApi, address, chain)).toThrow(InvalidAddressError)
+    expect(() => validateAddress(mockApi, address, chain)).toThrow(`Invalid address: ${address}`)
   })
 
   it('should validate Substrate address when API is provided and address is valid', () => {

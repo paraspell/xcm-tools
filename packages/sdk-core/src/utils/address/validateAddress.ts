@@ -1,5 +1,5 @@
 import { isTLocation, type TChain } from '@paraspell/sdk-common'
-import { isAddress } from 'viem'
+import { isAddress, isHash } from 'viem'
 
 import type { PolkadotApi } from '../../api'
 import { InvalidAddressError } from '../../errors'
@@ -33,6 +33,9 @@ export const validateAddress = <TApi, TRes, TSigner, TCustomChain extends string
     }
 
     if (isPublicKeyFormat) {
+      if (!isHash(address)) {
+        throw new InvalidAddressError(`Invalid address: ${address}`)
+      }
       return
     }
 
