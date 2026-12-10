@@ -142,6 +142,11 @@ const XcmTransferFormContent: FC<Props> = ({
   const chainOptions = [...CHAINS, ...Object.keys(customChains)];
   const customChainNames = Object.keys(customChains);
 
+  const isAhAddressApplicable = (from: TChain, to: TChain) =>
+    isChainEvmImpl(from, { customChainAssets }) &&
+    isChainEvmImpl(to, { customChainAssets }) &&
+    from !== to;
+
   const [editingChainName, setEditingChainName] = useState<string | null>(null);
   const [editingAsset, setEditingAsset] = useState<{
     key: string;
@@ -176,12 +181,13 @@ const XcmTransferFormContent: FC<Props> = ({
     name: MAIN_FORM_NAME,
     initialValues: initialValues ?? queryState,
     transformValues: (values) => {
-      const { from, to, keepAlive, swapOptions } = values;
+      const { from, to, keepAlive, swapOptions, ahAddress } = values;
       return {
         ...values,
         // Use keepAlive only for local transfers
         keepAlive:
           from === to && !isSwapActive(swapOptions) ? keepAlive : false,
+        ahAddress: isAhAddressApplicable(from, to) ? ahAddress : '',
       };
     },
     validate: {
@@ -512,10 +518,7 @@ const XcmTransferFormContent: FC<Props> = ({
 
   const colorScheme = useComputedColorScheme();
 
-  const showAhAddress =
-    isChainEvmImpl(from, { customChainAssets }) &&
-    isChainEvmImpl(to, { customChainAssets }) &&
-    from !== to;
+  const showAhAddress = isAhAddressApplicable(from, to);
 
   const isLocalTransfer = from === to;
 
