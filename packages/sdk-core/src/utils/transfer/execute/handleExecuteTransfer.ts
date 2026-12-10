@@ -1,4 +1,4 @@
-import { MAX_WEIGHT, MIN_FEE } from '../../../constants'
+import { EXECUTE_FEE_PADDING, MAX_WEIGHT, MIN_FEE } from '../../../constants'
 import {
   AmountTooLowError,
   DryRunFailedError,
@@ -22,8 +22,6 @@ import { createDirectExecuteXcm } from './createExecuteXcm'
 
 const getFeeFromResult = (result?: TDryRunChainResult): bigint =>
   result?.success ? result.fee : MIN_FEE
-
-const FEE_PADDING_PERCENTAGE = 40
 
 export const handleExecuteTransfer = async <
   TApi,
@@ -137,13 +135,13 @@ export const handleExecuteTransfer = async <
     })
   }
 
-  const originFee = padValueBy(dryRunResult.origin.fee, FEE_PADDING_PERCENTAGE)
+  const originFee = padValueBy(dryRunResult.origin.fee, EXECUTE_FEE_PADDING)
   const reserveFee = padValueBy(
     getFeeFromResult(dryRunResult.hops.at(0)?.result),
-    FEE_PADDING_PERCENTAGE
+    EXECUTE_FEE_PADDING
   )
   const destFee =
-    padValueBy(getFeeFromResult(dryRunResult.destination), FEE_PADDING_PERCENTAGE) +
+    padValueBy(getFeeFromResult(dryRunResult.destination), EXECUTE_FEE_PADDING) +
     (edDeposit ?? 0n)
 
   if (!resolvedFeeAssetInfo) checkAmount(reserveFee)

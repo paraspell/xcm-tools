@@ -1,13 +1,20 @@
 import type { TCurrencyInputWithAmount, TSingleCurrencyInputWithAmount } from '@paraspell/assets'
+import { isAssetEqual } from '@paraspell/assets'
 
 import { getAssetBalanceInternal } from '../../balance'
+import { EXECUTE_FEE_PADDING, MIN_FEE } from '../../constants'
 import { AmountTooLowError } from '../../errors'
 import type { TGetMinTransferableAmountOptions, TPerAssetResult } from '../../types'
 import { padValueBy, validateAddress } from '../../utils'
 import { dryRunInternal } from '../dry-run'
 import { getXcmFee as getXcmFeeInternal } from '../fees'
 import { FEE_PADDING } from '../type-and-then/computeFees'
-import { resolveCurrency, resolveFeeAsset, usesOriginFeeAsset } from '../utils'
+import {
+  resolveCurrency,
+  resolveFeeAsset,
+  supportsFeeAssetPayment,
+  usesOriginFeeAsset
+} from '../utils'
 
 const toSelectors = (currency: TCurrencyInputWithAmount): TSingleCurrencyInputWithAmount[] =>
   Array.isArray(currency) ? currency : [currency]
@@ -104,6 +111,30 @@ export const getMinTransferableAmountInternal = async <
           : 0n
 
       const edComponent = destBalance === 0n ? destEd : 0n
+
+      // Paying the fee with the very asset that is being transferred makes the transfer use
+      // the `execute` builder. That builder pads every fee it resolves by EXECUTE_FEE_PADDING
+      // and then subtracts the padded origin and reserve fees from the transferred amount, so
+      // the minimum has to cover the padded fees instead of the raw ones. Adding the raw fees
+      // produces an amount the builder cannot build - the amount inside the XCM turns negative
+      // and the codec rejects it.
+      const paysFeeWithTransferredAsset =
+        !isMulti &&
+        !!resolvedFeeAsset &&
+        supportsFeeAssetPayment(origin) &&
+        isAssetEqual(asset, resolvedFeeAsset) &&
+        !isAssetEqual(asset, api.findNativeAssetInfoOrThrow(origin))
+
+      if (paysFeeWithTransferredAsset) {
+        const reserveFee = result.hops.at(0)?.result.fee ?? MIN_FEE
+        return (
+          padValueBy(result.origin.fee, EXECUTE_FEE_PADDING) +
+          padValueBy(reserveFee, EXECUTE_FEE_PADDING) +
+          destinationFee +
+          edComponent +
+          1n
+        )
+      }
 
       return hopFeeTotal + destinationFee + originFee + edComponent + 1n
     })

@@ -5,6 +5,9 @@ import type { TWeight } from '../types'
 
 export const MIN_FEE = 1000n
 
+// Percentage by which the `execute` transfer builder pads every fee it resolves
+export const EXECUTE_FEE_PADDING = 40
+
 export const DEFAULT_FEE_ASSET = 0
 
 export const ETH_MAINNET_PARA_ID = 1
