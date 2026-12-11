@@ -584,4 +584,58 @@ describe('findAssetInfo', () => {
     expect(asset).toHaveProperty('symbol')
     expect(asset).toHaveProperty('assetId')
   })
+
+  it('finds a Polkadot-side asset by symbol for an Ethereum destination', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([dotAsset])
+
+    expect(findAssetInfo('Hydration', { symbol: 'DOT' }, 'Ethereum')).toBe(dotAsset)
+    expect(findAssetInfo('Hydration', { symbol: Foreign('DOT') }, 'Ethereum')).toBe(dotAsset)
+  })
+
+  it('finds a native asset by symbol for an Ethereum destination', () => {
+    const mythAsset: TAssetInfo = {
+      symbol: 'MYTH',
+      decimals: 18,
+      existentialDeposit: '1000',
+      location: {
+        parents: 1,
+        interior: 'Here'
+      }
+    }
+    vi.mocked(getNativeAssetsImpl).mockReturnValue([mythAsset])
+
+    expect(findAssetInfo('Mythos', { symbol: 'MYTH' }, 'Ethereum')).toBe(mythAsset)
+  })
+
+  it('uses the EthereumTestnet chain id for symbol lookups', () => {
+    const wethTestnetLocation: TLocation = {
+      parents: 2,
+      interior: {
+        X1: [
+          {
+            GlobalConsensus: {
+              Ethereum: {
+                chainId: 11155111
+              }
+            }
+          }
+        ]
+      }
+    }
+    const wethTestnet: TAssetInfo = {
+      symbol: 'WETH',
+      decimals: 18,
+      existentialDeposit: '1000',
+      location: wethTestnetLocation
+    }
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wethTestnet])
+
+    expect(findAssetInfo('AssetHubPaseo', { symbol: 'WETH' }, 'EthereumTestnet')).toBe(wethTestnet)
+  })
+
+  it('does not fall back to a mainnet Ethereum asset for EthereumTestnet', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wethAsset])
+
+    expect(findAssetInfo('AssetHubPaseo', { symbol: 'WETH' }, 'EthereumTestnet')).toBeNull()
+  })
 })

@@ -1,4 +1,10 @@
-import { deepEqual, getJunctionValue, isExternalChain, type TChain } from '@paraspell/sdk-common'
+import {
+  deepEqual,
+  getJunctionValue,
+  isExternalChain,
+  type TChain,
+  type TExternalChain
+} from '@paraspell/sdk-common'
 
 import { InvalidCurrencyError } from '../../errors'
 import { isSymbolSpecifier } from '../../guards'
@@ -10,6 +16,18 @@ const removePrefix = (symbol: string) => symbol.slice(2)
 
 const removeSuffix = (symbol: string) => symbol.slice(0, -2)
 
+const EXTERNAL_CHAIN_IDS: Record<TExternalChain, number> = {
+  Ethereum: 1,
+  EthereumTestnet: 11155111
+}
+
+const isEthereumOriginAsset = (asset: TAssetInfo): boolean => {
+  const globalConsensus = getJunctionValue(asset.location, 'GlobalConsensus')
+  return (
+    typeof globalConsensus === 'object' && globalConsensus !== null && 'Ethereum' in globalConsensus
+  )
+}
+
 const pickOtherOrThrow = (input: string, otherMatches: TAssetInfo[]): TAssetInfo | undefined => {
   if (otherMatches.length > 1) {
     throwDuplicateAssetError(input, [], otherMatches)
@@ -19,25 +37,31 @@ const pickOtherOrThrow = (input: string, otherMatches: TAssetInfo[]): TAssetInfo
 
 const findEthAssetBySymbol = (
   symbol: string,
-  otherAssets: TAssetInfo[]
+  otherAssets: TAssetInfo[],
+  destination: TExternalChain = 'Ethereum'
 ): TAssetInfo | undefined => {
+  const chainId = EXTERNAL_CHAIN_IDS[destination]
   const ethCompatibleAssets = otherAssets.filter(asset =>
     deepEqual(getJunctionValue(asset.location, 'GlobalConsensus'), {
       Ethereum: {
-        chainId: 1
+        chainId
       }
     })
   )
   return pickOtherOrThrow(symbol, findBestMatches(ethCompatibleAssets, symbol))
 }
 
-const findEthMatch = (symbol: string, otherAssets: TAssetInfo[]): TAssetInfo | undefined => {
-  const match = findEthAssetBySymbol(symbol, otherAssets)
+const findEthMatch = (
+  symbol: string,
+  otherAssets: TAssetInfo[],
+  destination: TExternalChain = 'Ethereum'
+): TAssetInfo | undefined => {
+  const match = findEthAssetBySymbol(symbol, otherAssets, destination)
   if (match) return match
 
   const altSymbol = symbol.toLowerCase().endsWith('.e') ? removeSuffix(symbol) : `${symbol}.e`
 
-  return findEthAssetBySymbol(altSymbol, otherAssets)
+  return findEthAssetBySymbol(altSymbol, otherAssets, destination)
 }
 
 const findWithXcVariant = (items: TAssetInfo[], value: string): TAssetInfo[] => {
@@ -60,6 +84,29 @@ const throwIfDuplicate = (
   }
 }
 
+const findExternalDestinationMatch = (
+  symbol: string,
+  otherAssets: TAssetInfo[],
+  nativeAssets: TAssetInfo[],
+  destination: TExternalChain
+): TAssetInfo | undefined => {
+  const ethMatch = findEthMatch(symbol, otherAssets, destination)
+  if (ethMatch) return ethMatch
+
+  // Polkadot-side assets supported through Snowbridge (DOT, KSM, MYTH) are not
+  // Ethereum-origin assets, so they never match the chain-id filter.
+  const nativeMatches = findBestMatches(nativeAssets, symbol).filter(
+    asset => !isEthereumOriginAsset(asset)
+  )
+  const otherMatches = findBestMatches(otherAssets, symbol).filter(
+    asset => !isEthereumOriginAsset(asset)
+  )
+
+  throwIfDuplicate(symbol, nativeMatches, otherMatches)
+
+  return pickAny(nativeMatches, otherMatches)
+}
+
 export const findAssetInfoBySymbol = <TCustomChain extends string = never>(
   otherAssets: TAssetInfo[],
   nativeAssets: TAssetInfo[],
@@ -80,7 +127,7 @@ export const findAssetInfoBySymbol = <TCustomChain extends string = never>(
       let otherAssetsMatches: TAssetInfo[]
 
       if (destination && isExternalChain(destination)) {
-        return findEthMatch(value, otherAssets)
+        return findExternalDestinationMatch(value, otherAssets, nativeAssets, destination)
       }
 
       if (lowerSymbol.endsWith('.e')) {
@@ -130,7 +177,7 @@ export const findAssetInfoBySymbol = <TCustomChain extends string = never>(
     let nativeAssetsMatches: TAssetInfo[]
 
     if (destination && isExternalChain(destination)) {
-      return findEthMatch(symbol, otherAssets)
+      return findExternalDestinationMatch(symbol, otherAssets, nativeAssets, destination)
     }
 
     if (lowerSymbol.endsWith('.e')) {
