@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/pallets-v14.6.0...pallets-v14.7.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/pallets-v14.5.4...pallets-v14.6.0) (2026-11-28)
 
 

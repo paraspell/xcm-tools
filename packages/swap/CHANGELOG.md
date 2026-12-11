@@ -1,5 +1,13 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/swap-v14.6.0...swap-v14.7.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+* **swap:** Fix swap router omitting dest origin fee ⚙️ ([a80e606](https://github.com/paraspell/xcm-tools/commit/a80e6060d5b7e7ca18ce4281996a6ba2f776113c))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/swap-v14.5.4...swap-v14.6.0) (2026-11-28)
 
 

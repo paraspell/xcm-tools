@@ -1,5 +1,14 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/xcm-api-v14.6.0...xcm-api-v14.7.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Allow EVM approve call with zero amount 🛠️ ([23185ec](https://github.com/paraspell/xcm-tools/commit/23185ec5a8959ff284ba2e4b85af4a80073e47f1))
+* **sdk-core:** Fix transact validation code typo 🔧 ([fe8116a](https://github.com/paraspell/xcm-tools/commit/fe8116a9a3f92724c2063855c35e59fa3f851ce9))
+* **xcm-api:** forward disableFallback to fee builder ([f63b5fc](https://github.com/paraspell/xcm-tools/commit/f63b5fc71d42d383ed3a85e0aef615343779d2d7)), closes [#2179](https://github.com/paraspell/xcm-tools/issues/2179)
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/xcm-api-v14.5.4...xcm-api-v14.6.0) (2026-11-28)
 
 

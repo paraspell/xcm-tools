@@ -1,5 +1,23 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/assets-v14.6.0...assets-v14.7.0) (2026-12-11)
+
+
+### Features
+
+* **sdk-core:** Update Curio & Jamton to XCM v5 🪄 ([bc3e917](https://github.com/paraspell/xcm-tools/commit/bc3e917e8885011814a9528aa0a102bd9458a837))
+
+
+### Bug Fixes
+
+* **assets:** Fix .e symbol asset selection 🔧 ([b8d41e4](https://github.com/paraspell/xcm-tools/commit/b8d41e403d51d4dbeaa1c92dfd38453f829d9556))
+
+
+### Continuous Integration
+
+* **assets:** Update SDK assets 📋 ([d043170](https://github.com/paraspell/xcm-tools/commit/d04317082fcc5ad4c670b40d536020c3261234a2))
+* **swap:** Update swap assets 📋 ([d043170](https://github.com/paraspell/xcm-tools/commit/d04317082fcc5ad4c670b40d536020c3261234a2))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/assets-v14.5.4...assets-v14.6.0) (2026-11-28)
 
 
