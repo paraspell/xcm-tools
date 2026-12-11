@@ -5,4 +5,7 @@ import type { TSubstrateChain } from '@paraspell/sdk-common'
  */
 export const supportsFeeAssetPayment = <TCustomChain extends string = never>(
   chain: TSubstrateChain | TCustomChain
-): boolean => chain === 'AssetHubPolkadot' || chain.startsWith('Hydration')
+): boolean =>
+  chain === 'AssetHubPolkadot' ||
+  chain === 'AssetHubKusama' ||
+  chain.startsWith('Hydration')
