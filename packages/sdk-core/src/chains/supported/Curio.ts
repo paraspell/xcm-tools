@@ -15,7 +15,7 @@ class Curio<TApi, TRes, TSigner, TCustomChain extends string = never>
   implements IPolkadotXCMTransfer<TApi, TRes, TSigner, TCustomChain>
 {
   constructor() {
-    super('Curio', 'curio', 'Kusama', Version.V4)
+    super('Curio', 'curio', 'Kusama', Version.V5)
   }
 
   getCustomCurrencyId(
