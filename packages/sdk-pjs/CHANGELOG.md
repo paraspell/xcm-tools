@@ -1,5 +1,13 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-pjs-v14.6.0...sdk-pjs-v14.7.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+* **sdk-pjs:** Fix incorrect localXcm casing 🔧 ([352eff2](https://github.com/paraspell/xcm-tools/commit/352eff2431a8d63428265f67c887221b07366d2d))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/sdk-pjs-v14.5.4...sdk-pjs-v14.6.0) (2026-11-28)
 
 

@@ -1,5 +1,25 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.6.0...sdk-core-v14.7.0) (2026-12-11)
+
+
+### Features
+
+* **sdk-core:** Update Curio & Jamton to XCM v5 🪄 ([bc3e917](https://github.com/paraspell/xcm-tools/commit/bc3e917e8885011814a9528aa0a102bd9458a837))
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+* **sdk-core:** Fix substrate public key address validation ✏️ ([22c8697](https://github.com/paraspell/xcm-tools/commit/22c86978e613ca5e3c915360c6faf44e434ccc10))
+* **sdk-core:** Fix swap calls ignoring amount 'ALL' in some cases 🛠️ ([03f3cf3](https://github.com/paraspell/xcm-tools/commit/03f3cf370a86132d89abac98679d58982795fb18))
+* **sdk-core:** Fix transact validation code typo 🔧 ([fe8116a](https://github.com/paraspell/xcm-tools/commit/fe8116a9a3f92724c2063855c35e59fa3f851ce9))
+* **sdk-core:** Fix xcmFormatCheck for batch transfers 🔧 ([7b9d33c](https://github.com/paraspell/xcm-tools/commit/7b9d33c6691211d1d573dcfff8c315a65a116f04))
+* **sdk-core:** Handle transferable amount calls for amount 'ALL' 🔧 ([011d2c3](https://github.com/paraspell/xcm-tools/commit/011d2c38f576aa4d8a9887e4a25fd0503bdcd587))
+* **sdk-core:** Resolve transferable amount asset with destination 🔧 ([4f98691](https://github.com/paraspell/xcm-tools/commit/4f9869118ef46df0e1b3ac07659c032eb57c4ac0))
+* **sdk-core:** subtract existential deposit once for native assets ([0c20057](https://github.com/paraspell/xcm-tools/commit/0c200575e9dab1885aa808a9a4bbf125b598ece6)), closes [#2176](https://github.com/paraspell/xcm-tools/issues/2176)
+* **swap:** Fix swap router omitting dest origin fee ⚙️ ([a80e606](https://github.com/paraspell/xcm-tools/commit/a80e6060d5b7e7ca18ce4281996a6ba2f776113c))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.5.4...sdk-core-v14.6.0) (2026-11-28)
 
 

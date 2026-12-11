@@ -1,5 +1,14 @@
 # Changelog
 
+## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-dedot-v14.6.0...sdk-dedot-v14.7.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* Fix missing custom chain contexts params ⚙️ ([ee9bc0a](https://github.com/paraspell/xcm-tools/commit/ee9bc0a8fdd0c34ca93fc1152a7828383b0371da))
+* **sdk-dedot:** Fix Ethereum chainId transforming 🔧 ([ab05c80](https://github.com/paraspell/xcm-tools/commit/ab05c8033c441026e727b0546c5b531f8d9b8e84))
+* **sdk-dedot:** Fix token currency ids transforming 🔧 ([0fcd4a9](https://github.com/paraspell/xcm-tools/commit/0fcd4a9a04cc23e1259d3945b8242d44793d4d5c))
+
 ## [14.6.0](https://github.com/paraspell/xcm-tools/compare/sdk-dedot-v14.5.4...sdk-dedot-v14.6.0) (2026-11-28)
 
 
