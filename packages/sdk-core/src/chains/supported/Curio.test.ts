@@ -46,7 +46,7 @@ describe('Curio', () => {
     expect(chain.chain).toBe('Curio')
     expect(chain.info).toBe('curio')
     expect(chain.ecosystem).toBe('Kusama')
-    expect(chain.version).toBe(Version.V4)
+    expect(chain.version).toBe(Version.V5)
   })
 
   it('should use the PolkadotXCM type-and-then transfer path', async () => {

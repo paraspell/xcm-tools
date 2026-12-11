@@ -26,7 +26,7 @@ describe('Jamton', () => {
     assetInfo: {},
     scenario: 'ParaToPara' as const,
     destination: 'AssetHubPolkadot' as const,
-    version: Version.V4
+    version: Version.V5
   } as TPolkadotXCMTransferOptions<unknown, unknown, unknown>
 
   const usdtAsset: TAssetInfo = {
@@ -52,7 +52,7 @@ describe('Jamton', () => {
       expect(chain.chain).toBe('Jamton')
       expect(chain.info).toBe('jamton')
       expect(chain.ecosystem).toBe('Polkadot')
-      expect(chain.version).toBe(Version.V4)
+      expect(chain.version).toBe(Version.V5)
     })
   })
 

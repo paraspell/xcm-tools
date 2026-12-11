@@ -8419,6 +8419,50 @@
         "isFeeAsset": true
       },
       {
+        "assetId": "5",
+        "symbol": "ETH",
+        "decimals": 18,
+        "existentialDeposit": "5000000000000",
+        "location": {
+          "parents": 2,
+          "interior": {
+            "X1": [
+              {
+                "GlobalConsensus": {
+                  "Ethereum": {
+                    "chainId": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
+      },
+      {
+        "assetId": "6",
+        "symbol": "USDC",
+        "decimals": 6,
+        "existentialDeposit": "10000",
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X3": [
+              {
+                "Parachain": 1000
+              },
+              {
+                "PalletInstance": 50
+              },
+              {
+                "GeneralIndex": 1337
+              }
+            ]
+          }
+        },
+        "isFeeAsset": true
+      },
+      {
         "assetId": "4",
         "symbol": "KSM",
         "decimals": 12,

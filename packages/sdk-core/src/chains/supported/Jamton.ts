@@ -27,7 +27,7 @@ class Jamton<TApi, TRes, TSigner, TCustomChain extends string = never>
   implements IPolkadotXCMTransfer<TApi, TRes, TSigner, TCustomChain>
 {
   constructor() {
-    super('Jamton', 'jamton', 'Polkadot', Version.V4)
+    super('Jamton', 'jamton', 'Polkadot', Version.V5)
   }
 
   getCustomCurrencyId(_api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>, asset: TAssetInfo) {
