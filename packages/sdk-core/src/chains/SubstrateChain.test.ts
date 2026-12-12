@@ -620,7 +620,7 @@ describe('Parachain', () => {
 
   describe('getBalance', () => {
     it('routes native assets to getBalanceNative', async () => {
-      const nativeAsset = { symbol: 'DOT' } as TAssetInfo
+      const nativeAsset = { symbol: 'DOT', isNative: true } as TAssetInfo
 
       const nativeSpy = vi.spyOn(chain, 'getBalanceNative').mockResolvedValue(11n)
       vi.spyOn(chain, 'getBalanceForeign').mockResolvedValue(0n)
