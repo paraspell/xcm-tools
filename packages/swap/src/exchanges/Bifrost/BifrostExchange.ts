@@ -49,10 +49,8 @@ class BifrostExchange extends ExchangeChain<'PJS'> {
       amountWithoutFee,
     );
 
-    const allowedSlippage = new Percent(Number(slippagePct) * 100, 10_000);
-
+    const allowedSlippage = new Percent(Math.round(Number(slippagePct) * 100), 10_000);
     const blockNumber = await apiPjs.derive.chain.bestNumber();
-
     const deadline = blockNumber.toNumber() + 20;
 
     const { extrinsic } = SwapRouter.swapCallParameters(trade, {
@@ -61,10 +59,7 @@ class BifrostExchange extends ExchangeChain<'PJS'> {
       recipient,
       deadline,
     });
-
-    if (extrinsic === null) {
-      throw new RoutingResolutionError('Extrinsic is null');
-    }
+    if (!extrinsic) throw new RoutingResolutionError('Extrinsic is null');
 
     const nativeSymbol = getNativeAssetSymbol(this.chain);
 

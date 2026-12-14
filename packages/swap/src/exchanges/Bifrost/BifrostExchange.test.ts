@@ -1,5 +1,6 @@
 import type { Trade } from '@crypto-dex-sdk/amm';
 import type { Token } from '@crypto-dex-sdk/currency';
+import { Percent } from '@crypto-dex-sdk/math';
 import { SwapRouter } from '@crypto-dex-sdk/parachains-bifrost';
 import type { WrappedTokenInfo } from '@crypto-dex-sdk/token-lists';
 import { getBalance } from '@paraspell/sdk';
@@ -39,17 +40,6 @@ vi.mock('@crypto-dex-sdk/currency', () => ({
     },
   ),
   getCurrencyCombinations: vi.fn(),
-}));
-
-vi.mock('@crypto-dex-sdk/math', () => ({
-  Percent: vi.fn(
-    class {
-      constructor(
-        public numerator: number,
-        public denominator: number,
-      ) {}
-    },
-  ),
 }));
 
 vi.mock('../../Logger/Logger');
@@ -192,13 +182,17 @@ describe('BifrostExchange', () => {
         {
           ...swapOptions,
           amount: 100000000000000n,
+          slippagePct: '1.1',
         },
         mockToDestTransactionFee,
       );
 
       expect(swapCallSpy).toHaveBeenCalledWith(
         expect.anything(),
-        expect.objectContaining({ recipient: '5yyyyyy' }),
+        expect.objectContaining({
+          recipient: '5yyyyyy',
+          allowedSlippage: new Percent(110, 10_000),
+        }),
       );
       expect(result.tx).toEqual({});
       expect(result.amountOut).toEqual(1000000000000n);
