@@ -154,7 +154,7 @@ describe('getRouterFees', () => {
 
       const result = await getRouterFees(assetHubDex, options, false);
 
-      expect(getSwapFee).toHaveBeenCalled();
+      expect(getSwapFee).toHaveBeenCalledWith(assetHubDex, options, false);
       expect(Array.isArray(result.hops)).toBe(true);
     });
   });
