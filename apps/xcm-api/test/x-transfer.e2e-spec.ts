@@ -1063,7 +1063,7 @@ describe('X-Transfer controller (e2e)', () => {
           amount: '1000',
         },
       })
-      .expect(500);
+      .expect(400);
   });
 
   it('Get best amount out - valid payload with swap options - /best-amount-out', () => {
