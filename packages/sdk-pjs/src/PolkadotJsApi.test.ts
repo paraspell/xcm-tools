@@ -2350,16 +2350,17 @@ describe('PolkadotJsApi', () => {
   })
 
   describe('signAndSubmitFinalized', () => {
-    it('should resolve with txHash on finalized without dispatch error', async () => {
+    it('should resolve with txHash on finalized without dispatch error and unsubscribe', async () => {
       const mockTxHash = { toString: vi.fn().mockReturnValue('0xfinalized') }
       const signAsyncMock = vi.fn().mockResolvedValue(undefined)
+      const unsubscribe = vi.fn()
       const sendMock = vi.fn().mockImplementation((callback: (...args: unknown[]) => void) => {
         callback({
           status: { isFinalized: true },
           dispatchError: undefined,
           txHash: mockTxHash
         })
-        return Promise.resolve(vi.fn())
+        return Promise.resolve(unsubscribe)
       })
       const mockTx = {
         signAsync: signAsyncMock,
@@ -2371,6 +2372,26 @@ describe('PolkadotJsApi', () => {
       expect(signAsyncMock).toHaveBeenCalled()
       expect(sendMock).toHaveBeenCalled()
       expect(result).toBe('0xfinalized')
+      expect(unsubscribe).toHaveBeenCalledOnce()
+    })
+
+    it('should reject with SubmitTransactionError and unsubscribe when the transaction ends without finalization', async () => {
+      const unsubscribe = vi.fn()
+      const mockTx = {
+        signAsync: vi.fn().mockResolvedValue(undefined),
+        send: vi.fn().mockImplementation((callback: (...args: unknown[]) => void) => {
+          setTimeout(() => {
+            callback({ status: { isFinalized: false, type: 'Ready' }, isError: false })
+            callback({ status: { isFinalized: false, type: 'Usurped' }, isError: true })
+          })
+          return Promise.resolve(unsubscribe)
+        })
+      } as unknown as Extrinsic
+
+      await expect(polkadotApi.signAndSubmitFinalized(mockTx, '//Alice')).rejects.toThrow(
+        new SubmitTransactionError('Transaction ended with status Usurped')
+      )
+      expect(unsubscribe).toHaveBeenCalledOnce()
     })
 
     it('should reject with SubmitTransactionError on module dispatch error', async () => {

@@ -882,9 +882,11 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
       await tx.signAsync(createKeyringPair(sender))
     }
 
-    return new Promise((resolve, reject) => {
-      tx.send(({ status, dispatchError, txHash }) => {
-        if (status.isFinalized) {
+    const result = new Promise<string>((resolve, reject) => {
+      tx.send(({ status, dispatchError, txHash, isError }) => {
+        if (isError) {
+          reject(new SubmitTransactionError(`Transaction ended with status ${status.type}`))
+        } else if (status.isFinalized) {
           if (dispatchError !== undefined) {
             if (dispatchError.isModule) {
               const decoded = this.api.registry.findMetaError(dispatchError.asModule)
@@ -897,10 +899,14 @@ class PolkadotJsApi<TCustomChain extends string = never> extends PolkadotApi<
             resolve(txHash.toString())
           }
         }
-      }).catch(error => {
-        reject(error instanceof Error ? error : new SubmitTransactionError(String(error)))
       })
+        .then(unsubscribe => result.finally(unsubscribe))
+        .catch(error => {
+          reject(error instanceof Error ? error : new SubmitTransactionError(String(error)))
+        })
     })
+
+    return result
   }
 }
 
