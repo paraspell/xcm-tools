@@ -16,6 +16,14 @@ describe('handleXcmApiError', () => {
     expect(handleError).toThrow('SDK error');
   });
 
+  it('rethrows Nest HTTP exceptions unchanged', () => {
+    const handleError = () =>
+      handleXcmApiError(new BadRequestException('Invalid input'));
+
+    expect(handleError).toThrow(BadRequestException);
+    expect(handleError).toThrow('Invalid input');
+  });
+
   it('throws InternalServerErrorException for other errors', () => {
     const handleError = () => handleXcmApiError(new Error('Unexpected error'));
 
