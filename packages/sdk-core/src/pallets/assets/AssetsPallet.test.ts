@@ -196,3 +196,89 @@ describe('AssetsPallet.getAssetState', () => {
     expect(queryState).toHaveBeenCalledOnce()
   })
 })
+
+describe('AssetsPallet asset id precision', () => {
+  const U64_ASSET_ID = '18446744073709551623'
+  const U128_MAX_ASSET_ID = '340282366920938463463374607431768211455'
+
+  const setupBalanceQuery = () => {
+    const queryState = vi.fn().mockResolvedValue({ balance: 5n })
+    const api = { queryState } as unknown as PolkadotApi<unknown, unknown, unknown>
+    return { api, queryState }
+  }
+
+  it('queries a u64 asset id above Number.MAX_SAFE_INTEGER as BigInt', async () => {
+    const pallet = new AssetsPallet('Assets')
+    const address = '5FbrsAddr'
+    const asset = { assetId: U64_ASSET_ID } as TAssetInfo
+    const { api, queryState } = setupBalanceQuery()
+
+    vi.mocked(assertHasId).mockImplementation(() => {})
+
+    await expect(pallet.getBalance(api, address, asset)).resolves.toBe(5n)
+
+    expect(BigInt(Number(U64_ASSET_ID))).not.toBe(BigInt(U64_ASSET_ID))
+    expect(queryState).toHaveBeenCalledOnce()
+    expect(queryState).toHaveBeenCalledWith({
+      module: 'Assets',
+      method: 'Account',
+      params: [18446744073709551623n, address]
+    })
+  })
+
+  it('keeps a u128 asset id at u128::MAX exact', async () => {
+    const pallet = new AssetsPallet('Assets')
+    const address = '5FbrsAddr'
+    const asset = { assetId: U128_MAX_ASSET_ID } as TAssetInfo
+    const { api, queryState } = setupBalanceQuery()
+
+    vi.mocked(assertHasId).mockImplementation(() => {})
+
+    await expect(pallet.getBalance(api, address, asset)).resolves.toBe(5n)
+
+    expect(queryState).toHaveBeenCalledWith({
+      module: 'Assets',
+      method: 'Account',
+      params: [340282366920938463463374607431768211455n, address]
+    })
+  })
+
+  it('retries with BigInt when a Dedot u64/u128 shape rejects the number id', async () => {
+    const pallet = new AssetsPallet('Assets')
+    const address = '5FbrsAddr'
+    const asset = { assetId: '1027' } as TAssetInfo
+
+    vi.mocked(assertHasId).mockImplementation(() => {})
+
+    const queryState = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('Cannot convert 1027 to a BigInt'))
+      .mockResolvedValueOnce({ balance: 7n })
+    const api = { queryState } as unknown as PolkadotApi<unknown, unknown, unknown>
+
+    await expect(pallet.getBalance(api, address, asset)).resolves.toBe(7n)
+
+    expect(queryState).toHaveBeenNthCalledWith(1, {
+      module: 'Assets',
+      method: 'Account',
+      params: [1027, address]
+    })
+    expect(queryState).toHaveBeenNthCalledWith(2, {
+      module: 'Assets',
+      method: 'Account',
+      params: [1027n, address]
+    })
+  })
+
+  it('mints with a BigInt id when the id is not a safe integer', async () => {
+    const pallet = new AssetsPallet('Assets')
+    const asset = { assetId: U128_MAX_ASSET_ID, amount: 1n } as WithAmount<TAssetInfo>
+
+    vi.mocked(assertHasId).mockImplementation(() => {})
+
+    const res = await pallet.mint(apiMock, '0xAlice', asset, 0n, chainMock({ useIdPrefix: false }))
+
+    expect(res.assetStatusTx?.params.id).toBe(340282366920938463463374607431768211455n)
+    expect(res.balanceTx.params.id).toBe(340282366920938463463374607431768211455n)
+  })
+})

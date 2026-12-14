@@ -6,6 +6,25 @@ import type { TAssetState, TMintConfig, TPalletAssetId, TSetBalanceRes } from '.
 import { BaseAssetsPallet } from '../../types/TAssets'
 import { assertHasId } from '../../utils/assertions'
 
+const MAX_SAFE_ASSET_ID = BigInt(Number.MAX_SAFE_INTEGER)
+
+const tryBigIntAssetId = (assetId: string): bigint | undefined => {
+  try {
+    return BigInt(assetId)
+  } catch {
+    return undefined
+  }
+}
+
+// The runtime rejects a JS number where it expects a u64/u128. Dedot throws a
+// TypeError in that case, while other stacks use one of the message forms below.
+const isAssetIdTypeError = (e: unknown): boolean =>
+  e instanceof TypeError ||
+  (e instanceof Error &&
+    (e.message.includes('Incompatible runtime entry') ||
+      e.message.includes('API Compatibility Error') ||
+      e.message.includes('Number needs to be an integer')))
+
 export class AssetsPallet extends BaseAssetsPallet {
   protected resolveMintId<TApi, TRes, TSigner, TCustomChain extends string = never>(
     asset: TAssetInfo,
@@ -15,6 +34,12 @@ export class AssetsPallet extends BaseAssetsPallet {
   ): TPalletAssetId {
     if (config.useLocationId) return api.localizeLocation(chain.chain, asset.location)
     assertHasId(asset)
+
+    const bigintId = tryBigIntAssetId(asset.assetId)
+
+    // Number() rounds ids above Number.MAX_SAFE_INTEGER to a different integer.
+    if (bigintId !== undefined && bigintId > MAX_SAFE_ASSET_ID) return bigintId
+
     return config.useBigIntId ? BigInt(asset.assetId) : Number(asset.assetId)
   }
 
@@ -24,17 +49,24 @@ export class AssetsPallet extends BaseAssetsPallet {
   ): Promise<T> {
     assertHasId(asset)
 
+    const bigintId = tryBigIntAssetId(asset.assetId)
+
+    if (bigintId === undefined) {
+      return query(Number(asset.assetId))
+    }
+
+    // Never convert an id above Number.MAX_SAFE_INTEGER with Number(): IEEE-754
+    // rounding would silently query a different asset (u64/u128 ids).
+    if (bigintId > MAX_SAFE_ASSET_ID) {
+      return query(bigintId)
+    }
+
     // Try with number ID first, if it fails, try with bigint ID
     try {
-      return await query(Number(asset.assetId))
+      return await query(Number(bigintId))
     } catch (e) {
-      if (
-        e instanceof Error &&
-        (e.message.includes('Incompatible runtime entry') ||
-          e.message.includes('API Compatibility Error') ||
-          e.message.includes('Number needs to be an integer'))
-      ) {
-        return query(BigInt(asset.assetId))
+      if (isAssetIdTypeError(e)) {
+        return query(bigintId)
       }
       throw e
     }
