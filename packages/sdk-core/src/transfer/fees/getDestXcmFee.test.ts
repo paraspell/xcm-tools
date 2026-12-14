@@ -12,10 +12,21 @@ vi.mock('@paraspell/assets')
 vi.mock('./getReverseTxFee')
 vi.mock('./isSufficient')
 
+const nativeAsset: TAssetInfo = {
+  symbol: 'ASTR',
+  decimals: 18,
+  existentialDeposit: '1000',
+  location: {
+    parents: 1,
+    interior: { X1: [{ Parachain: 2006 }] }
+  }
+}
+
 const createApi = (dryRunRes?: TDryRunChainResult) =>
   ({
     getDryRunXcm: vi.fn().mockResolvedValue(dryRunRes ?? {}),
     findAssetInfoOrThrow: vi.fn(),
+    findNativeAssetInfoOrThrow: vi.fn().mockReturnValue(nativeAsset),
     hasDryRunSupport: vi.fn()
   }) as unknown as PolkadotApi<unknown, unknown, unknown>
 
@@ -75,7 +86,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 130n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
   })
@@ -110,7 +121,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 0n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
   })
@@ -144,7 +155,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 130n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
   })
@@ -179,7 +190,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 130n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
   })
@@ -254,7 +265,7 @@ describe('getDestXcmFee', () => {
       fee: 130n,
       feeType: 'paymentInfo',
       dryRunError: { reason: 'fail' },
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: false
     })
   })
@@ -338,7 +349,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 321n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
   })
@@ -364,7 +375,7 @@ describe('getDestXcmFee', () => {
     expect(res).toEqual({
       fee: 0n,
       feeType: 'paymentInfo',
-      asset: unitAsset,
+      asset: nativeAsset,
       sufficient: true
     })
     expect(getReverseTxFee).not.toHaveBeenCalled()
