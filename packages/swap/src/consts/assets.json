@@ -5305,40 +5305,6 @@
         {
           "parents": 1,
           "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X2": [
-              {
-                "Parachain": 2000
-              },
-              {
-                "GeneralKey": {
-                  "length": 2,
-                  "data": "0x0000000000000000000000000000000000000000000000000000000000000000"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
             "X2": [
               {
                 "Parachain": 2032
@@ -5789,40 +5755,6 @@
         {
           "parents": 1,
           "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 22222012
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
             "X2": [
               {
                 "Parachain": 2032
@@ -5900,30 +5832,6 @@
                   "length": 2,
                   "data": "0x0002000000000000000000000000000000000000000000000000000000000000"
                 }
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "Here": null
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 1984
               }
             ]
           }
@@ -5999,34 +5907,6 @@
                 "PalletInstance": 50
               },
               {
-                "GeneralIndex": 1984
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X1": [
-              {
-                "Parachain": 2037
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
                 "GeneralIndex": 50000069
               }
             ]
@@ -6130,40 +6010,6 @@
                   "length": 2,
                   "data": "0x0002000000000000000000000000000000000000000000000000000000000000"
                 }
-              }
-            ]
-          }
-        }
-      ],
-      [
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000069
-              }
-            ]
-          }
-        },
-        {
-          "parents": 1,
-          "interior": {
-            "X3": [
-              {
-                "Parachain": 1000
-              },
-              {
-                "PalletInstance": 50
-              },
-              {
-                "GeneralIndex": 50000028
               }
             ]
           }
