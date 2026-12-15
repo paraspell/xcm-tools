@@ -146,7 +146,7 @@ describe('getMinTransferableAmount', () => {
     expect(validateTransferOptions).toHaveBeenCalledWith({ ...initialOptions, api: mockApi });
   });
 
-  it('returns ED + 1 when asset is not native', async () => {
+  it('returns ED + 1 when a non-native input does not pay the origin fee', async () => {
     vi.mocked(prepareTransformedOptions).mockResolvedValue({
       dex: createExchangeChainStub(),
       options: createTransformedOptions({
@@ -157,11 +157,40 @@ describe('getMinTransferableAmount', () => {
 
     vi.mocked(getExistentialDeposit).mockReturnValue(42n);
     vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+    vi.mocked(getSwapOriginFee).mockResolvedValue({
+      fee: 20n,
+      feeType: 'dryRun',
+      asset: {
+        ...createRouterAsset('USDT', 6),
+        location: { parents: 1, interior: { X1: [{ Parachain: 1000 }] } },
+      },
+    });
 
     const result = await getMinTransferableAmount({ ...createOptions(), api: mockApi });
 
     expect(result).toBe(43n);
-    expect(getSwapOriginFee).not.toHaveBeenCalled();
+  });
+
+  it('adds the origin fee when a non-native input asset pays it (USDC feeAsset)', async () => {
+    const dex = createExchangeChainStub();
+    const options = createTransformedOptions({
+      origin: undefined,
+      exchange: createExchangeInfo('USDC'),
+    });
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({ dex, options });
+
+    vi.mocked(getExistentialDeposit).mockReturnValue(1_000n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('DOT');
+    vi.mocked(getSwapOriginFee).mockResolvedValue({
+      fee: 5_000_000n,
+      feeType: 'dryRun',
+      asset: options.exchange.assetFrom,
+    });
+
+    const result = await getMinTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(getSwapOriginFee).toHaveBeenCalledWith(dex, options, false);
+    expect(result).toBe(5_001_001n);
   });
 
   it('adds swap fee when asset is native', async () => {
