@@ -257,6 +257,28 @@ describe('findAssetInfo', () => {
     expect(asset?.assetId).toBe('4')
   })
 
+  it('should fall back to non-Ethereum assets when no Ethereum asset matches for Ethereum destination', () => {
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([dotAsset, wethAsset])
+    expect(findAssetInfo('Hydration', { symbol: 'DOT' }, 'Ethereum')).toEqual(dotAsset)
+    expect(findAssetInfo('Hydration', { symbol: Foreign('DOT') }, 'Ethereum')).toEqual(dotAsset)
+  })
+
+  it('should match Ethereum assets by the chainId of the Ethereum destination', () => {
+    const sepoliaWethAsset: TAssetInfo = {
+      ...wethAsset,
+      assetId: '5',
+      location: {
+        parents: 2,
+        interior: { X1: [{ GlobalConsensus: { Ethereum: { chainId: 11155111 } } }] }
+      }
+    }
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wethAsset, sepoliaWethAsset])
+    expect(findAssetInfo('AssetHubWestend', { symbol: 'WETH' }, 'EthereumTestnet')).toEqual(
+      sepoliaWethAsset
+    )
+    expect(findAssetInfo('AssetHubPolkadot', { symbol: 'WETH' }, 'Ethereum')).toEqual(wethAsset)
+  })
+
   it('Should find asset ending with .e on AssetHubPolkadot with duplicates', () => {
     vi.mocked(getOtherAssetsImpl).mockReturnValue([
       {

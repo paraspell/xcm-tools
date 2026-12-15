@@ -6,8 +6,9 @@ import {
   type TCurrencyInput
 } from '@paraspell/assets'
 import {
-  ETHEREUM_BRIDGE_ORIGINS,
+  ETHEREUM_BRIDGE_ORIGINS_MAP,
   isBridge,
+  isEthereumBridgeOrigin,
   isExternalChain,
   isRelayChain,
   isTLocation,
@@ -69,10 +70,10 @@ export const validateDestination = <TApi, TRes, TSigner, TCustomChain extends st
   if (
     typeof destination === 'string' &&
     isExternalChain(destination) &&
-    !ETHEREUM_BRIDGE_ORIGINS.some(o => o === origin)
+    !isEthereumBridgeOrigin(origin, destination)
   ) {
     throw new ScenarioNotSupportedError(
-      `Transfers to Ethereum are only supported from: ${ETHEREUM_BRIDGE_ORIGINS.join(', ')}`
+      `Transfers to ${destination} are only supported from: ${ETHEREUM_BRIDGE_ORIGINS_MAP[destination].join(', ')}`
     )
   }
 

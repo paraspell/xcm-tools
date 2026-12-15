@@ -1,6 +1,12 @@
 import { isAssetEqual } from '@paraspell/assets'
 import type { TLocation } from '@paraspell/sdk-common'
-import { deepEqual, isTrustedChain, replaceBigInt, Version } from '@paraspell/sdk-common'
+import {
+  createEthereumJunction,
+  deepEqual,
+  isTrustedChain,
+  replaceBigInt,
+  Version
+} from '@paraspell/sdk-common'
 import { stringToHex } from 'viem'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -98,6 +104,9 @@ describe('createCustomXcm', () => {
       typeof value === 'bigint' ? value.toString() : value
     )
     vi.spyOn(mockApi, 'isChainEvm').mockReturnValue(false)
+    vi.mocked(createEthereumJunction).mockReturnValue({
+      GlobalConsensus: { Ethereum: { chainId: 1 } }
+    })
   })
 
   describe('DepositReserveAsset (different chains)', () => {

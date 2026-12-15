@@ -137,12 +137,16 @@ describe('validateDestination', () => {
     origin = 'AssetHubPolkadot'
     destination = 'Ethereum'
 
+    vi.mocked(isExternalChain).mockReturnValue(true)
+
     expect(() => validateDestination(origin, destination, api)).not.toThrow()
   })
 
   it('should not throw when destination is Ethereum and origin is Hydration', () => {
     origin = 'Hydration'
     destination = 'Ethereum'
+
+    vi.mocked(isExternalChain).mockReturnValue(true)
 
     expect(() => validateDestination(origin, destination, api)).not.toThrow()
   })
