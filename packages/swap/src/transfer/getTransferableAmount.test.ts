@@ -301,7 +301,7 @@ describe('getTransferableAmount', () => {
     expect(result).toBe(1900n);
   });
 
-  it('does not subtract swap fee when the sent asset is not the native token', async () => {
+  it('does not subtract the swap fee from a non-native input when the fee is paid in another asset', async () => {
     vi.mocked(prepareTransformedOptions).mockResolvedValue({
       dex: createExchangeChainStub(),
       options: createTransformedOptions({
@@ -313,10 +313,42 @@ describe('getTransferableAmount', () => {
     vi.mocked(getBalance).mockResolvedValue(1000n);
     vi.mocked(getExistentialDeposit).mockReturnValue(100n);
     vi.mocked(getNativeAssetSymbol).mockReturnValue('HDX');
+    vi.mocked(getSwapOriginFee).mockResolvedValue({
+      fee: 300n,
+      feeType: 'dryRun',
+      asset: {
+        ...sdkAsset,
+        symbol: 'USDT',
+        assetId: '1984',
+        location: { parents: 1, interior: { X1: [{ Parachain: 1000 }] } },
+      },
+    });
 
     const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
 
     expect(result).toBe(900n);
-    expect(getSwapOriginFee).not.toHaveBeenCalled();
+  });
+
+  it('subtracts the origin fee from a non-native input that pays it (USDC feeAsset)', async () => {
+    const dex = createExchangeChainStub();
+    const options = createTransformedOptions({
+      origin: undefined,
+      exchange: createExchangeInfo('USDC'),
+    });
+    vi.mocked(prepareTransformedOptions).mockResolvedValue({ dex, options });
+
+    vi.mocked(getBalance).mockResolvedValue(1000n);
+    vi.mocked(getExistentialDeposit).mockReturnValue(100n);
+    vi.mocked(getNativeAssetSymbol).mockReturnValue('DOT');
+    vi.mocked(getSwapOriginFee).mockResolvedValue({
+      fee: 300n,
+      feeType: 'dryRun',
+      asset: options.exchange.assetFrom,
+    });
+
+    const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
+
+    expect(getSwapOriginFee).toHaveBeenCalledWith(dex, options, false);
+    expect(result).toBe(600n);
   });
 });
