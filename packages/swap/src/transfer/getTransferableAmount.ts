@@ -3,7 +3,6 @@ import {
   getAssetBalanceInternal,
   getBalance,
   getExistentialDeposit,
-  getNativeAssetSymbol,
   isAssetEqual,
 } from '@paraspell/sdk-core';
 
@@ -50,13 +49,12 @@ const computeLocalTransferableAmount = async <
 
   const existentialDeposit = getExistentialDeposit(exchange.chain, currency);
 
+  // Same rule as getMinTransferableAmount: the fee asset (feeAsset, or the native token
+  // when none is set) decides whether the origin fee leaves this balance, so a non-native
+  // input asset that pays the fee is charged it too.
   let originFee = 0n;
-  const nativeSymbol = getNativeAssetSymbol(exchange.chain);
-
-  if (exchange.assetFrom.symbol === nativeSymbol) {
-    const { fee, asset } = await getSwapOriginFee(dex, options, false);
-    if (isAssetEqual(asset, exchange.assetFrom)) originFee = fee;
-  }
+  const { fee, asset } = await getSwapOriginFee(dex, options, false);
+  if (isAssetEqual(asset, exchange.assetFrom)) originFee = fee;
 
   const transferable = balance - existentialDeposit - originFee;
   return transferable > 0n ? transferable : 0n;
