@@ -1,4 +1,10 @@
-import type { TJunctionType, TLocation } from '../../types'
+import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID } from '../../constants'
+import type {
+  TExternalChain,
+  TJunctionGlobalConsensus,
+  TJunctionType,
+  TLocation
+} from '../../types'
 import { deepEqual } from '../deepEqual'
 import { flattenJunctions } from './flattenJunctions'
 
@@ -44,4 +50,16 @@ export const hasJunction = (
 
   const jv = (matchingJunction as Record<string, unknown>)[junctionType]
   return deepEqual(jv, junctionValue)
+}
+
+export const createEthereumJunction = (
+  chain: TExternalChain,
+  useBigInt = true
+): TJunctionGlobalConsensus => {
+  const chainId = chain === 'EthereumTestnet' ? ETH_TESTNET_PARA_ID : ETH_MAINNET_PARA_ID
+  return {
+    GlobalConsensus: {
+      Ethereum: { chainId: useBigInt ? BigInt(chainId) : chainId }
+    }
+  }
 }

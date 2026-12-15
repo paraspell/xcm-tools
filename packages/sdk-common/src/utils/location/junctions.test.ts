@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID } from '../../constants'
 import { Parents, type TJunctionAccountId32, type TLocation } from '../../types'
 import { flattenJunctions } from './flattenJunctions'
-import { getJunctionValue, hasJunction } from './junctions'
+import { createEthereumJunction, getJunctionValue, hasJunction } from './junctions'
 
 vi.mock('./flattenJunctions', () => ({
   flattenJunctions: vi.fn()
@@ -139,5 +140,31 @@ describe('getJunctionValue', () => {
     const location: TLocation = { parents: Parents.ZERO, interior: {} }
     vi.mocked(flattenJunctions).mockReturnValue([{ Parachain: 'test-value' }])
     expect(getJunctionValue(location, 'Parachain')).toBe('test-value')
+  })
+})
+
+describe('createEthereumJunction', () => {
+  it('returns mainnet chainId as bigint by default', () => {
+    expect(createEthereumJunction('Ethereum')).toEqual({
+      GlobalConsensus: {
+        Ethereum: { chainId: BigInt(ETH_MAINNET_PARA_ID) }
+      }
+    })
+  })
+
+  it('returns testnet chainId for EthereumTestnet', () => {
+    expect(createEthereumJunction('EthereumTestnet')).toEqual({
+      GlobalConsensus: {
+        Ethereum: { chainId: BigInt(ETH_TESTNET_PARA_ID) }
+      }
+    })
+  })
+
+  it('returns chainId as number when useBigInt is false', () => {
+    expect(createEthereumJunction('EthereumTestnet', false)).toEqual({
+      GlobalConsensus: {
+        Ethereum: { chainId: ETH_TESTNET_PARA_ID }
+      }
+    })
   })
 })

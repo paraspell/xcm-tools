@@ -1310,73 +1310,6 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Acala -
 }
 `;
 
-exports[`XCM - e2e > Local transfer > should create local transfer tx on Ajuna - (AJUN) 1`] = `
-{
-  "method": "transferAllowDeath",
-  "module": "balances",
-  "params": {
-    "args": {
-      "dest": {
-        "id": "aUqCjgoGbAaMzDrQdWxwGYBzLfrtTpojZaqLn66jUQfAjuba7",
-      },
-      "value": 5000000000000,
-    },
-    "callIndex": "0x0f00",
-  },
-}
-`;
-
-exports[`XCM - e2e > Local transfer > should create local transfer tx on Ajuna - (DOT) 1`] = `
-{
-  "method": "transfer",
-  "module": "assets",
-  "params": {
-    "args": {
-      "amount": 50000000000,
-      "id": 0,
-      "target": {
-        "id": "aUqCjgoGbAaMzDrQdWxwGYBzLfrtTpojZaqLn66jUQfAjuba7",
-      },
-    },
-    "callIndex": "0x5a08",
-  },
-}
-`;
-
-exports[`XCM - e2e > Local transfer > should create local transfer tx on Ajuna - (USDC) 1`] = `
-{
-  "method": "transfer",
-  "module": "assets",
-  "params": {
-    "args": {
-      "amount": 5000000,
-      "id": 1337,
-      "target": {
-        "id": "aUqCjgoGbAaMzDrQdWxwGYBzLfrtTpojZaqLn66jUQfAjuba7",
-      },
-    },
-    "callIndex": "0x5a08",
-  },
-}
-`;
-
-exports[`XCM - e2e > Local transfer > should create local transfer tx on Ajuna - (USDt) 1`] = `
-{
-  "method": "transfer",
-  "module": "assets",
-  "params": {
-    "args": {
-      "amount": 5000000,
-      "id": 1984,
-      "target": {
-        "id": "aUqCjgoGbAaMzDrQdWxwGYBzLfrtTpojZaqLn66jUQfAjuba7",
-      },
-    },
-    "callIndex": "0x5a08",
-  },
-}
-`;
-
 exports[`XCM - e2e > Local transfer > should create local transfer tx on AssetHubKusama - (AAVE) 1`] = `
 {
   "method": "transfer",
@@ -9620,6 +9553,21 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Hydrati
 }
 `;
 
+exports[`XCM - e2e > Local transfer > should create local transfer tx on Hydration - (ajitoSOL) 1`] = `
+{
+  "method": "transfer",
+  "module": "currencies",
+  "params": {
+    "args": {
+      "amount": 5000000000,
+      "currency_id": 1015,
+      "dest": "1phKfRLnZm8iWTq5ki2xAPf5uwxjBrEe6Bc3Tw2bxPLx3t8",
+    },
+    "callIndex": "0x4f00",
+  },
+}
+`;
+
 exports[`XCM - e2e > Local transfer > should create local transfer tx on Hydration - (apyUSD) 1`] = `
 {
   "method": "transfer",
@@ -9658,6 +9606,21 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Hydrati
     "args": {
       "amount": 50000000000,
       "currency_id": 1005,
+      "dest": "1phKfRLnZm8iWTq5ki2xAPf5uwxjBrEe6Bc3Tw2bxPLx3t8",
+    },
+    "callIndex": "0x4f00",
+  },
+}
+`;
+
+exports[`XCM - e2e > Local transfer > should create local transfer tx on Hydration - (awstETH) 1`] = `
+{
+  "method": "transfer",
+  "module": "currencies",
+  "params": {
+    "args": {
+      "amount": "5000000000000000000",
+      "currency_id": 1014,
       "dest": "1phKfRLnZm8iWTq5ki2xAPf5uwxjBrEe6Bc3Tw2bxPLx3t8",
     },
     "callIndex": "0x4f00",
@@ -11098,6 +11061,25 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Jamton 
 }
 `;
 
+exports[`XCM - e2e > Local transfer > should create local transfer tx on Jamton - (ETH) 1`] = `
+{
+  "method": "transfer",
+  "module": "tokens",
+  "params": {
+    "args": {
+      "amount": "5000000000000000000",
+      "currency_id": {
+        "foreignAsset": 5,
+      },
+      "dest": {
+        "id": "tg6zyRBUboa8x2evkXirU6ceTubGLH54JYUKNnpPmHyoiLv6S",
+      },
+    },
+    "callIndex": "0x0c00",
+  },
+}
+`;
+
 exports[`XCM - e2e > Local transfer > should create local transfer tx on Jamton - (KSM) 1`] = `
 {
   "method": "transfer",
@@ -11107,6 +11089,25 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Jamton 
       "amount": 5000000000000,
       "currency_id": {
         "foreignAsset": 4,
+      },
+      "dest": {
+        "id": "tg6zyRBUboa8x2evkXirU6ceTubGLH54JYUKNnpPmHyoiLv6S",
+      },
+    },
+    "callIndex": "0x0c00",
+  },
+}
+`;
+
+exports[`XCM - e2e > Local transfer > should create local transfer tx on Jamton - (USDC) 1`] = `
+{
+  "method": "transfer",
+  "module": "tokens",
+  "params": {
+    "args": {
+      "amount": 5000000,
+      "currency_id": {
+        "foreignAsset": 6,
       },
       "dest": {
         "id": "tg6zyRBUboa8x2evkXirU6ceTubGLH54JYUKNnpPmHyoiLv6S",
@@ -11772,7 +11773,7 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on NeuroWe
 }
 `;
 
-exports[`XCM - e2e > Local transfer > should create local transfer tx on NeuroWeb - (NEURO) 1`] = `
+exports[`XCM - e2e > Local transfer > should create local transfer tx on NeuroWeb - (OTP) 1`] = `
 {
   "method": "transferAllowDeath",
   "module": "balances",
@@ -12955,163 +12956,6 @@ exports[`XCM - e2e > Local transfer > should create local transfer tx on Xode - 
       "value": 5000000000000,
     },
     "callIndex": "0x0a00",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should create transfer tx from Acala to Ajuna - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2051,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x330d",
   },
 }
 `;
@@ -14376,7 +14220,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 50000000000,
@@ -14394,7 +14238,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -14495,7 +14339,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -14510,7 +14354,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -15307,2415 +15151,6 @@ exports[`XCM - e2e > Transfer scenarios for origin Acala > ParaToPara > should c
 }
 `;
 
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Acala - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2000,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to AssetHubPolkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "depositAsset": {
-              "assets": {
-                "wild": {
-                  "allCounted": 1,
-                },
-              },
-              "beneficiary": {
-                "interior": {
-                  "x1": [
-                    {
-                      "accountId32": {
-                        "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                        "network": null,
-                      },
-                    },
-                  ],
-                },
-                "parents": 0,
-              },
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Astar - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2006,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to BifrostPolkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2030,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to BridgeHubPolkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "initiateTeleport": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 1002,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585882034,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Collectives - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "initiateTeleport": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 1001,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585882034,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to CoretimePolkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "initiateTeleport": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 1005,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585882034,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Darwinia - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v4": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v4": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2046,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49586641378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountKey20": {
-                              "key": "0x1501c1413e4178c38567ada8945a80351f7b8496",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v4": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v4": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to EnergyWebX - (USDC) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 5000000,
-            },
-            "id": {
-              "interior": {
-                "x3": [
-                  {
-                    "parachain": 1000,
-                  },
-                  {
-                    "palletInstance": 50,
-                  },
-                  {
-                    "generalIndex": 1337,
-                  },
-                ],
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 5000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "x2": [
-                          {
-                            "palletInstance": 50,
-                          },
-                          {
-                            "generalIndex": 1337,
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 3345,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 4955969,
-                      },
-                      "id": {
-                        "interior": {
-                          "x3": [
-                            {
-                              "parachain": 1000,
-                            },
-                            {
-                              "palletInstance": 50,
-                            },
-                            {
-                              "generalIndex": 1337,
-                            },
-                          ],
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "x3": [
-              {
-                "parachain": 1000,
-              },
-              {
-                "palletInstance": 50,
-              },
-              {
-                "generalIndex": 1337,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Hydration - (AJUN) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 5000000000000,
-            },
-            "id": {
-              "interior": {
-                "x1": [
-                  {
-                    "generalKey": {
-                      "data": "0x414a554e00000000000000000000000000000000000000000000000000000000",
-                      "length": 4,
-                    },
-                  },
-                ],
-              },
-              "parents": 0,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "localReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "depositAsset": {
-              "assets": {
-                "wild": {
-                  "allCounted": 1,
-                },
-              },
-              "beneficiary": {
-                "interior": {
-                  "x1": [
-                    {
-                      "accountId32": {
-                        "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                        "network": null,
-                      },
-                    },
-                  ],
-                },
-                "parents": 0,
-              },
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 2034,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "localReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "generalKey": {
-                  "data": "0x414a554e00000000000000000000000000000000000000000000000000000000",
-                  "length": 4,
-                },
-              },
-            ],
-          },
-          "parents": 0,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Jamton - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v4": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v4": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 3397,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v4": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v4": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to NeuroWeb - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v4": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v4": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2043,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v4": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v4": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Pendulum - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v3": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "concrete": {
-                "interior": {
-                  "here": null,
-                },
-                "parents": 1,
-              },
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v3": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": {
-                        "accountId32": {
-                          "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                          "network": null,
-                        },
-                      },
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "concrete": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": {
-                    "parachain": 2094,
-                  },
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "concrete": {
-                          "interior": {
-                            "here": null,
-                          },
-                          "parents": 1,
-                        },
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v3": {
-          "interior": {
-            "x1": {
-              "parachain": 1000,
-            },
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v3": {
-          "concrete": {
-            "interior": {
-              "here": null,
-            },
-            "parents": 1,
-          },
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to PeoplePolkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "initiateTeleport": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 1004,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585882034,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Polkadot - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "initiateTeleport": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "here": null,
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585882034,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 0,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Ajuna > ParaToPara > should create transfer tx from Ajuna to Unique - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2037,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
 exports[`XCM - e2e > Transfer scenarios for origin AssetHubKusama > ParaToPara > should create transfer tx from AssetHubKusama to AssetHubPolkadot - (KSM) 1`] = `
 {
   "method": "transferAssetsUsingTypeAndThen",
@@ -18114,7 +15549,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubKusama > ParaToPara >
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -18132,7 +15567,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubKusama > ParaToPara >
         "localReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -18158,7 +15593,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubKusama > ParaToPara >
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -18173,7 +15608,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubKusama > ParaToPara >
         "localReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -18951,88 +16386,6 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara
             "x1": [
               {
                 "parachain": 2000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "localReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara > should create transfer tx from AssetHubPolkadot to Ajuna - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "localReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "depositAsset": {
-              "assets": {
-                "wild": {
-                  "allCounted": 1,
-                },
-              },
-              "beneficiary": {
-                "interior": {
-                  "x1": [
-                    {
-                      "accountId32": {
-                        "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                        "network": null,
-                      },
-                    },
-                  ],
-                },
-                "parents": 0,
-              },
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 2051,
               },
             ],
           },
@@ -19864,7 +17217,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 50000000000,
@@ -19882,7 +17235,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara
         "localReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -19908,7 +17261,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -19923,7 +17276,7 @@ exports[`XCM - e2e > Transfer scenarios for origin AssetHubPolkadot > ParaToPara
         "localReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -21214,14 +18567,14 @@ exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should c
 }
 `;
 
-exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should create transfer tx from Astar to Jamton - (USDT) 1`] = `
+exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should create transfer tx from Astar to Jamton - (USDC) 1`] = `
 {
   "method": "reserveTransferAssets",
   "module": "polkadotXcm",
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000,
@@ -21236,7 +18589,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should c
                     "palletInstance": 50,
                   },
                   {
-                    "generalIndex": 1984,
+                    "generalIndex": 1337,
                   },
                 ],
               },
@@ -21246,7 +18599,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should c
         ],
       },
       "beneficiary": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -21261,7 +18614,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Astar > ParaToPara > should c
         },
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -22016,7 +19369,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Basilisk > ParaToPara > shoul
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -22034,7 +19387,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Basilisk > ParaToPara > shoul
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -22135,7 +19488,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Basilisk > ParaToPara > shoul
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -22150,7 +19503,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Basilisk > ParaToPara > shoul
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -23490,7 +20843,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostKusama > ParaToPara > 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -23508,7 +20861,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostKusama > ParaToPara > 
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -23609,7 +20962,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostKusama > ParaToPara > 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -23624,7 +20977,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostKusama > ParaToPara > 
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -24288,200 +21641,6 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostKusama > ParaToPara > 
             ],
           },
           "parents": 0,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x290d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin BifrostPolkadot > ParaToPara > should create transfer tx from BifrostPolkadot to Ajuna - (USDT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 5000000,
-            },
-            "id": {
-              "interior": {
-                "x3": [
-                  {
-                    "parachain": 1000,
-                  },
-                  {
-                    "palletInstance": 50,
-                  },
-                  {
-                    "generalIndex": 1984,
-                  },
-                ],
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 5000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "x2": [
-                          {
-                            "palletInstance": 50,
-                          },
-                          {
-                            "generalIndex": 1984,
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2051,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 4955895,
-                      },
-                      "id": {
-                        "interior": {
-                          "x3": [
-                            {
-                              "parachain": 1000,
-                            },
-                            {
-                              "palletInstance": 50,
-                            },
-                            {
-                              "generalIndex": 1984,
-                            },
-                          ],
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "x3": [
-              {
-                "parachain": 1000,
-              },
-              {
-                "palletInstance": 50,
-              },
-              {
-                "generalIndex": 1984,
-              },
-            ],
-          },
-          "parents": 1,
         },
       },
       "weight_limit": {
@@ -25789,7 +22948,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostPolkadot > ParaToPara 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000,
@@ -25817,7 +22976,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostPolkadot > ParaToPara 
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -25935,7 +23094,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostPolkadot > ParaToPara 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -25950,7 +23109,7 @@ exports[`XCM - e2e > Transfer scenarios for origin BifrostPolkadot > ParaToPara 
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "x3": [
               {
@@ -28424,7 +25583,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 96884161,
@@ -28467,7 +25626,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -28515,7 +25674,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -28530,7 +25689,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -28553,7 +25712,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -28571,7 +25730,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -28672,7 +25831,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -28687,7 +25846,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -28710,7 +25869,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -28728,7 +25887,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -28829,7 +25988,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -28844,7 +26003,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -28867,7 +26026,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -28885,7 +26044,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -28986,7 +26145,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29001,7 +26160,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29024,7 +26183,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29042,7 +26201,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29143,7 +26302,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29158,7 +26317,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29181,7 +26340,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29199,7 +26358,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29300,7 +26459,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29315,7 +26474,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29338,7 +26497,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29356,7 +26515,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29457,7 +26616,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29472,7 +26631,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29495,7 +26654,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29513,7 +26672,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29610,7 +26769,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29625,7 +26784,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29648,7 +26807,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29666,7 +26825,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29767,7 +26926,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29782,7 +26941,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -29805,7 +26964,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -29823,7 +26982,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -29924,7 +27083,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -29939,7 +27098,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Curio > ParaToPara > should c
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -31350,6 +28509,71 @@ exports[`XCM - e2e > Transfer scenarios for origin EnergyWebX > ParaToPara > sho
 }
 `;
 
+exports[`XCM - e2e > Transfer scenarios for origin EnergyWebX > ParaToPara > should create transfer tx from EnergyWebX to Jamton - (USDC) 1`] = `
+{
+  "method": "reserveTransferAssets",
+  "module": "polkadotXcm",
+  "params": {
+    "args": {
+      "assets": {
+        "v5": [
+          {
+            "fun": {
+              "fungible": 5000000,
+            },
+            "id": {
+              "interior": {
+                "x3": [
+                  {
+                    "parachain": 1000,
+                  },
+                  {
+                    "palletInstance": 50,
+                  },
+                  {
+                    "generalIndex": 1337,
+                  },
+                ],
+              },
+              "parents": 1,
+            },
+          },
+        ],
+      },
+      "beneficiary": {
+        "v5": {
+          "interior": {
+            "x1": [
+              {
+                "accountId32": {
+                  "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
+                  "network": null,
+                },
+              },
+            ],
+          },
+          "parents": 0,
+        },
+      },
+      "dest": {
+        "v5": {
+          "interior": {
+            "x1": [
+              {
+                "parachain": 3397,
+              },
+            ],
+          },
+          "parents": 1,
+        },
+      },
+      "fee_asset_item": 0,
+    },
+    "callIndex": "0x1f02",
+  },
+}
+`;
+
 exports[`XCM - e2e > Transfer scenarios for origin EnergyWebX > ParaToPara > should create transfer tx from EnergyWebX to Pendulum - (USDC) 1`] = `
 {
   "method": "reserveTransferAssets",
@@ -31612,200 +28836,6 @@ exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > shou
             ],
           },
           "parents": 0,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x6b0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > should create transfer tx from Hydration to Ajuna - (USDT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 5000000,
-            },
-            "id": {
-              "interior": {
-                "x3": [
-                  {
-                    "parachain": 1000,
-                  },
-                  {
-                    "palletInstance": 50,
-                  },
-                  {
-                    "generalIndex": 1984,
-                  },
-                ],
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 5000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "x2": [
-                          {
-                            "palletInstance": 50,
-                          },
-                          {
-                            "generalIndex": 1984,
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2051,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 4955895,
-                      },
-                      "id": {
-                        "interior": {
-                          "x3": [
-                            {
-                              "parachain": 1000,
-                            },
-                            {
-                              "palletInstance": 50,
-                            },
-                            {
-                              "generalIndex": 1984,
-                            },
-                          ],
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "x3": [
-              {
-                "parachain": 1000,
-              },
-              {
-                "palletInstance": 50,
-              },
-              {
-                "generalIndex": 1984,
-              },
-            ],
-          },
-          "parents": 1,
         },
       },
       "weight_limit": {
@@ -33082,7 +30112,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > shou
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -33106,7 +30136,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > shou
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -33219,7 +30249,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > shou
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -33234,7 +30264,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Hydration > ParaToPara > shou
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -34766,7 +31796,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 50000000000,
@@ -34784,7 +31814,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -34810,7 +31840,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -34825,7 +31855,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -34848,7 +31878,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 50000000000,
@@ -34866,7 +31896,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -34963,7 +31993,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -34978,7 +32008,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Jamton > ParaToPara > should 
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -35762,7 +32792,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Karura > ParaToPara > should 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -35780,7 +32810,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Karura > ParaToPara > should 
         "destinationReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "setAppendix": [
               {
@@ -35881,7 +32911,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Karura > ParaToPara > should 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -35896,7 +32926,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Karura > ParaToPara > should 
         "destinationReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -36868,7 +33898,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Kusama > ParaToPara > should 
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 5000000000000,
@@ -36886,7 +33916,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Kusama > ParaToPara > should 
         "localReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -36912,7 +33942,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Kusama > ParaToPara > should 
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -36927,7 +33957,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Kusama > ParaToPara > should 
         "localReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -37199,7 +34229,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Mythos > ParaToPara > should 
         "v5": [
           {
             "fun": {
-              "fungible": "1177386554552978836357",
+              "fungible": "1482984924462017931365",
             },
             "id": {
               "interior": {
@@ -37616,164 +34646,7 @@ exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > shoul
 }
 `;
 
-exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > should create transfer tx from NeuroWeb to Ajuna - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v4": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v4": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2051,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v4": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v4": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x1f0d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > should create transfer tx from NeuroWeb to AssetHubPolkadot - (NEURO) 1`] = `
+exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > should create transfer tx from NeuroWeb to AssetHubPolkadot - (OTP) 1`] = `
 {
   "method": "limitedTeleportAssets",
   "module": "polkadotXcm",
@@ -38777,7 +35650,7 @@ exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > shoul
 }
 `;
 
-exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > should create transfer tx from NeuroWeb to Hydration - (NEURO) 1`] = `
+exports[`XCM - e2e > Transfer scenarios for origin NeuroWeb > ParaToPara > should create transfer tx from NeuroWeb to Hydration - (OTP) 1`] = `
 {
   "method": "transferAssetsUsingTypeAndThen",
   "module": "polkadotXcm",
@@ -40411,7 +37284,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Pendulum > ParaToPara > shoul
 }
 `;
 
-exports[`XCM - e2e > Transfer scenarios for origin Pendulum > ParaToPara > should create transfer tx from Pendulum to Jamton - (USDT) 1`] = `
+exports[`XCM - e2e > Transfer scenarios for origin Pendulum > ParaToPara > should create transfer tx from Pendulum to Jamton - (USDC) 1`] = `
 {
   "method": "transfer",
   "module": "xTokens",
@@ -40419,7 +37292,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Pendulum > ParaToPara > shoul
     "args": {
       "amount": 5000000,
       "currency_id": {
-        "xcm": 1,
+        "xcm": 2,
       },
       "dest": {
         "v3": {
@@ -42080,7 +38953,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Polkadot > ParaToPara > shoul
   "params": {
     "args": {
       "assets": {
-        "v4": [
+        "v5": [
           {
             "fun": {
               "fungible": 50000000000,
@@ -42098,7 +38971,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Polkadot > ParaToPara > shoul
         "localReserve": null,
       },
       "custom_xcm_on_dest": {
-        "v4": [
+        "v5": [
           {
             "depositAsset": {
               "assets": {
@@ -42124,7 +38997,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Polkadot > ParaToPara > shoul
         ],
       },
       "dest": {
-        "v4": {
+        "v5": {
           "interior": {
             "x1": [
               {
@@ -42139,7 +39012,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Polkadot > ParaToPara > shoul
         "localReserve": null,
       },
       "remote_fees_id": {
-        "v4": {
+        "v5": {
           "interior": {
             "here": null,
           },
@@ -42908,163 +39781,6 @@ exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should 
             "here": null,
           },
           "parents": 0,
-        },
-      },
-      "weight_limit": {
-        "unlimited": null,
-      },
-    },
-    "callIndex": "0x330d",
-  },
-}
-`;
-
-exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should create transfer tx from Unique to Ajuna - (DOT) 1`] = `
-{
-  "method": "transferAssetsUsingTypeAndThen",
-  "module": "polkadotXcm",
-  "params": {
-    "args": {
-      "assets": {
-        "v5": [
-          {
-            "fun": {
-              "fungible": 50000000000,
-            },
-            "id": {
-              "interior": {
-                "here": null,
-              },
-              "parents": 1,
-            },
-          },
-        ],
-      },
-      "assets_transfer_type": {
-        "destinationReserve": null,
-      },
-      "custom_xcm_on_dest": {
-        "v5": [
-          {
-            "setAppendix": [
-              {
-                "depositAsset": {
-                  "assets": {
-                    "wild": {
-                      "allCounted": 1,
-                    },
-                  },
-                  "beneficiary": {
-                    "interior": {
-                      "x1": [
-                        {
-                          "accountId32": {
-                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                            "network": null,
-                          },
-                        },
-                      ],
-                    },
-                    "parents": 0,
-                  },
-                },
-              },
-            ],
-          },
-          {
-            "depositReserveAsset": {
-              "assets": {
-                "definite": [
-                  {
-                    "fun": {
-                      "fungible": 50000000000,
-                    },
-                    "id": {
-                      "interior": {
-                        "here": null,
-                      },
-                      "parents": 1,
-                    },
-                  },
-                ],
-              },
-              "dest": {
-                "interior": {
-                  "x1": [
-                    {
-                      "parachain": 2051,
-                    },
-                  ],
-                },
-                "parents": 1,
-              },
-              "xcm": [
-                {
-                  "buyExecution": {
-                    "fees": {
-                      "fun": {
-                        "fungible": 49585861378,
-                      },
-                      "id": {
-                        "interior": {
-                          "here": null,
-                        },
-                        "parents": 1,
-                      },
-                    },
-                    "weightLimit": {
-                      "unlimited": null,
-                    },
-                  },
-                },
-                {
-                  "depositAsset": {
-                    "assets": {
-                      "wild": {
-                        "allCounted": 1,
-                      },
-                    },
-                    "beneficiary": {
-                      "interior": {
-                        "x1": [
-                          {
-                            "accountId32": {
-                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
-                              "network": null,
-                            },
-                          },
-                        ],
-                      },
-                      "parents": 0,
-                    },
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      "dest": {
-        "v5": {
-          "interior": {
-            "x1": [
-              {
-                "parachain": 1000,
-              },
-            ],
-          },
-          "parents": 1,
-        },
-      },
-      "fees_transfer_type": {
-        "destinationReserve": null,
-      },
-      "remote_fees_id": {
-        "v5": {
-          "interior": {
-            "here": null,
-          },
-          "parents": 1,
         },
       },
       "weight_limit": {
@@ -44114,6 +40830,163 @@ exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should 
   "params": {
     "args": {
       "assets": {
+        "v5": [
+          {
+            "fun": {
+              "fungible": 50000000000,
+            },
+            "id": {
+              "interior": {
+                "here": null,
+              },
+              "parents": 1,
+            },
+          },
+        ],
+      },
+      "assets_transfer_type": {
+        "destinationReserve": null,
+      },
+      "custom_xcm_on_dest": {
+        "v5": [
+          {
+            "setAppendix": [
+              {
+                "depositAsset": {
+                  "assets": {
+                    "wild": {
+                      "allCounted": 1,
+                    },
+                  },
+                  "beneficiary": {
+                    "interior": {
+                      "x1": [
+                        {
+                          "accountId32": {
+                            "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
+                            "network": null,
+                          },
+                        },
+                      ],
+                    },
+                    "parents": 0,
+                  },
+                },
+              },
+            ],
+          },
+          {
+            "depositReserveAsset": {
+              "assets": {
+                "definite": [
+                  {
+                    "fun": {
+                      "fungible": 50000000000,
+                    },
+                    "id": {
+                      "interior": {
+                        "here": null,
+                      },
+                      "parents": 1,
+                    },
+                  },
+                ],
+              },
+              "dest": {
+                "interior": {
+                  "x1": [
+                    {
+                      "parachain": 3397,
+                    },
+                  ],
+                },
+                "parents": 1,
+              },
+              "xcm": [
+                {
+                  "buyExecution": {
+                    "fees": {
+                      "fun": {
+                        "fungible": 49585861378,
+                      },
+                      "id": {
+                        "interior": {
+                          "here": null,
+                        },
+                        "parents": 1,
+                      },
+                    },
+                    "weightLimit": {
+                      "unlimited": null,
+                    },
+                  },
+                },
+                {
+                  "depositAsset": {
+                    "assets": {
+                      "wild": {
+                        "allCounted": 1,
+                      },
+                    },
+                    "beneficiary": {
+                      "interior": {
+                        "x1": [
+                          {
+                            "accountId32": {
+                              "id": "0x246044e82dcb430908830f90e8c668b02544004d66eab58af5124b953ef57d37",
+                              "network": null,
+                            },
+                          },
+                        ],
+                      },
+                      "parents": 0,
+                    },
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+      "dest": {
+        "v5": {
+          "interior": {
+            "x1": [
+              {
+                "parachain": 1000,
+              },
+            ],
+          },
+          "parents": 1,
+        },
+      },
+      "fees_transfer_type": {
+        "destinationReserve": null,
+      },
+      "remote_fees_id": {
+        "v5": {
+          "interior": {
+            "here": null,
+          },
+          "parents": 1,
+        },
+      },
+      "weight_limit": {
+        "unlimited": null,
+      },
+    },
+    "callIndex": "0x330d",
+  },
+}
+`;
+
+exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should create transfer tx from Unique to NeuroWeb - (DOT) 1`] = `
+{
+  "method": "transferAssetsUsingTypeAndThen",
+  "module": "polkadotXcm",
+  "params": {
+    "args": {
+      "assets": {
         "v4": [
           {
             "fun": {
@@ -44180,7 +41053,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should 
                 "interior": {
                   "x1": [
                     {
-                      "parachain": 3397,
+                      "parachain": 2043,
                     },
                   ],
                 },
@@ -44191,7 +41064,7 @@ exports[`XCM - e2e > Transfer scenarios for origin Unique > ParaToPara > should 
                   "buyExecution": {
                     "fees": {
                       "fun": {
-                        "fungible": 49585861378,
+                        "fungible": 49586135803,
                       },
                       "id": {
                         "interior": {

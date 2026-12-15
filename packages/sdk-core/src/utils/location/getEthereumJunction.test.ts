@@ -1,7 +1,7 @@
+import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID } from '@paraspell/sdk-common'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { PolkadotApi } from '../../api'
-import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID } from '../../constants'
 import { getEthereumJunction } from './getEthereumJunction'
 
 const mockApi = {

@@ -1,6 +1,5 @@
-import type { TChain } from '@paraspell/sdk-common'
+import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID, type TChain } from '@paraspell/sdk-common'
 
-import { ETH_MAINNET_PARA_ID, ETH_TESTNET_PARA_ID } from '../../constants'
 import type { TFullCustomCtx } from '../../types'
 import { getChainConfigImpl } from './getChainConfig'
 

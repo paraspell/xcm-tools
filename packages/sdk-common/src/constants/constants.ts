@@ -66,6 +66,12 @@ export const SUBSTRATE_CHAINS = [...PARACHAINS, ...RELAYCHAINS] as const
  */
 export const EXTERNAL_CHAINS = ['Ethereum', 'EthereumTestnet'] as const
 
+export const ETH_MAINNET_PARA_ID = 1
+export const ETH_MAINNET_CHAIN_ID = BigInt(ETH_MAINNET_PARA_ID)
+
+export const ETH_TESTNET_PARA_ID = 11155111
+export const ETH_TESTNET_CHAIN_ID = BigInt(ETH_TESTNET_PARA_ID)
+
 /**
  * Default SS58 address prefix.
  */

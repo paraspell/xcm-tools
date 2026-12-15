@@ -5,14 +5,10 @@ const COMPATIBLE_BRIDGES: [TSubstrateChain, TSubstrateChain][] = [
   ['AssetHubPolkadot', 'AssetHubKusama']
 ]
 
-const ETHEREUM_BRIDGE_ORIGINS_MAP: Record<TExternalChain, TSubstrateChain[]> = {
+export const ETHEREUM_BRIDGE_ORIGINS_MAP: Record<TExternalChain, TSubstrateChain[]> = {
   Ethereum: ['AssetHubPolkadot', 'Hydration', 'BifrostPolkadot', 'Mythos'],
   EthereumTestnet: ['AssetHubPaseo', 'AssetHubWestend']
 }
-
-export const ETHEREUM_BRIDGE_ORIGINS: TSubstrateChain[] = Object.values(
-  ETHEREUM_BRIDGE_ORIGINS_MAP
-).flat()
 
 export const isEthereumBridgeOrigin = <TCustomChain extends string = never>(
   chain: TChain | TCustomChain,
