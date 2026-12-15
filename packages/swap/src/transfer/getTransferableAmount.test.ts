@@ -316,12 +316,7 @@ describe('getTransferableAmount', () => {
     vi.mocked(getSwapOriginFee).mockResolvedValue({
       fee: 300n,
       feeType: 'dryRun',
-      asset: {
-        ...sdkAsset,
-        symbol: 'USDT',
-        assetId: '1984',
-        location: { parents: 1, interior: { X1: [{ Parachain: 1000 }] } },
-      },
+      asset: sdkAsset,
     });
 
     const result = await getTransferableAmount({ ...createOptions(), api: mockApi });
