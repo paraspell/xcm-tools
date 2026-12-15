@@ -15,7 +15,7 @@ import { IconInfoCircle, IconPlus, IconTrash } from '@tabler/icons-react';
 import { useEffect, useRef } from 'react';
 
 import { DEFAULT_SLIPPAGE, DEFAULT_SWAP_OPTIONS } from '../../constants';
-import { useEvmWallet, useSwapCurrencyOptions } from '../../hooks';
+import { useEvmWallet, useSwapCurrencyOptions, useWallet } from '../../hooks';
 import type { TFormValues } from '../../types';
 import { AccountSelectModal } from '../AccountSelectModal/AccountSelectModal';
 import { CurrencySelection } from '../common/CurrencySelection';
@@ -31,6 +31,7 @@ type Props = {
 
 export const Swap = ({ form, opened, disabled, onOpen, onClose }: Props) => {
   const { colorScheme } = useMantineColorScheme();
+  const { apiType } = useWallet();
 
   const {
     extensions,
@@ -45,19 +46,34 @@ export const Swap = ({ form, opened, disabled, onOpen, onClose }: Props) => {
     onProviderSelect,
     onAccountSelect,
     onAccountDisconnect: onEvmDisconnect,
+    getEvmSigner,
   } = useEvmWallet();
 
   useEffect(() => {
     if (!evmAccount || !injectedExtension) return;
 
-    const account = injectedExtension
-      .getAccounts()
-      .find((a) => a.address === evmAccount.address);
-    if (!account) return;
+    let cancelled = false;
+    const updateSigner = async () => {
+      try {
+        const signer = await getEvmSigner(evmAccount, apiType);
+        if (cancelled) return;
+        form.setFieldValue('swapOptions.evmSigner', signer);
+        form.setFieldValue(
+          'swapOptions.evmInjectorAddress',
+          evmAccount.address,
+        );
+      } catch (_e) {
+        if (!cancelled) {
+          form.setFieldValue('swapOptions.evmSigner', undefined);
+        }
+      }
+    };
+    void updateSigner();
 
-    form.setFieldValue('swapOptions.evmSigner', account.txCreator);
-    form.setFieldValue('swapOptions.evmInjectorAddress', evmAccount.address);
-  }, [evmAccount, injectedExtension]);
+    return () => {
+      cancelled = true;
+    };
+  }, [apiType, evmAccount, form, getEvmSigner, injectedExtension]);
 
   const onRemove = () => {
     form.setFieldValue('swapOptions', DEFAULT_SWAP_OPTIONS);

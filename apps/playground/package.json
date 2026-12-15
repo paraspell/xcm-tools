@@ -12,6 +12,7 @@
     "lint": "eslint --fix src",
     "format:check": "prettier --check src e2e",
     "format:write": "prettier --write src e2e",
+    "test": "vitest run",
     "test:e2e": "playwright test",
     "install-polkadot-ext": "cd e2e/extensions/polkadot-ext && yarn && yarn build:chrome",
     "init-polkadot-ext": "git clone https://github.com/polkadot-js/extension e2e/extensions/polkadot-ext && pnpm install-polkadot-ext",
@@ -67,6 +68,7 @@
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",
     "vite": "^8.4.0",
-    "vite-plugin-wasm": "^3.6.0"
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^5.1.2"
   }
 }

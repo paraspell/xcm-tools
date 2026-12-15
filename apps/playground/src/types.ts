@@ -10,6 +10,7 @@ import type {
   TTransactOptions,
   Version,
 } from '@paraspell/sdk';
+import type { Signer } from '@polkadot/api/types';
 import type { IconProps } from '@tabler/icons-react';
 import type { FC } from 'react';
 
@@ -136,7 +137,7 @@ export type TSwapOptions = {
   currencyTo: TCurrencyEntryBase;
   exchange: TExchangeChain[];
   slippage: string;
-  evmSigner?: TPapiSigner;
+  evmSigner?: TPapiSigner | Signer;
   evmInjectorAddress?: string;
 };
 

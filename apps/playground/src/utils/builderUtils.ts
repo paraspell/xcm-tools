@@ -175,8 +175,11 @@ export const buildApiPayload = (
     formValues.transformedCurrencyTo?.isCustomCurrency
       ? {
           swapOptions: {
-            ...formValues.swapOptions,
+            exchange: formValues.swapOptions.exchange,
+            slippage: formValues.swapOptions.slippage,
             currencyTo: determineCurrency(formValues.transformedCurrencyTo),
+            evmSenderAddress:
+              formValues.swapOptions.evmInjectorAddress || undefined,
           },
         }
       : {}),
@@ -202,7 +205,7 @@ export const addSwapToBuilder = <
       currencyTo: determineCurrency(transformedCurrencyTo),
       exchange,
       slippage: Number(slippage),
-      evmSigner,
+      evmSigner: evmSigner as TPapiSigner | undefined,
       evmSenderAddress: evmInjectorAddress || undefined,
     });
 };

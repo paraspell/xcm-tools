@@ -1,4 +1,7 @@
 import { useDisclosure } from '@mantine/hooks';
+import type { TApiType, TPapiSigner } from '@paraspell/sdk';
+import type { Signer } from '@polkadot/api/types';
+import { web3FromAddress } from '@polkadot/extension-dapp';
 import { ethers } from 'ethers';
 import type { InjectedExtension } from 'polkadot-api/pjs-signer';
 import {
@@ -100,6 +103,26 @@ export const useEvmWallet = () => {
     [selectProvider],
   );
 
+  const getEvmSigner = useCallback(
+    async (
+      account: TWalletAccount,
+      apiType: TApiType,
+    ): Promise<TPapiSigner | Signer> => {
+      if (apiType === 'PAPI') {
+        const papiAccount = injectedExtension
+          ?.getAccounts()
+          .find((a) => a.address === account.address);
+        if (!papiAccount) {
+          throw new Error('EVM account not found in the selected wallet');
+        }
+        return papiAccount.txCreator;
+      }
+      const injector = await web3FromAddress(account.address);
+      return injector.signer;
+    },
+    [injectedExtension],
+  );
+
   return {
     extensions,
     injectedExtension,
@@ -113,5 +136,6 @@ export const useEvmWallet = () => {
     onProviderSelect,
     onAccountSelect,
     onAccountDisconnect,
+    getEvmSigner,
   };
 };
