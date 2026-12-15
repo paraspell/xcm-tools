@@ -26,6 +26,7 @@ import {
 import { Twox64Concat } from '@polkadot-api/substrate-bindings'
 import type { Codec, PolkadotClient, SS58String } from 'polkadot-api'
 import { AccountId, Binary, createClient, getSs58AddressInfo } from 'polkadot-api'
+import { getFakeTxCreator } from 'polkadot-api/tx-creator'
 import { toHex } from 'polkadot-api/utils'
 import { createWsClient } from 'polkadot-api/ws'
 import type { Mock } from 'vitest'
@@ -40,6 +41,12 @@ import { fetchPalletList } from './utils/fetchPalletList'
 vi.mock('polkadot-api')
 vi.mock('polkadot-api/utils')
 vi.mock('polkadot-api/ws')
+vi.mock('polkadot-api/tx-creator', () => ({
+  getFakeTxCreator: vi.fn()
+}))
+
+const ALICE_HEX = '0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d'
+const ALICE_SS58 = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY'
 
 vi.mock('@polkadot-api/substrate-bindings')
 
@@ -164,6 +171,7 @@ describe('PapiApi', () => {
       getTypedApi: vi.fn().mockReturnValue(mockApi)
     } as unknown as PolkadotClient
     vi.mocked(createClient).mockReturnValue(mockPolkadotClient)
+    vi.mocked(getFakeTxCreator).mockReturnValue({} as ReturnType<typeof getFakeTxCreator>)
     vi.mocked(deriveAddress).mockReturnValue('5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY')
     papiApi = new PapiApi(mockPolkadotClient)
     await papiApi.init(mockChain)
@@ -208,6 +216,19 @@ describe('PapiApi', () => {
       expect(accountCurrencyMapGetValue).toHaveBeenCalledWith('addr')
       expect(findAssetSpy).toHaveBeenCalledWith('Hydration', { id: '1001' })
       expect(result).toEqual({ isCustomAsset: true, asset: mappedAsset })
+    })
+
+    it('normalizes a 32-byte hex address before querying the fee currency map', async () => {
+      const nativeAsset = { symbol: 'HYDR' } as TAssetInfo
+      vi.mocked(AccountId).mockReturnValue({
+        dec: vi.fn().mockReturnValue(ALICE_SS58)
+      } as unknown as Codec<SS58String>)
+      vi.spyOn(papiApi, 'findNativeAssetInfoOrThrow').mockReturnValue(nativeAsset)
+      accountCurrencyMapGetValue.mockResolvedValueOnce(undefined)
+
+      await papiApi.resolveFeeAsset({ ...createOptions(), address: ALICE_HEX })
+
+      expect(accountCurrencyMapGetValue).toHaveBeenCalledWith(ALICE_SS58)
     })
   })
 
@@ -254,6 +275,27 @@ describe('PapiApi', () => {
 
       expect(result).toBe(mockValue)
       expect(mockGetValue).toHaveBeenCalledOnce()
+    })
+
+    it('should normalize a 32-byte hex address before querying state', async () => {
+      const mockValue = { free: 1000n }
+      const unsafeApi = papiApi.api.getUnsafeApi()
+      const mockGetValue = vi.mocked(unsafeApi.query.System.Account.getValue)
+      mockGetValue.mockResolvedValue(mockValue)
+      const dec = vi.fn().mockReturnValue(ALICE_SS58)
+      vi.mocked(AccountId).mockReturnValue({ dec } as unknown as Codec<SS58String>)
+      vi.mocked(transform).mockClear()
+
+      const result = await papiApi.queryState({
+        module: 'System',
+        method: 'Account',
+        params: [ALICE_HEX]
+      })
+
+      expect(result).toBe(mockValue)
+      expect(dec).toHaveBeenCalledWith(ALICE_HEX)
+      expect(transform).toHaveBeenCalledWith(ALICE_SS58)
+      expect(mockGetValue).toHaveBeenCalledWith({ transformed: true })
     })
   })
 
@@ -417,6 +459,18 @@ describe('PapiApi', () => {
           proofSize: 0n
         }
       })
+    })
+
+    it('normalizes a 32-byte hex sender before estimating the fee', async () => {
+      const dec = vi.fn().mockReturnValue(ALICE_SS58)
+      vi.mocked(AccountId).mockReturnValue({ dec } as unknown as Codec<SS58String>)
+      const getPaymentInfoSpy = vi.spyOn(mockTransaction, 'getPaymentInfo')
+
+      await papiApi.getPaymentInfo(mockTransaction, ALICE_HEX)
+
+      expect(dec).toHaveBeenCalledWith(ALICE_HEX)
+      expect(getFakeTxCreator).toHaveBeenCalledWith(ALICE_SS58)
+      expect(getPaymentInfoSpy).toHaveBeenCalled()
     })
   })
 
@@ -1059,6 +1113,13 @@ describe('PapiApi', () => {
       expect(res).toEqual(publicKey)
     })
 
+    it('returns the public key bytes for a 32-byte hex address', () => {
+      const res = papiApi.accountToUint8a(ALICE_HEX)
+
+      expect(getSs58AddressInfo).not.toHaveBeenCalled()
+      expect(Array.from(res)).toEqual(Array.from(Buffer.from(ALICE_HEX.slice(2), 'hex')))
+    })
+
     it('throws InvalidAddressError when the address is invalid (isValid: false)', () => {
       const badAddr = 'invalid_address'
 
@@ -1259,6 +1320,45 @@ describe('PapiApi', () => {
         forwardedXcms: [],
         destParaId: undefined
       })
+    })
+
+    it('normalizes a 32-byte hex address before building the signed dry-run origin', async () => {
+      const successResponse = {
+        success: true,
+        value: {
+          execution_result: {
+            success: true,
+            value: { actual_weight: { ref_time: 10n, proof_size: 20n } }
+          },
+          forwarded_xcms: []
+        }
+      }
+      const dec = vi.fn().mockReturnValue(ALICE_SS58)
+      vi.mocked(AccountId).mockReturnValue({ dec } as unknown as Codec<SS58String>)
+      dryRunApiCallMock.mockResolvedValue(successResponse)
+      vi.spyOn(papiApi, 'findNativeAssetInfoOrThrow').mockReturnValue({
+        symbol: 'GLMR'
+      } as TAssetInfo)
+
+      await papiApi.getDryRunCall({
+        tx: mockTransaction,
+        address: ALICE_HEX,
+        chain: 'Darwinia',
+        destination: 'Acala',
+        version: Version.V5,
+        asset: {
+          symbol: 'GLMR'
+        } as WithAmount<TAssetInfo>
+      })
+
+      expect(dec).toHaveBeenCalledWith(ALICE_HEX)
+      expect(dryRunApiCallMock).toHaveBeenCalledWith(
+        {
+          type: 'system',
+          value: { type: 'Signed', value: ALICE_SS58 }
+        },
+        mockTransaction.decodedCall
+      )
     })
 
     it('should retry with version and succeed if first attempt throws Incompatible runtime entry', async () => {

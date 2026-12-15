@@ -1,11 +1,15 @@
 import type { SS58AddressInfo } from 'polkadot-api'
-import { Binary, getSs58AddressInfo } from 'polkadot-api'
+import { AccountId, Binary, getSs58AddressInfo } from 'polkadot-api'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { checkAndConvertToNumberOrBigInt, transform } from './PapiXcmTransformer'
 
+const ALICE_HEX = '0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d'
+const ALICE_SS58 = '5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY'
+
 vi.mock('polkadot-api', () => ({
   getSs58AddressInfo: vi.fn(),
+  AccountId: vi.fn(),
   Binary: {
     fromHex: vi.fn((hex: string) => `Binary(${hex})`)
   }
@@ -102,6 +106,33 @@ describe('transform', () => {
       type: 'system',
       value: { type: 'Signed', value: '5Addr' }
     })
+  })
+
+  it('should normalize a 32-byte hex Id or Signed account to SS58', () => {
+    const dec = vi.fn().mockReturnValue(ALICE_SS58)
+    vi.mocked(AccountId).mockReturnValue({ dec } as unknown as ReturnType<typeof AccountId>)
+
+    expect(transform({ Id: ALICE_HEX })).toEqual({ type: 'Id', value: ALICE_SS58 })
+    expect(transform({ Signed: ALICE_HEX })).toEqual({
+      type: 'Signed',
+      value: ALICE_SS58
+    })
+    expect(dec).toHaveBeenCalledTimes(2)
+    expect(dec).toHaveBeenCalledWith(ALICE_HEX)
+  })
+
+  it('should normalize a 32-byte hex account in multi-key objects', () => {
+    const dec = vi.fn().mockReturnValue(ALICE_SS58)
+    vi.mocked(AccountId).mockReturnValue({ dec } as unknown as ReturnType<typeof AccountId>)
+    vi.mocked(getSs58AddressInfo).mockImplementation(
+      (address: string) => ({ isValid: address === '5Addr' }) as SS58AddressInfo
+    )
+
+    expect(transform({ dest: ALICE_HEX, origin: '5Addr' })).toEqual({
+      dest: ALICE_SS58,
+      origin: '5Addr'
+    })
+    expect(dec).toHaveBeenCalledWith(ALICE_HEX)
   })
 
   it('should unwrap decodedCall of a transaction passed as `call`', () => {

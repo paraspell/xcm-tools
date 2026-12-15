@@ -64,7 +64,7 @@ import type { TypedApi } from 'polkadot-api'
 import { AccountId, Binary, getSs58AddressInfo } from 'polkadot-api'
 import { toHex } from 'polkadot-api/utils'
 import { createWsClient } from 'polkadot-api/ws'
-import { isAddress, isHex } from 'viem'
+import { hexToBytes, isAddress, isHash, isHex } from 'viem'
 
 import { processAssetsDepositedEvents } from './fee'
 import { transform } from './PapiXcmTransformer'
@@ -91,6 +91,9 @@ const clientPool = createClientCache<TPapiApi>(
 )
 
 const { leaseClient, releaseClient } = createClientPoolHelpers(clientPool, createWsClient)
+
+const normalizeAccountId = (address: string): string =>
+  isHash(address) ? AccountId().dec(address) : address
 
 const extractDryRunXcmFailureReason = (
   result: any
@@ -164,6 +167,10 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
   }
 
   accountToUint8a(address: string): Uint8Array {
+    if (isHash(address)) {
+      return hexToBytes(address)
+    }
+
     const result = getSs58AddressInfo(address)
 
     if (!result.isValid) {
@@ -198,7 +205,11 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
   }
 
   queryState<T>({ module, method, params }: TSerializedStateQuery): Promise<T> {
-    return this.untypedApi.query[module][method].getValue(...params.map(transform)) as Promise<T>
+    return this.untypedApi.query[module][method].getValue(
+      ...params.map(param =>
+        transform(typeof param === 'string' ? normalizeAccountId(param) : param)
+      )
+    ) as Promise<T>
   }
 
   queryRuntimeApi<T>({ module, method, params }: TSerializedRuntimeApiQuery): Promise<T> {
@@ -300,7 +311,7 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
     const {
       partial_fee,
       weight: { proof_size, ref_time }
-    } = await getPaymentInfo(tx, address)
+    } = await getPaymentInfo(tx, normalizeAccountId(address))
 
     return {
       partialFee: partial_fee,
@@ -339,7 +350,9 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
       return { isCustomAsset: false, asset: this.resolveDefaultFeeAsset(options) }
 
     const assetId =
-      await this.hydrationApi.query.MultiTransactionPayment.AccountCurrencyMap.getValue(address)
+      await this.hydrationApi.query.MultiTransactionPayment.AccountCurrencyMap.getValue(
+        normalizeAccountId(address)
+      )
 
     if (assetId === undefined)
       return { isCustomAsset: false, asset: this.resolveDefaultFeeAsset(options) }
@@ -376,7 +389,7 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
           }
         : {
             type: 'Signed',
-            value: address
+            value: normalizeAccountId(address)
           }
     }
 

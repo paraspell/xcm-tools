@@ -4,8 +4,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { NumberFormatError } from '@paraspell/sdk-core'
-import { Binary, getSs58AddressInfo } from 'polkadot-api'
-import { isAddress } from 'viem'
+import { AccountId, Binary, getSs58AddressInfo } from 'polkadot-api'
+import { isAddress, isHash } from 'viem'
+
+const normalizeAccountValue = (value: unknown): unknown =>
+  typeof value === 'string' && isHash(value) ? AccountId().dec(value) : value
 
 export const checkAndConvertToNumberOrBigInt = (input: string) => {
   if (!/^-?\d+$/.test(input)) {
@@ -47,12 +50,12 @@ export const transform = (obj: any): any => {
       } else if (key === 'Id' || key === 'Signed') {
         return {
           type: key,
-          value
+          value: normalizeAccountValue(value)
         }
       } else if (key === 'Substrate') {
         return {
           type: key,
-          value
+          value: normalizeAccountValue(value)
         }
       } else if (key === 'OtherReserve') {
         return {
@@ -190,6 +193,8 @@ export const transform = (obj: any): any => {
 
         if (typeof v === 'string' && isAddress(v)) {
           newObj[k] = v
+        } else if (typeof v === 'string' && isHash(v)) {
+          newObj[k] = AccountId().dec(v)
         } else if (typeof v === 'string' && v.startsWith('0x')) {
           newObj[k] = v
         } else if (typeof v === 'string') {
