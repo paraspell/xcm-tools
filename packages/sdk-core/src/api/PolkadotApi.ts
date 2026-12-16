@@ -261,25 +261,27 @@ export abstract class PolkadotApi<TApi, TRes, TSigner, TCustomChain extends stri
     clientTtlMs: number = DEFAULT_TTL_MS,
     destination?: TDestination
   ): Promise<void> {
-    if (this._chain === chain || isExternalChain(chain)) {
+    if (isExternalChain(chain)) {
       return
     }
 
-    if (this._chain !== undefined) {
-      await this.disconnect()
+    if (this._chain !== chain) {
+      if (this._chain !== undefined) {
+        await this.disconnect()
+      }
+
+      this._ttlMs = clientTtlMs
+      this._chain = chain
+
+      this._api = await resolveChainApi(
+        this._config,
+        chain,
+        wsUrl => this.leaseClient(wsUrl, this._ttlMs),
+        this._customCtx
+      )
+
+      await this.maybeHydrateCustomChain(chain)
     }
-
-    this._ttlMs = clientTtlMs
-    this._chain = chain
-
-    this._api = await resolveChainApi(
-      this._config,
-      chain,
-      wsUrl => this.leaseClient(wsUrl, this._ttlMs),
-      this._customCtx
-    )
-
-    await this.maybeHydrateCustomChain(chain)
 
     if (typeof destination === 'string' && isCustomChain(destination)) {
       await this.hydrateCustomChain(destination)
@@ -294,7 +296,7 @@ export abstract class PolkadotApi<TApi, TRes, TSigner, TCustomChain extends stri
     this._chain = undefined
   }
 
-  private async hydrateCustomChain(chain: TChain | TCustomChain): Promise<void> {
+  async hydrateCustomChain(chain: TChain | TCustomChain): Promise<void> {
     if (!this._customCtx.customChains?.[chain] || this._customCtx.customChainAssets?.[chain]) {
       return
     }
@@ -380,7 +382,7 @@ export abstract class PolkadotApi<TApi, TRes, TSigner, TCustomChain extends stri
 
   private async maybeHydrateCustomChain(chain: TChain | TCustomChain): Promise<void> {
     const entry = this._customCtx.customChains?.[chain]
-    if (!entry) return
+    if (!entry || this._customCtx.customChainAssets?.[chain]) return
 
     const needsProps =
       entry.ss58Prefix === undefined ||

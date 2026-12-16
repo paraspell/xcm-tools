@@ -36,6 +36,8 @@ export const verifyEdOnDestinationInternal = async <
 
   if (isExternalChain(destination)) return true
 
+  await api.hydrateCustomChain(destination)
+
   validateAddress(api, recipient, destination, true)
 
   const isSubBridge = isSubstrateBridge(origin, destination)
@@ -45,6 +47,8 @@ export const verifyEdOnDestinationInternal = async <
       'Unable to verify the existential deposit for substrate bridge scenarios'
     )
   }
+
+  await api.hydrateCustomChain(origin)
 
   const resolvedFeeAsset = feeAsset
     ? resolveFeeAsset(api, feeAsset, origin, destination, currency)

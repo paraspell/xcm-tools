@@ -19,6 +19,7 @@ vi.mock('../utils')
 
 describe('getTransferableAmount', () => {
   const mockApi = {
+    hydrateCustomChain: vi.fn().mockResolvedValue(undefined),
     setDisconnectAllowed: vi.fn(),
     disconnect: vi.fn().mockResolvedValue(undefined),
     findAssetInfoOrThrow: vi.fn(),
@@ -60,10 +61,12 @@ describe('getTransferableAmount', () => {
     vi.mocked(isAssetEqual).mockReturnValue(true)
     vi.mocked(getAssetBalanceInternal).mockResolvedValue(balance)
     vi.mocked(getOriginXcmFee).mockResolvedValue({ fee } as TXcmFeeDetail)
+    const hydrateSpy = vi.spyOn(mockApi, 'hydrateCustomChain')
 
     const result = await getTransferableAmount(baseOptions)
 
     expect(result).toBe(balance - fee)
+    expect(hydrateSpy).toHaveBeenCalledWith('Astar')
     expect(findAssetInfoOrThrowSpy).toHaveBeenCalledWith(
       'Astar',
       { symbol: 'DOT', amount: 1000n },

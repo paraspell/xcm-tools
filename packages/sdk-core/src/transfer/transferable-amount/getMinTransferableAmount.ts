@@ -32,6 +32,8 @@ export const getMinTransferableAmountInternal = async <
 }: TGetMinTransferableAmountOptions<TApi, TRes, TSigner, TCustomChain, TCurrency>): Promise<
   TPerAssetResult<TCurrency, bigint>
 > => {
+  await api.hydrateCustomChain(origin)
+
   validateAddress(api, sender, origin, false)
 
   const resolvedFeeAsset = feeAsset

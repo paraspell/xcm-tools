@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { PolkadotApi } from '../../api'
 import { getAssetBalanceInternal, getBalanceInternal } from '../../balance'
+import { DEFAULT_TTL_MS } from '../../constants'
 import { MissingParameterError } from '../../errors'
 import type {
   TGetTransferInfoOptions,
@@ -62,6 +63,7 @@ describe('getTransferInfo', () => {
   beforeEach(() => {
     mockApi = {
       init: vi.fn().mockResolvedValue(undefined),
+      hydrateCustomChain: vi.fn().mockResolvedValue(undefined),
       disconnectAllowed: vi.fn(),
       disconnect: vi.fn().mockResolvedValue(undefined),
       findAssetInfoOrThrow: vi.fn(),
@@ -142,13 +144,15 @@ describe('getTransferInfo', () => {
   it('should successfully get transfer info for a Polkadot parachain transfer with all hops', async () => {
     const options = { ...baseOptions, api: mockApi }
 
+    const hydrateSpy = vi.spyOn(mockApi, 'hydrateCustomChain')
     const initSpy = vi.spyOn(mockApi, 'init')
     const disconnectAllowedSpy = vi.spyOn(mockApi, 'disconnectAllowed', 'set')
     const disconnectSpy = vi.spyOn(mockApi, 'disconnect')
 
     const result = await getTransferInfo(options)
 
-    expect(initSpy).toHaveBeenCalledWith(options.origin)
+    expect(hydrateSpy).toHaveBeenCalledWith(options.origin)
+    expect(initSpy).toHaveBeenCalledWith(options.origin, DEFAULT_TTL_MS, options.destination)
     expect(disconnectAllowedSpy).toHaveBeenCalledWith(false)
     expect(resolveCurrency).toHaveBeenCalledWith(
       mockApi,
@@ -523,7 +527,7 @@ describe('getTransferInfo', () => {
 
     await getTransferInfo(options)
 
-    expect(initSpy).toHaveBeenCalledWith(options.origin)
+    expect(initSpy).toHaveBeenCalledWith(options.origin, DEFAULT_TTL_MS, options.destination)
     expect(buildHopInfo).toHaveBeenCalledWith(
       expect.objectContaining({ ahAddress: 'evmAhAddress' })
     )

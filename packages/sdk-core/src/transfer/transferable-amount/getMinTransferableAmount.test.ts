@@ -34,6 +34,7 @@ describe('getMinTransferableAmountInternal', () => {
 
   const destApi = { init: vi.fn() } as unknown as PolkadotApi<unknown, unknown, unknown>
   const api = {
+    hydrateCustomChain: vi.fn().mockResolvedValue(undefined),
     clone: vi.fn(() => destApi),
     setDisconnectAllowed: vi.fn(),
     disconnect: vi.fn(),
@@ -193,12 +194,14 @@ describe('getMinTransferableAmountInternal', () => {
 
     const cloneSpy = vi.spyOn(api, 'clone')
     const destInitSpy = vi.spyOn(destApi, 'init')
+    const hydrateSpy = vi.spyOn(api, 'hydrateCustomChain')
 
     const res = await mod.getMinTransferableAmountInternal(baseOptions)
 
     // 3 + 7 + 10 + 1 = 21
     expect(res).toBe(21n)
 
+    expect(hydrateSpy).toHaveBeenCalledWith('Acala')
     expect(validateAddress).toHaveBeenCalledWith(api, 'SENDER', 'Acala', false)
     expect(cloneSpy).toHaveBeenCalled()
     expect(destInitSpy).toHaveBeenCalledWith('Astar')
@@ -378,6 +381,7 @@ describe('getMinTransferableAmount', () => {
       set disconnectAllowed(val: boolean) {
         disconnectAllowedValues.push(val)
       },
+      hydrateCustomChain: vi.fn().mockResolvedValue(undefined),
       clone: vi.fn(() => destApi),
       disconnect: vi.fn(),
       findAssetInfoOrThrow: vi.fn().mockReturnValue({ symbol: 'A', decimals: 10 }),

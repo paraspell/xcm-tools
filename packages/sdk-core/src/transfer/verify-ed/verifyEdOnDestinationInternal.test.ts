@@ -22,6 +22,7 @@ vi.mock('../utils')
 
 describe('verifyEdOnDestinationInternal', () => {
   const mockApi = {
+    hydrateCustomChain: vi.fn().mockResolvedValue(undefined),
     getMethod: vi.fn(),
     clone: () => ({
       init: vi.fn()
@@ -190,9 +191,12 @@ describe('verifyEdOnDestinationInternal', () => {
 
   it('calls getXcmFee with buildTx and checks method on a real built tx', async () => {
     const getMethodSpy = vi.spyOn(mockApi, 'getMethod')
+    const hydrateSpy = vi.spyOn(mockApi, 'hydrateCustomChain')
 
     await verifyEdOnDestinationInternal(defaultOptions)
 
+    expect(hydrateSpy).toHaveBeenNthCalledWith(1, mockDestination)
+    expect(hydrateSpy).toHaveBeenNthCalledWith(2, mockOrigin)
     expect(getXcmFeeInternal).toHaveBeenCalledWith(
       expect.objectContaining({
         api: mockApi,
