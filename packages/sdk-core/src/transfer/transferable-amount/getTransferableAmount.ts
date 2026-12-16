@@ -156,6 +156,8 @@ export const getTransferableAmountInternal = async <
 ): Promise<TPerAssetResult<TCurrency, bigint>> => {
   const { api, sender, origin: chain, destination, currency, feeAsset } = options
 
+  await api.hydrateCustomChain(chain)
+
   validateAddress(api, sender, chain, false)
 
   const resolvedFeeAsset = feeAsset

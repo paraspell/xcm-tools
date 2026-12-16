@@ -591,6 +591,20 @@ describe('PolkadotApi', () => {
       expect(sysProps).not.toHaveBeenCalled()
     })
 
+    it('skips hydration when the custom chain is already hydrated', async () => {
+      const instance = buildInstance(
+        (pallet, method) => pallet === 'PolkadotXcm' && method === 'send'
+      )
+      instance.setCustomCtx({
+        ...instance._customCtx,
+        customChainAssets: { MyCustom: {} as TChainAssetsInfo }
+      })
+
+      await instance.init('MyCustom')
+
+      expect(instance.hasMethod).not.toHaveBeenCalled()
+    })
+
     it('returns early in maybeHydrateCustomChain when chain is not a custom chain', async () => {
       vi.mocked(resolveChainApi).mockResolvedValue({})
       const instance = new ConcreteApi()
@@ -706,14 +720,7 @@ describe('PolkadotApi', () => {
     })
   })
 
-  describe('hydrateCustomChain (destination)', () => {
-    const callHydrate = (instance: ConcreteApi, chain: string) =>
-      (
-        instance as unknown as {
-          hydrateCustomChain: (c: string) => Promise<void>
-        }
-      ).hydrateCustomChain(chain)
-
+  describe('hydrateCustomChain', () => {
     const buildParent = () =>
       new ConcreteApi({
         customChains: {
@@ -746,7 +753,7 @@ describe('PolkadotApi', () => {
       const instance = new ConcreteApi()
       const cloneSpy = vi.spyOn(instance, 'clone')
 
-      await callHydrate(instance, 'MyCustom')
+      await instance.hydrateCustomChain('MyCustom')
 
       expect(cloneSpy).not.toHaveBeenCalled()
       expect(instance._customCtx.customChainAssets?.MyCustom).toBeUndefined()
@@ -760,7 +767,7 @@ describe('PolkadotApi', () => {
       })
       const cloneSpy = vi.spyOn(instance, 'clone')
 
-      await callHydrate(instance, 'MyCustom')
+      await instance.hydrateCustomChain('MyCustom')
 
       expect(cloneSpy).not.toHaveBeenCalled()
     })
@@ -775,6 +782,18 @@ describe('PolkadotApi', () => {
 
       expect(cloneSpy).toHaveBeenCalledOnce()
       expect(instance._customCtx.customChainAssets?.MyCustom).toBeDefined()
+    })
+
+    it('hydrates the custom destination when already initialized on the origin', async () => {
+      const instance = buildParent()
+      instance._chain = 'Acala'
+      const child = buildChild()
+      vi.spyOn(instance, 'clone').mockReturnValue(child)
+
+      await instance.init('Acala', DEFAULT_TTL_MS, 'MyCustom' as TDestination)
+
+      expect(instance._customCtx.customChainAssets?.MyCustom).toBeDefined()
+      expect(resolveChainApi).toHaveBeenCalledOnce()
     })
   })
 
