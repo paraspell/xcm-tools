@@ -1,5 +1,5 @@
 import type { TAssetInfo, TExchangeChain } from '@paraspell/sdk-core';
-import { ScenarioNotSupportedError } from '@paraspell/sdk-core';
+import { abstractDecimals, ScenarioNotSupportedError } from '@paraspell/sdk-core';
 
 import { FALLBACK_FEE_CALC_ADDRESS, FALLBACK_FEE_CALC_EVM_ADDRESS } from '../consts';
 import type { TBuildTransactionsOptions, TExchangeInfo } from '../types';
@@ -27,7 +27,7 @@ export const canBuildToExchangeTx = async <
     const _toExchangeTx =
       from && from !== exchangeChain && originApi && assetFromOrigin
         ? await buildToExchangeExtrinsic({
-            amount: BigInt(amount),
+            amount: abstractDecimals(amount, assetFromOrigin.decimals, api),
             sender: FALLBACK_FEE_CALC_ADDRESS,
             evmSenderAddress: FALLBACK_FEE_CALC_EVM_ADDRESS,
             origin: {
