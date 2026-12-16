@@ -27,7 +27,7 @@ describe('canBuildToExchangeTx', () => {
   };
   const defaultOptions = {
     from: 'Polkadot',
-    amount: '10000000000',
+    amount: '1.5',
     api: mockApi,
   } as TGetBestAmountOutOptions<unknown, unknown, unknown>;
   const exchangeChain: TParachain = 'AssetHubPolkadot';
@@ -48,7 +48,7 @@ describe('canBuildToExchangeTx', () => {
 
     expect(result).toEqual({ success: true });
     expect(buildToExchangeExtrinsic).toHaveBeenCalledExactlyOnceWith({
-      amount: BigInt(defaultOptions.amount),
+      amount: 15_000_000_000n,
       sender: 'fallback_address',
       evmSenderAddress: 'fallback_evm_address',
       origin: {
@@ -152,7 +152,7 @@ describe('canBuildToExchangeTx', () => {
     vi.mocked(buildToExchangeExtrinsic).mockResolvedValue(mockTx);
     const getBestAmountOutOptions = {
       from: 'Darwinia',
-      amount: '5000000000000000000',
+      amount: '5',
       currencyFrom: { symbol: 'GLMR' },
       currencyTo: { symbol: 'DOT' },
       to: 'Polkadot',
@@ -168,7 +168,7 @@ describe('canBuildToExchangeTx', () => {
 
     expect(result).toEqual({ success: true });
     expect(buildToExchangeExtrinsic).toHaveBeenCalledExactlyOnceWith({
-      amount: BigInt(getBestAmountOutOptions.amount),
+      amount: 50_000_000_000n,
       sender: 'fallback_address',
       evmSenderAddress: 'fallback_evm_address',
       origin: {
