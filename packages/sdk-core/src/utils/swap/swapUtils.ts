@@ -40,7 +40,7 @@ export const convertBuilderConfig = <TApi>(
 
     if (
       config.apiOverrides &&
-      Object.values(config.apiOverrides).some(url => typeof url === 'object')
+      Object.values(config.apiOverrides).some(url => url !== undefined && !isUrl(url))
     ) {
       throw new UnsupportedOperationError(
         'Swap module does not support API client override with non-string values'

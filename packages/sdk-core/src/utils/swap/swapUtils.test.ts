@@ -211,6 +211,18 @@ describe('swapUtils', () => {
       )
     })
 
+    it('should pass config with array of WS URLs apiOverrides', () => {
+      vi.mocked(guards.isConfig).mockReturnValue(true)
+
+      const urls = ['wss://acala-a.example.com', 'wss://acala-b.example.com']
+      const config = {
+        apiOverrides: { Acala: urls, Hydration: undefined }
+      }
+      const result = convertBuilderConfig(config)
+
+      expect(result).toEqual({ apiOverrides: { Acala: urls } })
+    })
+
     it('should throw when apiOverrides contain non-string object values', () => {
       vi.mocked(guards.isConfig).mockReturnValue(true)
 
