@@ -92,7 +92,9 @@ class EnergyWebX<TApi, TRes, TSigner, TCustomChain extends string = never>
       params: [api.localizeLocation(this.chain, asset.location), address]
     })
 
-    return balance?.balance ?? 0n
+    const value = balance?.balance
+
+    return value !== undefined && value !== null ? BigInt(value) : 0n
   }
 }
 

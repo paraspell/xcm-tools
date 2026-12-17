@@ -85,6 +85,49 @@ describe('EnergyWebX', () => {
     expect(balance).toBe(321n)
   })
 
+  it.each([
+    ['number (PJS toJSON for <= 2^53 - 1)', 10000, 10000n],
+    [
+      'hex string (PJS toJSON for > 2^53 - 1)',
+      '0x0000000000000111c1c1622b8aa99925',
+      0x111c1c1622b8aa99925n
+    ],
+    ['decimal string', '98765432101234567890', 98765432101234567890n]
+  ])('should coerce %s balance to bigint', async (_label, rawBalance, expected) => {
+    const queryState = vi.fn().mockResolvedValue({ balance: rawBalance })
+    const localizeLocation = vi.fn().mockReturnValue({ parents: 0, interior: 'Here' })
+    const api = { queryState, localizeLocation } as unknown as PolkadotApi<
+      unknown,
+      unknown,
+      unknown
+    >
+    const asset = {
+      location: { parents: 1, interior: { X2: [{ Parachain: 3345 }, { GeneralIndex: 1 }] } }
+    } as TAssetInfo
+
+    const balance = await chain.getBalanceForeign(api, '5FbalanceAddr', asset)
+
+    expect(typeof balance).toBe('bigint')
+    expect(balance).toBe(expected)
+  })
+
+  it('should return 0n when Assets.Account storage entry is empty', async () => {
+    const queryState = vi.fn().mockResolvedValue(null)
+    const localizeLocation = vi.fn().mockReturnValue({ parents: 0, interior: 'Here' })
+    const api = { queryState, localizeLocation } as unknown as PolkadotApi<
+      unknown,
+      unknown,
+      unknown
+    >
+    const asset = {
+      location: { parents: 1, interior: { X2: [{ Parachain: 3345 }, { GeneralIndex: 1 }] } }
+    } as TAssetInfo
+
+    const balance = await chain.getBalanceForeign(api, '5FbalanceAddr', asset)
+
+    expect(balance).toBe(0n)
+  })
+
   describe('transferLocalNonNativeAsset', () => {
     const location = {
       parents: 1,

@@ -40,3 +40,40 @@ describe('BalancesPallet.mint', () => {
     expect(res.balanceTx.params.new_free).toBe(444n)
   })
 })
+
+describe('BalancesPallet.getBalance', () => {
+  it.each([
+    ['bigint', 123n, 123n],
+    ['number (PJS toJSON)', 10000, 10000n],
+    [
+      'hex string (PJS toJSON > 2^53 - 1)',
+      '0x0000000000000111c1c1622b8aa99925',
+      0x111c1c1622b8aa99925n
+    ]
+  ])(
+    'returns bigint when queryState resolves with %s free balance',
+    async (_label, free, expected) => {
+      const pallet = new BalancesPallet('Balances')
+      const queryState = vi.fn().mockResolvedValue({ free })
+      const api = { queryState } as unknown as PolkadotApi<unknown, unknown, unknown>
+
+      const balance = await pallet.getBalance(api, '5FbrsAddr')
+
+      expect(queryState).toHaveBeenCalledWith({
+        module: 'Balances',
+        method: 'Account',
+        params: ['5FbrsAddr']
+      })
+      expect(typeof balance).toBe('bigint')
+      expect(balance).toBe(expected)
+    }
+  )
+
+  it('returns 0n when queryState resolves with null or undefined', async () => {
+    const pallet = new BalancesPallet('Balances')
+    const queryState = vi.fn().mockResolvedValue(null)
+    const api = { queryState } as unknown as PolkadotApi<unknown, unknown, unknown>
+
+    await expect(pallet.getBalance(api, '5FbrsAddr')).resolves.toBe(0n)
+  })
+})

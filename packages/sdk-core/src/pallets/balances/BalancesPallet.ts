@@ -37,6 +37,9 @@ export class BalancesPallet extends BaseAssetsPallet {
       method: 'Account',
       params: [address]
     })
-    return balance?.free ?? 0n
+
+    const value = balance?.free
+
+    return value !== undefined && value !== null ? BigInt(value) : 0n
   }
 }
