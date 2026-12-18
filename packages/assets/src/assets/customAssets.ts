@@ -1,6 +1,7 @@
 import { deepEqual, isChain, type TChain } from '@paraspell/sdk-common'
 
-import { CustomAssetConflictError } from '../errors'
+import { MAX_ASSET_DECIMALS } from '../consts'
+import { CustomAssetConflictError, CustomAssetInvalidError } from '../errors'
 import assetsMapJson from '../maps/assets.json' with { type: 'json' }
 import type {
   TAssetInfo,
@@ -12,6 +13,9 @@ import type {
 import { canonicalizeLocation } from './normalizeLocation'
 
 const baseAssetsMap = assetsMapJson as TAssetJsonMap
+
+export const isValidDecimals = (decimals: number): boolean =>
+  Number.isInteger(decimals) && decimals >= 0 && decimals <= MAX_ASSET_DECIMALS
 
 export const normalizeCustomAssets = (
   map: TCustomAssetsMap | undefined
@@ -26,6 +30,11 @@ export const normalizeCustomAssets = (
       location: canonicalizeLocation(entry.location)
     }))
     for (const entry of normalized) {
+      if (!isValidDecimals(entry.decimals)) {
+        throw new CustomAssetInvalidError(
+          `Custom asset '${entry.symbol}' on chain '${chain}' has invalid decimals: ${String(entry.decimals)}. Expected an integer between 0 and ${MAX_ASSET_DECIMALS}.`
+        )
+      }
       if (entry.forceOverride) continue
       const clash = base.find(a => deepEqual(canonicalizeLocation(a.location), entry.location))
       if (clash) {

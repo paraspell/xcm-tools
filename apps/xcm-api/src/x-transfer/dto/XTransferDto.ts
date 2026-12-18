@@ -3,6 +3,7 @@ import {
   ASSETS_PALLETS,
   CHAINS,
   EXCHANGE_CHAINS,
+  MAX_ASSET_DECIMALS,
   RELAYCHAINS,
   TRANSACT_ORIGINS,
   Version,
@@ -22,9 +23,11 @@ const ProviderEntrySchema = z.object({
   endpoint: WsUrlSchema,
 });
 
+const DecimalsSchema = z.number().int().nonnegative().max(MAX_ASSET_DECIMALS);
+
 export const CustomAssetInfoSchema = z.object({
   symbol: z.string().min(1),
-  decimals: z.number().int().nonnegative(),
+  decimals: DecimalsSchema,
   location: LocationSchema,
   assetId: z.string().optional(),
   existentialDeposit: z.string(),
@@ -46,7 +49,7 @@ export const CustomChainInputSchema = z.object({
   xcmVersion: z.nativeEnum(Version),
   ss58Prefix: z.number().int().nonnegative().optional(),
   nativeAssetSymbol: z.string().optional(),
-  nativeAssetDecimals: z.number().int().nonnegative().optional(),
+  nativeAssetDecimals: DecimalsSchema.optional(),
   assets: z.array(CustomAssetInfoSchema).optional(),
   pallets: CustomChainPalletsInputSchema.optional(),
 });
