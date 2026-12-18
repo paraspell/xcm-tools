@@ -1,5 +1,20 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/swap-v14.7.0...swap-v14.7.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **swap:** Fix decimal abstraction in exchange route validation ⚙️ ([3e4ba6a](https://github.com/paraspell/xcm-tools/commit/3e4ba6a57815e8b5b94104202f7710a00458af50))
+* **swap:** Fix math error in Bifrost slippage calculation ⚙️ ([2e784be](https://github.com/paraspell/xcm-tools/commit/2e784beb18377499863fbf7b7f84a02976e87f17))
+* **swap:** Fix missing disableFallback param 🔧 ([000bc9a](https://github.com/paraspell/xcm-tools/commit/000bc9a1f75bfd125834a2ba3989165df1d59d3c))
+
+
+### Continuous Integration
+
+* **assets:** Update SDK assets 📋 ([6aae72f](https://github.com/paraspell/xcm-tools/commit/6aae72fca75e849510f95c41cca6441dee9d2a7a))
+* **swap:** Update swap assets 📋 ([6aae72f](https://github.com/paraspell/xcm-tools/commit/6aae72fca75e849510f95c41cca6441dee9d2a7a))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/swap-v14.6.0...swap-v14.7.0) (2026-12-11)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/evm-snowbridge-v14.7.0...evm-snowbridge-v14.7.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **evm-snowbridge:** Synchronize main versions
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/evm-snowbridge-v14.6.0...evm-snowbridge-v14.7.0) (2026-12-11)
 
 

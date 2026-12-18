@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/descriptors-v14.7.0...descriptors-v14.7.1) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **descriptors:** Synchronize main versions
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/descriptors-v14.6.0...descriptors-v14.7.0) (2026-12-11)
 
 

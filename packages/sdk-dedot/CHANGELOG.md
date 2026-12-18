@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-dedot-v14.7.0...sdk-dedot-v14.7.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **sdk-core:** Handle Ethereum Sepolia asset validation correctly 🛠️ ([5830364](https://github.com/paraspell/xcm-tools/commit/5830364f0b5917ad557b2305b68d329e8d4beeb8))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-dedot-v14.6.0...sdk-dedot-v14.7.0) (2026-12-11)
 
 
