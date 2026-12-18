@@ -308,7 +308,7 @@ export class GeneralBuilder<
       TCustomChain
     >
   ): GeneralBuilder<TApi, TRes, TSigner, T & { from: TSubstrateChain }, TCustomChain> {
-    const { from, senderSource } = this._options
+    const { from, sender, senderSource } = this._options
     assertNotEvmTransfer(from, senderSource)
     this.batchManager.addTransaction({
       api: this.api,
@@ -317,10 +317,13 @@ export class GeneralBuilder<
       builder: this
     })
 
+    // Start the next batch item from fresh per-transfer options so optional
+    // settings from this transfer (e.g. keepAlive) do not leak into a later
+    // transfer that omits them. Only the shared origin and sender carry over.
     return new GeneralBuilder<TApi, TRes, TSigner, T & { from: TSubstrateChain }, TCustomChain>(
       this.api,
       this.batchManager,
-      { ...this._options, from } as T & { from: TSubstrateChain }
+      { from, sender, senderSource } as T & { from: TSubstrateChain }
     )
   }
 

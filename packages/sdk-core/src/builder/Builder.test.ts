@@ -537,6 +537,28 @@ describe('Builder', () => {
       expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
     })
 
+    it('should not carry keepAlive into the next batch transfer', async () => {
+      await Builder(mockApi)
+        .from(CHAIN)
+        .to(CHAIN_2)
+        .currency(CURRENCY)
+        .recipient(ADDRESS)
+        .keepAlive(false)
+        .addToBatch()
+        .from(CHAIN)
+        .to(CHAIN_2)
+        .currency(CURRENCY)
+        .recipient(ADDRESS)
+        .addToBatch()
+        .buildBatch()
+
+      expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
+      expect(vi.mocked(createTransferOrSwap).mock.calls[0][0]).toEqual(
+        expect.objectContaining({ keepAlive: false })
+      )
+      expect(vi.mocked(createTransferOrSwap).mock.calls[1][0].keepAlive).toBeUndefined()
+    })
+
     it('should throw if trying to build when transactions are batched', async () => {
       await expect(
         Builder(mockApi)
