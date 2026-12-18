@@ -1,4 +1,4 @@
-import { CHAINS, getAssets } from '@paraspell/sdk';
+import { CHAINS, getAssets, MAX_ASSET_DECIMALS } from '@paraspell/sdk';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -60,6 +60,49 @@ describe('amount schemas', () => {
     (amount) => {
       expect(
         EvmApproveDtoSchema.safeParse({ symbol: 'WETH', amount }).success,
+      ).toBe(false);
+    },
+  );
+});
+
+describe('decimals limits', () => {
+  const customAsset = (decimals: number) => ({
+    symbol: 'CUST',
+    decimals,
+    location: { parents: 1, interior: { X1: [{ Parachain: 2000 }] } },
+    existentialDeposit: '1',
+  });
+
+  const customChain = (nativeAssetDecimals: number) => ({
+    paraId: 4242,
+    ecosystem: 'Polkadot',
+    providers: [{ name: 'Custom', endpoint: 'wss://rpc.custom.io' }],
+    xcmVersion: 'V5',
+    nativeAssetDecimals,
+  });
+
+  it.each([0, 18, MAX_ASSET_DECIMALS])('accepts %s decimals', (decimals) => {
+    expect(CustomAssetInfoSchema.safeParse(customAsset(decimals)).success).toBe(
+      true,
+    );
+    expect(
+      CustomChainInputSchema.safeParse(customChain(decimals)).success,
+    ).toBe(true);
+  });
+
+  it.each([MAX_ASSET_DECIMALS + 1, 20_000_000, 1_000_000_000])(
+    'rejects %s decimals',
+    (decimals) => {
+      expect(
+        CustomAssetInfoSchema.safeParse(customAsset(decimals)).success,
+      ).toBe(false);
+      expect(
+        CustomChainInputSchema.safeParse(customChain(decimals)).success,
+      ).toBe(false);
+      expect(
+        BuilderOptionsSchema.safeParse({
+          customAssets: { AssetHubPolkadot: [customAsset(decimals)] },
+        }).success,
       ).toBe(false);
     },
   );

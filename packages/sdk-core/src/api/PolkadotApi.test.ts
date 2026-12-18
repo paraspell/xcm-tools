@@ -560,6 +560,33 @@ describe('PolkadotApi', () => {
       expect(instance._customCtx.customChainAssets?.MyCustom).toBeDefined()
     })
 
+    it('rejects oversized native decimals reported by the chain', async () => {
+      vi.mocked(resolveChainApi).mockResolvedValue({})
+      const instance = new ConcreteApi({
+        customChains: {
+          MyCustom: {
+            paraId: 4242,
+            ecosystem: 'Polkadot',
+            providers: [{ name: 'rpc', endpoint: 'wss://example' }]
+          }
+        }
+      })
+      instance.hasMethod = vi.fn((pallet: string, method: string) =>
+        Promise.resolve(pallet === 'PolkadotXcm' && method === 'send')
+      )
+      instance.hasRuntimeApi = vi.fn(() => Promise.resolve(false))
+      instance.isEvmChain = vi.fn(() => Promise.resolve(false))
+      instance.fetchPalletList = vi.fn(() =>
+        Promise.resolve([{ name: 'Balances', index: 1, hasExtrinsics: true }])
+      )
+      instance.getSystemProperties = vi.fn(() =>
+        Promise.resolve({ ss58Format: 7, tokenSymbol: 'CUS', tokenDecimals: 20_000_000 })
+      )
+      vi.spyOn(instance, 'getConstant').mockResolvedValue(500n)
+
+      await expect(instance.init('MyCustom')).rejects.toThrow(CustomChainInvalidError)
+    })
+
     it('skips system-property fetching when all native props are already set', async () => {
       vi.mocked(resolveChainApi).mockResolvedValue({})
       const instance = new ConcreteApi({

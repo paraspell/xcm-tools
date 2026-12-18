@@ -1,7 +1,8 @@
 import type { TLocation } from '@paraspell/sdk-common'
 import { describe, expect, it, vi } from 'vitest'
 
-import { CustomAssetConflictError } from '../errors'
+import { MAX_ASSET_DECIMALS } from '../consts'
+import { CustomAssetConflictError, CustomAssetInvalidError } from '../errors'
 import type { TAssetInfo, TCustomAssetInfo, TCustomCtx } from '../types'
 import { isCustomAsset, mergeCustomAssets, normalizeCustomAssets } from './customAssets'
 import { canonicalizeLocation } from './normalizeLocation'
@@ -58,6 +59,25 @@ describe('normalizeCustomAssets', () => {
     const entry = overlayAsset()
     normalizeCustomAssets({ Acala: [entry] })
     expect(canonicalizeLocation).toHaveBeenCalledWith(entry.location)
+  })
+
+  it('accepts decimals up to the maximum', () => {
+    const entry = overlayAsset({ decimals: MAX_ASSET_DECIMALS })
+    expect(normalizeCustomAssets({ Acala: [entry] })).toEqual({ Acala: [entry] })
+  })
+
+  it.each([MAX_ASSET_DECIMALS + 1, 20_000_000, -1, 1.5, NaN])(
+    'throws CustomAssetInvalidError on invalid decimals %s',
+    decimals => {
+      expect(() => normalizeCustomAssets({ Acala: [overlayAsset({ decimals })] })).toThrow(
+        CustomAssetInvalidError
+      )
+    }
+  )
+
+  it('validates decimals even when forceOverride is set', () => {
+    const entry = overlayAsset({ decimals: MAX_ASSET_DECIMALS + 1, forceOverride: true })
+    expect(() => normalizeCustomAssets({ Acala: [entry] })).toThrow(CustomAssetInvalidError)
   })
 
   it('throws CustomAssetConflictError on location clash with registry asset', () => {

@@ -1,4 +1,10 @@
-import { canonicalizeLocation, type TAssetInfo, type TChainAssetsInfo } from '@paraspell/assets'
+import {
+  canonicalizeLocation,
+  isValidDecimals,
+  MAX_ASSET_DECIMALS,
+  type TAssetInfo,
+  type TChainAssetsInfo
+} from '@paraspell/assets'
 import type { TAssetsPallet, TCustomChainPallets, TPalletEntry } from '@paraspell/pallets'
 import {
   ASSETS_PALLETS,
@@ -30,6 +36,15 @@ const assertKnownAssetsPallet = (name: string, pallet: string): void => {
     throw new CustomChainInvalidError(
       `Custom chain '${name}' references unknown assets pallet '${pallet}'. ` +
         `Valid values: ${ASSETS_PALLETS.join(', ')}.`
+    )
+  }
+}
+
+const assertValidDecimals = (name: string, label: string, decimals: number): void => {
+  if (!isValidDecimals(decimals)) {
+    throw new CustomChainInvalidError(
+      `Custom chain '${name}' has invalid ${label}: ${String(decimals)}. ` +
+        `Expected an integer between 0 and ${MAX_ASSET_DECIMALS}.`
     )
   }
 }
@@ -76,8 +91,12 @@ const validate = (name: string, input: TCustomChainInput): void => {
     )
   }
   validatePalletsInput(name, input.pallets)
+  if (input.nativeAssetDecimals !== undefined) {
+    assertValidDecimals(name, 'nativeAssetDecimals', input.nativeAssetDecimals)
+  }
   const seen: TLocation[] = []
   for (const asset of input.assets ?? []) {
+    assertValidDecimals(name, `decimals for '${asset.symbol}'`, asset.decimals)
     if (seen.some(loc => deepEqual(loc, asset.location))) {
       throw new CustomChainInvalidError(
         `Custom chain '${name}' has duplicate asset location for '${asset.symbol}'.`
@@ -132,6 +151,7 @@ const requireNativeAssetFields = (
       `Custom chain '${entry.name}' failed to automatically fetch nativeAssetDecimals. Please provide one.`
     )
   }
+  assertValidDecimals(entry.name, 'nativeAssetDecimals', entry.nativeAssetDecimals)
   return { symbol: entry.nativeAssetSymbol, decimals: entry.nativeAssetDecimals }
 }
 
