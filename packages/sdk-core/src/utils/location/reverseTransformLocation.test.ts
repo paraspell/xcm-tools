@@ -18,6 +18,21 @@ describe('reverseTransformLocation', () => {
     expect(input).toEqual({ parents: Parents.ZERO, interior: 'Here' })
   })
 
+  it.each([Parents.ZERO, Parents.ONE])(
+    'treats { Here: null } as an empty interior like "Here" (parents: %s)',
+    parents => {
+      const input: TLocation = { parents, interior: { Here: null } }
+      const result = reverseTransformLocation(clone(input))
+
+      expect(result).toEqual({
+        parents: Parents.ONE,
+        interior: { X1: [{ Parachain: 1000 }] }
+      })
+
+      expect(input).toEqual({ parents, interior: { Here: null } })
+    }
+  )
+
   it('prepends {Parachain:1000} when not already present', () => {
     const input: TLocation = {
       parents: Parents.TWO,
