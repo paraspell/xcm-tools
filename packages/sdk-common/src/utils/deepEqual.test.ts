@@ -221,4 +221,16 @@ describe('deepEqual', () => {
     expect(deepEqual(1n, true)).toBe(false)
     expect(deepEqual({ GeneralIndex: 1337n }, { GeneralIndex: 1337 })).toBe(true)
   })
+
+  it('should not match case-colliding object keys with different values', () => {
+    expect(deepEqual({ A: 1, a: 2 }, { A: 1, a: 3 })).toBe(false)
+  })
+
+  it('should match case-colliding object keys regardless of key order', () => {
+    expect(deepEqual({ A: 1, a: 2 }, { a: 2, A: 1 })).toBe(true)
+  })
+
+  it('should not let one obj2 key satisfy both case-colliding obj1 keys', () => {
+    expect(deepEqual({ A: 1, a: 1 }, { A: 1 })).toBe(false)
+  })
 })
