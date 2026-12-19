@@ -233,4 +233,16 @@ describe('deepEqual', () => {
   it('should not let one obj2 key satisfy both case-colliding obj1 keys', () => {
     expect(deepEqual({ A: 1, a: 1 }, { A: 1 })).toBe(false)
   })
+
+  it('should handle nested case-colliding keys with different order', () => {
+    expect(deepEqual({ x: { A: 1, a: 2 } }, { x: { a: 2, A: 1 } })).toBe(true)
+  })
+
+  it('should reject nested case-colliding keys with mismatched values', () => {
+    expect(deepEqual({ x: { A: 1, a: 2 } }, { x: { A: 1, a: 3 } })).toBe(false)
+  })
+
+  it('should reject nested case-colliding keys when one key is missing', () => {
+    expect(deepEqual({ x: { A: 1, a: 1 } }, { x: { A: 1 } })).toBe(false)
+  })
 })
