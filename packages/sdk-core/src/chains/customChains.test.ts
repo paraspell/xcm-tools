@@ -1,4 +1,9 @@
-import { canonicalizeLocation, type TAssetInfo, type TCustomAssetInfo } from '@paraspell/assets'
+import {
+  canonicalizeLocation,
+  MAX_ASSET_DECIMALS,
+  type TAssetInfo,
+  type TCustomAssetInfo
+} from '@paraspell/assets'
 import type { TPalletEntry } from '@paraspell/pallets'
 import type { TLocation, TRelaychain } from '@paraspell/sdk-common'
 import { Version } from '@paraspell/sdk-common'
@@ -143,6 +148,33 @@ describe('normalizeCustomChains', () => {
         })
       })
     ).toThrow(CustomChainInvalidError)
+  })
+
+  it('accepts decimals up to the maximum', () => {
+    const result = normalizeCustomChains({
+      MyCustom: baseInput({ nativeAssetDecimals: MAX_ASSET_DECIMALS })
+    })
+    expect(result.MyCustom.nativeAssetDecimals).toBe(MAX_ASSET_DECIMALS)
+  })
+
+  it('throws CustomChainInvalidError when nativeAssetDecimals exceeds the maximum', () => {
+    expect(() =>
+      normalizeCustomChains({
+        MyCustom: baseInput({ nativeAssetDecimals: MAX_ASSET_DECIMALS + 1 })
+      })
+    ).toThrow(CustomChainInvalidError)
+  })
+
+  it('throws CustomChainInvalidError when asset decimals exceed the maximum', () => {
+    const asset: TCustomAssetInfo = {
+      symbol: 'X',
+      decimals: MAX_ASSET_DECIMALS + 1,
+      existentialDeposit: '1000',
+      location: { parents: 1, interior: { X1: { Parachain: 1 } } }
+    }
+    expect(() => normalizeCustomChains({ MyCustom: baseInput({ assets: [asset] }) })).toThrow(
+      CustomChainInvalidError
+    )
   })
 
   it('throws CustomChainInvalidError on duplicate asset locations', () => {

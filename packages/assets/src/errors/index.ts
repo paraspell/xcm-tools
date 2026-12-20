@@ -1,4 +1,5 @@
 export * from './CustomAssetConflictError'
+export * from './CustomAssetInvalidError'
 export * from './DuplicateAssetError'
 export * from './DuplicateAssetIdError'
 export * from './InvalidCurrencyError'
