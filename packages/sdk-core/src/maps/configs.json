@@ -754,10 +754,6 @@
       {
         "name": "Rotko",
         "endpoint": "wss://people-paseo.rotko.net"
-      },
-      {
-        "name": "interweb",
-        "endpoint": "wss://rpc.interweb-it.com/people-paseo"
       }
     ]
   },
@@ -808,10 +804,6 @@
       {
         "name": "SubQuery",
         "endpoint": "wss://polkadot.rpc.subquery.network/public/ws"
-      },
-      {
-        "name": "interweb",
-        "endpoint": "wss://rpc.interweb-it.com/polkadot"
       }
     ]
   },
@@ -885,10 +877,6 @@
       {
         "name": "TurboFlakes",
         "endpoint": "wss://paseo-v2.rpc.turboflakes.io"
-      },
-      {
-        "name": "interweb",
-        "endpoint": "wss://rpc.interweb-it.com/paseo"
       }
     ]
   }
