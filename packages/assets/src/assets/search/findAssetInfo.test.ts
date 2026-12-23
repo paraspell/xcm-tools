@@ -295,22 +295,19 @@ describe('findAssetInfo', () => {
     expect(asset).toHaveProperty('assetId')
   })
 
-  it('Should find asset ending with .e on AssetHubPolkadot ', () => {
-    vi.mocked(getOtherAssetsImpl).mockReturnValue([
-      {
-        ...ztgAsset,
-        assetId: '1',
-        symbol: 'WTH.e'
-      },
-      {
-        ...ztgAsset,
-        assetId: '2',
-        symbol: 'WTH.e'
-      }
-    ])
-    const asset = findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })
-    expect(asset).toHaveProperty('symbol')
-    expect(asset).toHaveProperty('assetId')
+  it('should throw when multiple assets share a symbol ending with .e', () => {
+    const wthAsset: TAssetInfo = { ...ztgAsset, assetId: '1', symbol: 'WTH.e' }
+
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wthAsset, { ...wthAsset, assetId: '2' }])
+    expect(() => findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })).toThrow(
+      DuplicateAssetError
+    )
+
+    vi.mocked(getOtherAssetsImpl).mockReturnValue([wthAsset])
+    vi.mocked(getNativeAssetsImpl).mockReturnValue([{ ...wthAsset, isNative: true }])
+    expect(() => findAssetInfo('AssetHubPolkadot', { symbol: 'WTH.e' })).toThrow(
+      DuplicateAssetError
+    )
   })
 
   it('should not find asset with xc prefix on Astar becuase of duplicates', () => {
