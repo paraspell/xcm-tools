@@ -159,7 +159,12 @@ export const verifyEdOnDestinationInternal = async <
         ? destFee
         : 0n
 
-    return amount - feeToSubtract > (balance < ed ? ed : 0)
+    const receivedAmount = amount - feeToSubtract
+
+    const isNativeAsset = isAssetEqual(destAsset, api.findNativeAssetInfoOrThrow(destination))
+    const totalBalance = isNativeAsset && balance > 0n ? balance + ed : balance
+
+    return receivedAmount > 0n && totalBalance + receivedAmount >= ed
   }
 
   const results = await Promise.all(destAssets.map(verifyAsset))
