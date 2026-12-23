@@ -27,7 +27,8 @@ describe('verifyEdOnDestinationInternal', () => {
     clone: () => ({
       init: vi.fn()
     }),
-    findAssetOnDestOrThrow: vi.fn()
+    findAssetOnDestOrThrow: vi.fn(),
+    findNativeAssetInfoOrThrow: vi.fn()
   } as unknown as PolkadotApi<unknown, unknown, unknown>
 
   const findAssetOnDestOrThrowSpy = vi.spyOn(mockApi, 'findAssetOnDestOrThrow')
@@ -265,16 +266,31 @@ describe('verifyEdOnDestinationInternal', () => {
     expect(result).toBe(true)
   })
 
-  it('returns false when balance < ED and amount - destFee <= ED', async () => {
-    const opts = {
-      ...defaultOptions,
-      currency: { ...defaultOptions.currency, amount: 10000000000n }
-    }
-    vi.mocked(getAssetBalanceInternal).mockResolvedValue(5000000000n)
+  it.each([
+    { isNative: false, balance: 0n, received: 9999999999n, expected: false },
+    { isNative: false, balance: 0n, received: 10000000000n, expected: true },
+    { isNative: false, balance: 5000000000n, received: 4999999999n, expected: false },
+    { isNative: false, balance: 5000000000n, received: 5000000000n, expected: true },
+    { isNative: true, balance: 0n, received: 9999999999n, expected: false },
+    { isNative: true, balance: 0n, received: 10000000000n, expected: true },
+    { isNative: true, balance: 1n, received: 1n, expected: true }
+  ])(
+    'returns $expected when the recipient holds $balance and receives $received (native $isNative)',
+    async ({ isNative, balance, received, expected }) => {
+      vi.mocked(isAssetEqual).mockImplementation((a, b) => a === b)
+      vi.spyOn(mockApi, 'findNativeAssetInfoOrThrow').mockReturnValue(
+        isNative ? asset : { ...asset, symbol: 'ASTR' }
+      )
+      vi.mocked(getAssetBalanceInternal).mockResolvedValue(balance)
 
-    const result = await verifyEdOnDestinationInternal(opts)
-    expect(result).toBe(false)
-  })
+      const result = await verifyEdOnDestinationInternal({
+        ...defaultOptions,
+        currency: { ...mockCurrency, amount: received + 1000000000n }
+      })
+
+      expect(result).toBe(expected)
+    }
+  )
 
   it('returns false when balance >= ED and amount - destFee <= 0', async () => {
     vi.mocked(isAssetEqual).mockReturnValue(true)
