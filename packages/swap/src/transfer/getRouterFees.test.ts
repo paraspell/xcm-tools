@@ -109,6 +109,7 @@ describe('getRouterFees', () => {
         get chain() {
           return 'AssetHubPolkadot';
         },
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 
@@ -143,6 +144,7 @@ describe('getRouterFees', () => {
         get chain() {
           return 'AssetHubPolkadot';
         },
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 
@@ -323,6 +325,7 @@ describe('getRouterFees', () => {
   it('uses execute transfer for AssetHub DEX with destination only (origin undefined)', async () => {
     const assetHubDex = {
       chain: 'AssetHubPolkadot',
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(5000n),
     } as unknown as ExchangeChain;
 
@@ -354,6 +357,7 @@ describe('getRouterFees', () => {
       get chain() {
         return 'AssetHubPolkadot';
       },
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(5000n),
     } as unknown as ExchangeChain;
 
@@ -381,6 +385,7 @@ describe('getRouterFees', () => {
       get chain() {
         return 'AssetHubPolkadot';
       },
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(5000n),
     } as unknown as ExchangeChain;
 
@@ -422,6 +427,7 @@ describe('getRouterFees', () => {
       get chain() {
         return 'AssetHubPolkadot';
       },
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(999n),
     } as unknown as ExchangeChain;
 
@@ -466,6 +472,7 @@ describe('getRouterFees', () => {
       get chain() {
         return 'AssetHubPolkadot';
       },
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(111n),
     } as unknown as ExchangeChain;
 
@@ -507,6 +514,7 @@ describe('getRouterFees', () => {
   it('throws RoutingResolutionError when getXcmFee returns NoDeal on Hydration exchange', async () => {
     const dex = {
       chain: 'AssetHubPolkadot',
+      supportsExecute: true,
       getAmountOut: vi.fn().mockResolvedValue(1234n),
     } as unknown as ExchangeChain;
 

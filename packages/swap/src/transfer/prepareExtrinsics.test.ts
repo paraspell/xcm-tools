@@ -136,6 +136,7 @@ describe('prepareExtrinsics', () => {
 
     const assetHubDexChain = {
       chain: 'AssetHubPolkadot',
+      supportsExecute: true,
       getAmountOut: vi.fn().mockReturnValue(500n),
     } as unknown as ExchangeChain;
 
@@ -191,6 +192,7 @@ describe('prepareExtrinsics', () => {
   test('throws error when handleSwapExecuteTransfer fails with non-DryRunFailedError', async () => {
     const assetHubDexChain = {
       chain: 'AssetHubPolkadot',
+      supportsExecute: true,
       getAmountOut: vi.fn().mockReturnValue(500n),
     } as unknown as ExchangeChain;
 
@@ -227,6 +229,7 @@ describe('prepareExtrinsics', () => {
 
     const assetHubDexChain = {
       chain: 'AssetHubPolkadot',
+      supportsExecute: true,
       getAmountOut: vi.fn().mockReturnValueOnce(500n).mockReturnValue(250n),
     } as unknown as ExchangeChain;
 

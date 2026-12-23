@@ -28,6 +28,8 @@ import { calculateFee, getAssetInfo } from './utils';
 class HydrationExchange extends ExchangeChain<'PAPI'> {
   readonly apiType = 'PAPI';
 
+  readonly supportsExecute = true;
+
   protected async buildSwap<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TPapiSwapOptions<TApi, TRes, TSigner, TCustomChain>,
     toDestTransactionFee: bigint,

@@ -42,6 +42,10 @@ export const getBestAmountOut = async <TApi, TRes, TSigner, TCustomChain extends
     amountOut: await dex.getAmountOut({
       ...(await buildExchangeApiVariant(dex, exchangeConfig)),
       api: exchangeApi,
+      origin:
+        from && originApi && assetFromOrigin && !dex.supportsExecute
+          ? { api: originApi, chain: from, assetFrom: assetFromOrigin }
+          : undefined,
       assetFrom,
       assetTo,
       amount: applyDecimalAbstraction(

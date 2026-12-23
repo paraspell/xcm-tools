@@ -24,6 +24,8 @@ class AssetHubExchange extends ExchangeChain<'GENERIC'> {
 
   readonly supportsRecipient = true;
 
+  readonly supportsExecute = true;
+
   private async quoteOrThrow<TApi, TRes, TSigner, TCustomChain extends string = never>(
     api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>,
     fromLocation: TLocation,
