@@ -92,6 +92,7 @@ describe('getSwapOriginFee', () => {
     it('uses execute path for AssetHub DEX with origin', async () => {
       const assetHubDex = {
         chain: 'AssetHubPolkadot',
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 
@@ -111,6 +112,7 @@ describe('getSwapOriginFee', () => {
     it('uses execute path for Hydration DEX with destination', async () => {
       const hydrationDex = {
         chain: 'Hydration',
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 
@@ -129,6 +131,7 @@ describe('getSwapOriginFee', () => {
     it('falls back to routed path when execute fails with Filtered error', async () => {
       const assetHubDex = {
         chain: 'AssetHubPolkadot',
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 
@@ -150,6 +153,7 @@ describe('getSwapOriginFee', () => {
     it('rethrows non-Filtered DryRunFailedError', async () => {
       const assetHubDex = {
         chain: 'AssetHubPolkadot',
+        supportsExecute: true,
         getAmountOut: vi.fn().mockResolvedValue(5000n),
       } as unknown as ExchangeChain;
 

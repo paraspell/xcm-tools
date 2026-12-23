@@ -1,5 +1,5 @@
 import type { TAssetInfo } from '@paraspell/sdk';
-import type { PolkadotApi } from '@paraspell/sdk-core';
+import { createChainClient, type PolkadotApi } from '@paraspell/sdk-core';
 import { describe, expect, it, vi } from 'vitest';
 
 import type ExchangeChain from '../exchanges/ExchangeChain';
@@ -9,6 +9,10 @@ import { getBestAmountOut } from './getBestAmountOut';
 import { selectBestExchangeAmountOut } from './selectBestExchangeAmountOut';
 import { resolveAssets } from './utils/resolveAssets';
 
+vi.mock('@paraspell/sdk-core', async (importActual) => ({
+  ...(await importActual()),
+  createChainClient: vi.fn(),
+}));
 vi.mock('../exchanges/ExchangeChainFactory');
 vi.mock('./selectBestExchangeAmountOut');
 vi.mock('./utils/resolveAssets');
@@ -125,4 +129,48 @@ describe('getBestAmountOut', () => {
       amountOut: 75,
     });
   });
+
+  it.each([
+    { exchange: 'BifrostPolkadot', supportsExecute: false },
+    { exchange: 'AssetHubPolkadot', supportsExecute: true },
+  ] as const)(
+    'passes origin to the quote unless the swap runs as execute ($exchange)',
+    async ({ exchange, supportsExecute }) => {
+      const originApi = {};
+      const assetFromOrigin = { symbol: 'DOT', decimals: 10 } as TAssetInfo;
+      const getAmountOut = vi.fn().mockResolvedValue(200n);
+
+      vi.mocked(createChainClient).mockResolvedValue(originApi);
+      vi.mocked(createExchangeInstance).mockReturnValue({
+        chain: exchange,
+        apiType: 'GENERIC',
+        supportsExecute,
+        getAmountOut,
+      } as unknown as ExchangeChain);
+      vi.mocked(resolveAssets).mockReturnValue({
+        assetFromOrigin,
+        assetFromExchange: assetFromOrigin,
+        assetTo: { symbol: 'USDT' } as TAssetInfo,
+        feeAssetFromOrigin: undefined,
+        feeAssetFromExchange: undefined,
+      });
+
+      await getBestAmountOut({
+        api: mockApi,
+        from: 'Astar',
+        exchange,
+        amount: 100n,
+        currencyFrom: { symbol: 'DOT' },
+        currencyTo: { symbol: 'USDT' },
+      });
+
+      expect(getAmountOut).toHaveBeenCalledWith(
+        expect.objectContaining({
+          origin: supportsExecute
+            ? undefined
+            : { api: originApi, chain: 'Astar', assetFrom: assetFromOrigin },
+        }),
+      );
+    },
+  );
 });

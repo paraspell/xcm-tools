@@ -30,6 +30,8 @@ abstract class ExchangeChain<TApiType extends TExchangeApiType = TExchangeApiTyp
 
   readonly supportsRecipient: boolean = false;
 
+  readonly supportsExecute: boolean = false;
+
   async swapCurrency<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TSwapOptionsFor<TApi, TRes, TSigner, TApiType, TCustomChain>,
     toDestTransactionFee: bigint,

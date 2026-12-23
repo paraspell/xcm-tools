@@ -100,9 +100,7 @@ export const createSwapExecuteBuildTx =
 export const canUseExecuteTransfer = <TApi, TRes, TSigner, TCustomChain extends string = never>(
   dex: ExchangeChain,
   options: TSwapTransformedOptions<TApi, TRes, TSigner, TCustomChain>,
-): boolean =>
-  Boolean(options.origin || options.destination) &&
-  (dex.chain.includes('AssetHub') || dex.chain === 'Hydration');
+): boolean => Boolean(options.origin || options.destination) && dex.supportsExecute;
 
 export const isFilteredError = (error: unknown): boolean =>
   error instanceof DryRunFailedError &&
