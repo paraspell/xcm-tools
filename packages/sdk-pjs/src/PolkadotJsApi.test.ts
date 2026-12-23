@@ -2006,6 +2006,13 @@ describe('PolkadotJsApi', () => {
       expect(findAssetInfoSpy).toHaveBeenCalledWith('Hydration', { id: assetId })
       expect(result).toEqual({ isCustomAsset: true, asset: mappedAsset })
     })
+
+    it('returns explicit fee asset without reading accountCurrencyMap', async () => {
+      const result = await polkadotApi.resolveFeeAsset({ ...baseOptions, feeAsset: usdtAsset })
+
+      expect(accountCurrencyMapMock).not.toHaveBeenCalled()
+      expect(result).toEqual({ isCustomAsset: false, asset: usdtAsset })
+    })
   })
 
   describe('getXcmWeight', () => {

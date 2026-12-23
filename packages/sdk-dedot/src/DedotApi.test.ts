@@ -611,6 +611,20 @@ describe("DedotApi", () => {
       });
       expect(result).toEqual({ isCustomAsset: true, asset: mappedAsset });
     });
+
+    it("returns explicit fee asset without reading the currency mapping", async () => {
+      const feeAsset = { symbol: "USDT" } as TAssetInfo;
+
+      const result = await dedotApi.resolveFeeAsset({
+        ...createOptions(),
+        feeAsset,
+      });
+
+      expect(
+        mockApiRaw.query.multiTransactionPayment.accountCurrencyMap,
+      ).not.toHaveBeenCalled();
+      expect(result).toEqual({ isCustomAsset: false, asset: feeAsset });
+    });
   });
 
   describe("getDryRunCall", () => {
