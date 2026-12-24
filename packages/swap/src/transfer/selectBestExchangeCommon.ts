@@ -49,6 +49,12 @@ export const selectBestExchangeCommon = async <
     );
   }
 
+  if ('id' in currencyFrom && !from) {
+    throw new UnsupportedOperationError(
+      'Cannot select currencyFrom by ID when auto-selecting is enabled. Please specify from() or currencyFrom by symbol or location.',
+    );
+  }
+
   if ('id' in currencyTo) {
     throw new UnsupportedOperationError(
       'Cannot select currencyTo by ID when auto-selecting is enabled. Please specify currencyTo by symbol or location.',
