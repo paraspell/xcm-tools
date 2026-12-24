@@ -2,7 +2,7 @@
 
 <div align="center">
   <h1 align="center">@paraspell/evm</h1>
-  <h4 align="center"> An extension to @paraspell/sdk for smart contract XCMs (From Moonbeam, Moonriver and Darwinia). </h4>
+  <h4 align="center"> An extension to @paraspell/sdk for smart contract XCMs (From Darwinia). </h4>
   <p align="center">
     <a href="https://npmjs.com/package/@paraspell/evm">
       <img alt="version" src="https://img.shields.io/npm/v/@paraspell/evm?style=flat-square" />
@@ -10,11 +10,11 @@
     <a href="https://npmjs.com/package/@paraspell/evm">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/evm?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
+    <a href="https://github.com/paraspell/xcm-tools/actions">
       <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/ci.yml/badge.svg" />
     </a>
   </p>
-  <p>How to interact <a href = "https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#moonbeam-xtokens-smart-contract" \>[here]</p>
+  <p>How to interact <a href = "https://paraspell.github.io/docs/xcm-sdk/getting-started.html#install-evm-extension" \>[here]</p>
   <p>Generate XCM SDK starter project <a href="https://paraspell.github.io/docs/paraspell-cli/getting-started.html">[here]</a></p>
 </div>
 
@@ -23,7 +23,7 @@
 
 # Installation
 
-Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#moonbeam-xtokens-smart-contract) 
+Please refer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/getting-started.html#install-evm-extension) 
 
 ## 💻 Testing
 
@@ -34,7 +34,7 @@ Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/se
 - Run unit tests using `pnpm test`
 
 > [!NOTE]
-> EVM transfers can be tested in [Playground](https://playground.paraspell.xyz/https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
+> EVM transfers can be tested in [Playground](https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
 
 ## Contribute to XCM Tools and earn rewards 💰
 

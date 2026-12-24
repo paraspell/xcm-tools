@@ -10,7 +10,7 @@
     <a href="https://npmjs.com/package/@paraspell/swap">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/swap?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
+    <a href="https://github.com/paraspell/xcm-tools/actions">
       <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/ci.yml/badge.svg" />
     </a>
   </p>
@@ -23,7 +23,7 @@
 
 # Installation
 
-Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/getting-started.html#install-swap-extension) 
+Please refer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/getting-started.html#install-swap-extension) 
 
 ## 💻 Testing
 
@@ -34,7 +34,7 @@ Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/ge
 - Run unit tests using `pnpm test`
 
 > [!NOTE]
-> Swaps can be tested in [Playground](https://playground.paraspell.xyz/https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
+> Swaps can be tested in [Playground](https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
 
 ## Contribute to XCM Tools and earn rewards 💰
 

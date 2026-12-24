@@ -4,14 +4,14 @@
   <h1 align="center">@paraspell/xcm-analyser</h1>
   <h4 align="center"> Tool to convert XCM Locations into human-readable format. </h4>
   <p align="center">
-    <a href="https://npmjs.com/package/@paraspell/sdk">
+    <a href="https://npmjs.com/package/@paraspell/xcm-analyser">
       <img alt="version" src="https://img.shields.io/npm/v/@paraspell/xcm-analyser?style=flat-square" />
     </a>
-    <a href="https://npmjs.com/package/@paraspell/sdk">
+    <a href="https://npmjs.com/package/@paraspell/xcm-analyser">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/xcm-analyser?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
-      <img alt="build" src="https://github.com/paraspell/xcm-sdk/actions/workflows/release.yml/badge.svg" />
+    <a href="https://github.com/paraspell/xcm-tools/actions">
+      <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/release.yml/badge.svg" />
     </a>
   </p>
   <p>Analyser documentation <a href = "https://paraspell.github.io/docs/xcm-analyser/getting-started.html" \>[here]</p>
@@ -68,7 +68,7 @@ import { convertLocationToUrl } from '@paraspell/xcm-analyser';
 const result = convertLocationToUrl(location);
 
 /*
-This should result into:
+This should result in:
 './PalletInstance(50)/GeneralIndex(41)'
 */
 ```
@@ -95,11 +95,11 @@ import { convertLocationToUrlJson } from '@paraspell/xcm-analyser';
       }
     }`*/
 
-const result = convertLocationToUrl(locationJson);
+const result = convertLocationToUrlJson(locationJson);
 
 /*
-This should result into:
-''../../../PalletInstance(50)/GeneralIndex(41)''
+This should result in:
+'../../../PalletInstance(50)/GeneralIndex(41)'
 */
 ```
 
@@ -129,7 +129,7 @@ import { convertXCMToUrls } from '@paraspell/xcm-analyser';
         X1: {
           AccountId32: {
             network: null,
-            id: 'accountID',
+            id: 'accountID', // Hex-encoded account ID (0x...)
           },
         },
       },
@@ -157,7 +157,7 @@ import { convertXCMToUrls } from '@paraspell/xcm-analyser';
 const urls = convertXCMToUrls(xcmCallArguments);
 
 /*
-This should result into:
+This should result in:
 [
   '../Parachain(2006)',
   './AccountId32(null, accountID)',

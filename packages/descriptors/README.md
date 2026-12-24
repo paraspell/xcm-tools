@@ -10,8 +10,8 @@
     <a href="https://npmjs.com/package/@paraspell/descriptors">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/descriptors?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
-      <img alt="build" src="https://github.com/paraspell/xcm-sdk/actions/workflows/release.yml/badge.svg" />
+    <a href="https://github.com/paraspell/xcm-tools/actions">
+      <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/release.yml/badge.svg" />
     </a>
   </p>
 </div>
@@ -21,7 +21,7 @@
 
 ## Information
 
-This package provides the [Polkadot-API (PAPI)](https://papi.how/) type descriptors that give `@paraspell/sdk` its fully `typed API`. It must be installed as a `peer dependency` alongside `@paraspell/sdk` and `polkadot-api`, and is `not` installed in automatically. You can also use it standalone whenever you need the types it exports. On its own it `doesn't` offer any XCM functionality. 
+This package provides the [Polkadot-API (PAPI)](https://papi.how/) type descriptors that give `@paraspell/sdk` its fully `typed API`. It must be installed as a `peer dependency` alongside `@paraspell/sdk` and `polkadot-api`, and is `not` installed automatically. You can also use it standalone whenever you need the types it exports. On its own it `doesn't` offer any XCM functionality. 
 
 ## 💻 Tests
 
