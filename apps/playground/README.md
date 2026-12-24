@@ -43,4 +43,4 @@ We run an open Bug Bounty Program that rewards contributors for reporting and fi
 
 ## Other 
 
-Deployed on [Netfify](https://www.netlify.com/) ⚙️
+Deployed on [Netlify](https://www.netlify.com/) ⚙️

@@ -10,7 +10,7 @@
     <a href="https://npmjs.com/package/@paraspell/evm-snowbridge">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/evm-snowbridge?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
+    <a href="https://github.com/paraspell/xcm-tools/actions">
       <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/ci.yml/badge.svg" />
     </a>
   </p>
@@ -23,7 +23,7 @@
 
 # Installation
 
-Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#ethereum-polkadot-transfer) 
+Please refer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#ethereum-polkadot-transfer) 
 
 ## 💻 Testing
 
@@ -34,7 +34,7 @@ Please reffer to [SDK documentation](https://paraspell.github.io/docs/xcm-sdk/se
 - Run unit tests using `pnpm test`
 
 > [!NOTE]
-> Snowbridge transfers can be tested in [Playground](https://playground.paraspell.xyz/https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
+> Snowbridge transfers can be tested in [Playground](https://playground.paraspell.xyz/xcm-sdk/xcm-transfer).
 
 ## Contribute to XCM Tools and earn rewards 💰
 

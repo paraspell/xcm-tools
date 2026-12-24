@@ -6,7 +6,7 @@
   <h4 align="center">Enhance the cross-chain experience of your decentralized application. Package-lessly.</h4>
 
   <p align="center">
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
+    <a href="https://github.com/paraspell/xcm-tools/actions">
       <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/ci.yml/badge.svg" />
     </a>
     <a href="https://status.paraspell.xyz/">
@@ -359,12 +359,12 @@ const response = await fetch("https://api.paraspell.xyz/v2/sign-and-submit", {
         'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-        sender: "//Alice", //You can use prederived accounts - //Alice, //Bob... //Alith, //Balthathar...
-        recipient: "0x1501C1413e4178c38567Ada8945A80351F7B8496", //You can also use prederived accounts here - //Alice, //Bob... //Alith, //Balthathar...
+        sender: "//Alice", //You can use prederived accounts - //Alice, //Bob... //Alith, //Baltathar...
+        recipient: "//Bob", //You can use prederived accounts here too - //Alice, //Bob... //Alith, //Baltathar... - or a regular address
         from: "Hydration",
-        to: "Moonbeam",
+        to: "AssetHubPolkadot",
         currency: {
-          symbol: "HDX",
+          symbol: "DOT",
           amount: "10"
         },
         options: {
@@ -373,7 +373,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/sign-and-submit", {
           xcmFormatCheck: true, // Dryruns each call under the hood with dryrun bypass to confirm message passes with fictional balance
           apiOverrides: { // Only wss:// endpoints are accepted
             Hydration: "wss://127.0.0.1:8000", //Locally launched chain (Eg. chopsticks) exposed over wss://
-            Moonbeam: "wss://127.0.0.1:8001" //Locally launched chain (Eg. chopsticks) exposed over wss://
+            AssetHubPolkadot: "wss://127.0.0.1:8001" //Locally launched chain (Eg. chopsticks) exposed over wss://
           }
         }
     })
@@ -530,7 +530,7 @@ const response = await fetch('https://api.paraspell.xyz/v2/best-amount-out', {
   },
   body: JSON.stringify({
     from: 'Chain', // Replace "Chain" with sender Chain or Relay chain, e.g., "Acala"
-    to: 'Chain', // Replace "Chain" with destination Chain or Relay chain, e.g., "Moonbeam" or custom Location
+    to: 'Chain', // Replace "Chain" with destination Chain or Relay chain, e.g., "AssetHubPolkadot" or custom Location
     currency: { currencySpec }, // Refer to currency spec options above
     recipient: 'Address', // Replace "Address" with destination wallet address (In AccountID32 or AccountKey20 Format) or custom Location
     sender: 'Address', // Replace "Address" with sender address from origin chain
@@ -585,7 +585,7 @@ A complete guide on this section can be found in [official docs](https://paraspe
 
 Possible parameters:
 
-- `chain`: Specific Chain for example Moonbeam
+- `chain`: Specific Chain for example Hydration
 - `paraId`: Chain ID for example 2090 (Basilisk)
 - `ecosystem`: Ecosystem of the Chain ID - Polkadot | Kusama | Westend | Paseo
 - `currency`: (body parameter): Asset selection without amount - Refer to currency spec options above
@@ -679,7 +679,7 @@ A complete guide on this section can be found in [official docs](https://paraspe
 
 Possible parameters:
 
-- `chain`: Specific Chain for example Moonbeam
+- `chain`: Specific Chain for example Hydration
 
 ```ts
 // Return default pallet for specific Chain

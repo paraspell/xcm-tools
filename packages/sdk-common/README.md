@@ -10,8 +10,8 @@
     <a href="https://npmjs.com/package/@paraspell/sdk-common">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/sdk-common?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
-      <img alt="build" src="https://github.com/paraspell/xcm-sdk/actions/workflows/release.yml/badge.svg" />
+    <a href="https://github.com/paraspell/xcm-tools/actions">
+      <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/release.yml/badge.svg" />
     </a>
   </p>
 </div>
@@ -21,7 +21,7 @@
 
 ## Information
 
-This package serves as a `core` component for both `@paraspell/sdk-core`, `assets` and `pallets` and is `automatically` installed as a `dependency`. The package on its own `doesn't` offer any XCM functionality but can be used to get `common types` shared in mentioned packages.
+This package serves as a `core` component for `@paraspell/sdk-core`, `@paraspell/assets` and `@paraspell/pallets` and is `automatically` installed as a `dependency`. The package on its own `doesn't` offer any XCM functionality but can be used to get `common types` shared in mentioned packages.
 
 ## 💻 Tests
 

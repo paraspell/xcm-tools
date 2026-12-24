@@ -10,7 +10,7 @@
     <a href="https://npmjs.com/package/@paraspell/sdk">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/sdk?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
+    <a href="https://github.com/paraspell/xcm-tools/actions">
       <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/ci.yml/badge.svg" />
     </a>
   </p>
@@ -28,7 +28,7 @@
 
 ParaSpell XCM SDK is the 🥇 in the ecosystem to support **PolkadotJS**, **Dedot** and **PolkadotAPI**.
 
-**This version of SDK uses PolkadotAPI** if you wish to use **PolkadotJS** version please reffer to [following package](https://github.com/paraspell/xcm-tools/tree/main/packages/sdk-pjs) or **Dedot** please reffer to [following package](https://github.com/paraspell/xcm-tools/tree/main/packages/sdk-dedot).
+**This version of SDK uses PolkadotAPI** if you wish to use **PolkadotJS** version please refer to [following package](https://github.com/paraspell/xcm-tools/tree/main/packages/sdk-pjs) or **Dedot** please refer to [following package](https://github.com/paraspell/xcm-tools/tree/main/packages/sdk-dedot).
 
 
 ```bash
@@ -69,7 +69,7 @@ export default function App() {
 ```
 
 ### (OPTIONAL) Install EVM extension
-If you plan to [do EVM contract transfers](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#moonbeam-xtokens-smart-contract) you can install EVM package which allows you to interact with EVM contract based XCMs on Moonbeam, Moonriver and Darwinia. Available in **ALL** versions of SDK.
+If you plan to [do EVM contract transfers](https://paraspell.github.io/docs/xcm-sdk/getting-started.html#install-evm-extension) you can install EVM package which allows you to interact with EVM contract based XCMs on Darwinia. Available in **ALL** versions of SDK.
 
 ```bash
 npm install | pnpm add | yarn add @paraspell/evm
@@ -140,10 +140,10 @@ For full documentation on XCM Transfers head over to [official documentation](ht
 const builder = Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
       .from(TSubstrateChain)
       .to(TChain /*,customParaId - optional*/ | Location object /*Only works for PolkadotXCM pallet*/) 
-      .currency({id: currencyID, amount: amount} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection /*for example symbol: symbol or id: id, or location: location*/, amount: amount /*Use "ALL" to transfer everything*/}, {currencySelection}, ..]) 
+      .currency({id: currencyID, amount: amount} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection /*for example symbol: symbol or id: id, or location: location*/, amount: amount /*Use "ALL" to transfer everything*/}, {currencySelection}, ..]) 
       .recipient(address | Location object /*If you are sending through xTokens, you need to pass the destination and address Location in one object (x2)*/)
       .sender(address | PAPI_SIGNER) // - OPTIONAL but strongly recommended as it is automatically ignored when not needed - Used when origin is AssetHub with feeAsset or when sending to AssetHub to prevent asset traps by auto-swapping to DOT to have DOT ED.
-      /*.ahAddress(ahAddress) - OPTIONAL - used when origin is EVM chain and XCM goes through AssetHub (Multihop transfer where we are unable to convert Key20 to ID32 address eg. origin: Moonbeam & destination: Ethereum (Multihop goes from Moonbeam > AssetHub > BridgeHub > Ethereum)
+      /*.ahAddress(ahAddress) - OPTIONAL - used when origin is EVM chain and XCM goes through AssetHub (Multihop transfer where we are unable to convert Key20 to ID32 address eg. origin: Darwinia & destination: Ethereum (Multihop goes from Darwinia > AssetHub > BridgeHub > Ethereum))
         .feeAsset({symbol: 'symbol'} || {id: 'id'} || {location: 'location'}) // Optional parameter used when multiasset is provided or when origin is AssetHub - so user can pay in fees different than DOT
         .xcmVersion(Version.V3/V4/V5)  //Optional parameter for manual override of XCM Version used in call
         .customPallet('Pallet','pallet_function') //Optional parameter for manual override of XCM Pallet and function used in call (If they are named differently on some chain but syntax stays the same). Both pallet name and function required. Pallet name must be CamelCase, function name snake_case.*/
@@ -179,9 +179,9 @@ await builder.disconnect()
 const builder = Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
       .from(TSubstrateChain)
       .to(TChain) //Has to be the same as the origin (from)
-      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection /*for example symbol: symbol or id: id, or location: location*/, amount: amount /*Use "ALL" to transfer everything*/}, {currencySelection}, ..])
+      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection /*for example symbol: symbol or id: id, or location: location*/, amount: amount /*Use "ALL" to transfer everything*/}, {currencySelection}, ..])
       .recipient(address)
-   /* .keepAlive(bool) - Optional: Allows draining the account below the existential deposit. */
+   /* .keepAlive(bool) - Optional: true by default (keeps the sender account above existential deposit). Set to false to allow draining the account below existential deposit. */
 
 const tx = await builder.build()
 
@@ -210,9 +210,9 @@ await builder.disconnect()
 
 ```ts
 const builder = Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-      .from(TSubstrateChain) // 'AssetHubPolkadot' | 'Hydration' | 'Moonbeam' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+      .from(TSubstrateChain) // 'AssetHubPolkadot' | 'Hydration' | 'Astar' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
       .to(TChain) // Has to be same as origin (from)
-      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/})
+      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/})
       .sender(sender | PAPI SIGNER)
       .recipient(address)
       .transact(hex, /* originType, TWeight - Optional */)
@@ -229,13 +229,13 @@ await builder.disconnect()
 
 ```ts
 const builder = Builder(/*client | builder_config |ws_url | [ws_url, ws_url,..] - Optional*/)
-      .from(TSubstrateChain) // 'AssetHubPolkadot' | 'Hydration' | 'Moonbeam' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-      .to(TChain /*,customParaId - optional*/ | Location object /*Only works for PolkadotXCM pallet*/) //'AssetHubPolkadot' | 'Hydration' | 'Moonbeam' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/})
+      .from(TSubstrateChain) // 'AssetHubPolkadot' | 'Hydration' | 'Astar' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+      .to(TChain /*,customParaId - optional*/ | Location object /*Only works for PolkadotXCM pallet*/) //'AssetHubPolkadot' | 'Hydration' | 'Astar' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+      .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/})
       .recipient(address | Location object /*If you are sending through xTokens, you need to pass the destination and address location in one object (x2)*/)
       .sender(address | PAPI_SIGNER /*Only in PAPI SDK*/ | {address, PJS_SIGNER} /*Only in PJS SDK*/) // - OPTIONAL but strongly recommended as it is automatically ignored when not needed - Used when origin is AssetHub/Hydration with feeAsset or when sending to AssetHub to prevent asset traps by auto-swapping to DOT to have DOT ED.
       .swap({
-          currencyTo: {id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/}
+          currencyTo: {id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/}
           // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
           // slippage: 1, - Optional - 1 by default
           // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
@@ -259,10 +259,10 @@ await builder.disconnect()
 const result = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
         .from(TSubstrateChain)
         .to(TChain)
-        .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} | {[{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}]})
+        .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {[{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}]})
         /*.feeAsset(CURRENCY) - Optional parameter when origin === AssetHubPolkadot and TX is supposed to be paid in the same fee asset as selected currency.
           .swap({
-              currencyTo: CURRENCY_SPEC, //Reffer to currency spec options above
+              currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
               // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
               // slippage: 1, - Optional - 1 by default
               // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
@@ -286,7 +286,7 @@ const result = hasDryRunSupport(TChain)
 const result = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
         .from(TSubstrateChain)
         .to(TChain)
-        .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} | {[{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}]})
+        .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {[{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}]})
         /*.feeAsset(CURRENCY) - Optional parameter when origin === AssetHubPolkadot and TX is supposed to be paid in same fee asset as selected currency.*/
         .recipient(ADDRESS)
         .sender(address | PAPI_SIGNER)
@@ -335,18 +335,17 @@ SDK features ability to add custom chain and/or custom assets simply by adding i
         nativeAssetDecimals: 12,
         ss58Prefix: 42,
         pallets: {
-            nativeAssets: "Balances”,
-            otherAssets: "Assets",
-        }
+            nativeAssets: 'Balances',
+            otherAssets: ['Assets'],
+        },
         assets: [
           {
             symbol: 'USDC',
             decimals: 6,
-            existentialDeposit: 100000000, //Needs to be in plancks
+            existentialDeposit: '100000000', //Needs to be in plancks
             location: {
               parents: 1,
-              interior: { X3: [{ Parachain: 1000 }, { PalletInstance: 50 }, {
-  GeneralIndex: 1337 }] }
+              interior: { X3: [{ Parachain: 1000 }, { PalletInstance: 50 }, { GeneralIndex: 1337 }] }
             },
             assetId: '1337'
           }
@@ -361,7 +360,7 @@ SDK features ability to add custom chain and/or custom assets simply by adding i
           symbol: 'MYNEWUSD',
           decimals: 6,
           assetId: '9999',
-          existentialDeposit: 100000000, //Needs to be in plancks
+          existentialDeposit: '100000000', //Needs to be in plancks
           location: {
             parents: 0,
             interior: { X2: [{ PalletInstance: 50 }, { GeneralIndex: 9999 }] }
@@ -372,7 +371,7 @@ SDK features ability to add custom chain and/or custom assets simply by adding i
           symbol: 'USDT',
           decimals: 6,
           assetId: '1984',
-          existentialDeposit: 100000000, //Needs to be in plancks
+          existentialDeposit: '100000000', //Needs to be in plancks
           location: {
             parents: 0,
             interior: { X2: [{ PalletInstance: 50 }, { GeneralIndex: 1984 }] }
@@ -394,8 +393,8 @@ SDK features ability to add custom chain and/or custom assets simply by adding i
 ```ts
 const builder = await Builder({
   development: true, // Optional: Enforces overrides for all chains used
-  decimalAbstraction: true // Abstracts decimals, so 1 as input amount equals 10_000_000_000 if selected asset is DOT.
-  xcmFormatCheck: true // Dryruns each call under the hood with dryrun bypass to confirm message passes with fictional balance
+  abstractDecimals: true, // Abstracts decimals, so 1 as input amount equals 10_000_000_000 if selected asset is DOT.
+  xcmFormatCheck: true, // Dryruns each call under the hood with dryrun bypass to confirm message passes with fictional balance
   apiOverrides: {
     Hydration: // "wsEndpointString" | papiClient
     BridgeHubPolkadot: // "wsEndpointString" | papiClient
@@ -404,9 +403,9 @@ const builder = await Builder({
 })
   .from(TSubstrateChain)
   .to(TChain)
-  .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | {location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}])
-  .recipient(address) //You can also use prederived accounts - //Alice, //Bob... //Alith, //Balthathar...
-  .sender(address | PAPI_SIGNER) //You can also use prederived accounts //Alice, //Bob... //Alith, //Balthathar...
+  .currency({id: currencyID, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: currencySymbol, amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Native('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: Foreign('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {symbol: ForeignAbstract('currencySymbol'), amount: amount /*Use "ALL" to transfer everything*/} | {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/ | AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} | [{currencySelection, isFeeAsset?: true /* for example symbol: symbol or id: id, or Location: Location*/, amount: amount /*Use "ALL" to transfer everything*/}])
+  .recipient(address) //You can also use prederived accounts - //Alice, //Bob... //Alith, //Baltathar...
+  .sender(address | PAPI_SIGNER) //You can also use prederived accounts //Alice, //Bob... //Alith, //Baltathar...
 
 const tx = await builder.build()
 //Or if you use prederived account as sender:
@@ -428,7 +427,7 @@ const fee = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array 
           .currency(CURRENCY_SPEC)
           /*.feeAsset(CURRENCY) - Optional parameter when origin === AssetHubPolkadot and TX is supposed to be paid in the same fee asset as selected currency.
             .swap({
-                currencyTo: CURRENCY_SPEC, //Reffer to currency spec options above
+                currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
                 // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
                 // slippage: 1, - Optional - 1 by default
                 // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
@@ -473,7 +472,7 @@ const transferable = await Builder(/*chain api/builder_config/ws_url_string/ws_u
           .currency(CURRENCY_SPEC)
           /*.feeAsset(CURRENCY) - Optional parameter when origin === AssetHubPolkadot and TX is supposed to be paid in the same fee asset as selected currency.
             .swap({
-                currencyTo: CURRENCY_SPEC, //Reffer to currency spec options above
+                currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
                 // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
                 // slippage: 1, - Optional - 1 by default
                 // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
@@ -493,7 +492,7 @@ const transferable = await Builder(/*chain api/builder_config/ws_url_string/ws_u
           .currency(CURRENCY_SPEC)
           /*.feeAsset(CURRENCY) - Optional parameter when origin === AssetHubPolkadot and TX is supposed to be paid in the same fee asset as selected currency.
             .swap({
-                currencyTo: CURRENCY_SPEC, //Reffer to currency spec options above
+                currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
                 // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
                 // slippage: 1, - Optional - 1 by default
                 // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
@@ -533,8 +532,8 @@ const ed = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array -
 
 ```ts
 const result = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
-      .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'Moonbeam' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-      .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'Moonbeam' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+      .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'Astar' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+      .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'Astar' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
       .currency(CURRENCY_SPEC) 
       .recipient(RECIPIENT_ADDRESS)
       .sender(SENDER_ADDRESS)
@@ -585,7 +584,7 @@ let result = convertSs58(ADDRESS, TChain) // returns converted address in string
 For full documentation with output examples of asset queries, head over to [official documentation](https://paraspell.github.io/docs/xcm-sdk/asset-package.html).
 
 ```ts
-import { getSupportedDestinations, getFeeAssets, getAssetsObject, getRelayChainSymbol, getNativeAssets, getNativeAssets, getOtherAssets, getAllAssetsSymbols, getParaId, getTChain, getAssetLocation, CHAINS, findAssetInfo, findAssetInfoOrThrow } from  '@paraspell/sdk'
+import { getSupportedDestinations, getAssetReserveChain, getFeeAssets, getAssetsObject, getRelayChainSymbol, getNativeAssets, getOtherAssets, getAllAssetsSymbols, getParaId, getTChain, getAssetLocation, CHAINS, findAssetInfo, findAssetInfoOrThrow } from  '@paraspell/sdk'
 
 //Get chains that support the specific asset related to origin
 getSupportedDestinations(TChain, CURRENCY)
@@ -608,10 +607,10 @@ getAssetLocation(TChain, { symbol: symbol } | { id: assetId })
 // Retrieve assets object from assets.json for a particular chain, including information about native and foreign assets
 getAssetsObject(TChain)
 
-// Retrieve the symbol of the relay chain for a particular chain. Either "DOT" or "KSM"
+// Retrieve the symbol of the relay chain for a particular chain. Either "DOT", "KSM", "WND", "PAS" or "ETH"
 getRelayChainSymbol(TChain)
 
-// Retrieve string array of native assets symbols for a  particular chain
+// Retrieve object array of native assets for a particular chain
 getNativeAssets(TChain)
 
 // Retrieve object array of foreign assets for a particular chain. Each object has a symbol and an  assetId property
@@ -624,7 +623,7 @@ getAllAssetsSymbols(TChain)
 getParaId(TChain)
 
 // Get specific TChain from chainID
-getTChain(paraID: number, ecosystem: 'Polkadot' | 'Kusama' | 'Ethereum' | 'Paseo' | 'Westend') //When the Ethereum ecosystem is selected, please fill chainID as 1 to select Ethereum.
+getTChain(paraID: number, ecosystem: 'Polkadot' | 'Kusama' | 'Westend' | 'Paseo' | 'Ethereum' | 'EthereumTestnet') //When the Ethereum ecosystem is selected, please fill chainID as 1 to select Ethereum.
 
 // Import all compatible chains as constant
 CHAINS
@@ -634,7 +633,7 @@ CHAINS
 For full documentation with output examples of pallet queries, head over to [official documentation](https://paraspell.github.io/docs/xcm-sdk/pallet-package.html).
 
 ```ts
-import { getDefaultPallet, getSupportedPallets, getPalletIndex, getNativeAssetsPallet, getOtherAssetsPallets, SUPPORTED_PALLETS } from  '@paraspell/sdk';
+import { getDefaultPallet, getSupportedPallets, getPalletIndex, getNativeAssetsPallet, getOtherAssetsPallets, PALLETS } from  '@paraspell/sdk';
 
 //Retrieve default pallet for specific Parachain 
 getDefaultPallet(chain: TChain)
@@ -642,8 +641,8 @@ getDefaultPallet(chain: TChain)
 // Returns an array of supported pallets for a specific Parachain
 getSupportedPallets(chain: TChain)
 
-//Returns index of XCM Pallet used by Parachain
-getPalletIndex(chain: TChain)
+//Returns index of the given XCM Pallet on the Parachain (undefined if the chain does not have it)
+getPalletIndex(chain: TChain, pallet: TPallet)
 
 //Returns all pallets for local transfers of native assets for specific chain.
 getNativeAssetsPallet(chain: TChain)
@@ -652,11 +651,11 @@ getNativeAssetsPallet(chain: TChain)
 getOtherAssetsPallets(chain: TChain)
 
 // Print all pallets that are currently supported
-console.log(SUPPORTED_PALLETS)
+console.log(PALLETS)
 ```
 
 ### Import chains as types
-There are 6 options for types you can choose based on your prefference
+There are 6 options for types you can choose based on your preference
 
 ```ts
 // Import all exchange chains (Swap)
@@ -679,7 +678,7 @@ import type { TChain } from "@paraspell/sdk"
 ```
 
 ### Import chains as constant
-There are 6 options for constants you can choose based on your prefference
+There are 6 options for constants you can choose based on your preference
 
 ```ts
 // Print all exchange chains (Swap)

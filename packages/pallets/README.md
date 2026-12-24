@@ -10,8 +10,8 @@
     <a href="https://npmjs.com/package/@paraspell/pallets">
       <img alt="downloads" src="https://img.shields.io/npm/dm/@paraspell/pallets?style=flat-square" />
     </a>
-    <a href="https://github.com/paraspell/xcm-sdk/actions">
-      <img alt="build" src="https://github.com/paraspell/xcm-sdk/actions/workflows/release.yml/badge.svg" />
+    <a href="https://github.com/paraspell/xcm-tools/actions">
+      <img alt="build" src="https://github.com/paraspell/xcm-tools/actions/workflows/release.yml/badge.svg" />
     </a>
   </p>
 </div>
@@ -21,7 +21,7 @@
 
 ## Information
 
-This package serves as a `core` component for both `@paraspell/sdk` and `@paraspell/sdk-pjs` and is `automatically` installed as a `dependency`. The package on its own offers functionality that can be imported separately and be used in front-end applications. It allows developers to query the `XCM pallets` that Parachains currently support. 
+This package serves as a `core` component for `@paraspell/sdk-core` (and therefore for `@paraspell/sdk`, `@paraspell/sdk-pjs` and `@paraspell/sdk-dedot`) and is `automatically` installed as a `dependency`. The package on its own offers functionality that can be imported separately and be used in front-end applications. It allows developers to query the `XCM pallets` that Parachains currently support. 
 
 ## Implementation
 
@@ -35,7 +35,7 @@ npm install | pnpm add | yarn add @paraspell/pallets
 
 To use this functionality you first have to import it in the following way.
 ```ts
-import { getDefaultPallet, getSupportedPallets, getPalletIndex, SUPPORTED_PALLETS, getNativeAssetsPallet, getOtherAssetsPallets } from  '@paraspell/pallets'
+import { getDefaultPallet, getSupportedPallets, getPalletIndex, PALLETS, getNativeAssetsPallet, getOtherAssetsPallets } from  '@paraspell/pallets'
 ```
 
 ### Get default XCM pallet
@@ -54,16 +54,16 @@ getSupportedPallets(chain: TChain)
 
 ### Get index of XCM Pallet
 
-The function returns all index of XCM Pallet for selected Parachain.
+The function returns the index of the given XCM pallet on selected Parachain (undefined if the chain does not have it).
 ```ts
-getPalletIndex(chain: TChain)
+getPalletIndex(chain: TChain, pallet: TPallet)
 ```
 
 ### Print all supported XCM pallets
 
-This returns all supported XCM pallets supported by compatible Parachains as constant.
+This returns all pallets supported by the SDK as constant. Subsets are also exported as `CROSSCHAIN_PALLETS`, `ASSETS_PALLETS`, `OTHER_PALLETS` and `BRIDGE_PALLETS`.
 ```ts
-console.log(SUPPORTED_PALLETS)
+console.log(PALLETS)
 ```
 
 
@@ -108,7 +108,7 @@ We run an open Bug Bounty Program that rewards contributors for reporting and fi
 
 Made with 💛 by [ParaSpell✨](https://paraspell.xyz/)
 
-Published under [MIT License](https://playground.paraspell.xyz/xcm-sdk/pallets).
+Published under [MIT License](https://github.com/paraspell/xcm-tools/blob/main/packages/pallets/LICENSE).
 
 ## Supported by
 
