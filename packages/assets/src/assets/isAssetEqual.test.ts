@@ -1,18 +1,30 @@
-import { deepEqual } from '@paraspell/sdk-common'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import type { TAssetInfo } from '../types'
 import { isAssetEqual } from './isAssetEqual'
 
-vi.mock('@paraspell/sdk-common')
-
 describe('isAssetEqual', () => {
-  it('returns true if locations are equal', () => {
-    const a1 = { symbol: 'ABC', location: {} } as TAssetInfo
-    const a2 = { symbol: 'XYZ', location: {} } as TAssetInfo
-    vi.mocked(deepEqual).mockReturnValue(true)
-
+  it('returns true for equivalent Here and { Here: null } locations', () => {
+    const a1 = { symbol: 'DOT', location: { parents: 1, interior: 'Here' } } as TAssetInfo
+    const a2 = { symbol: 'DOT', location: { parents: 1, interior: { Here: null } } } as TAssetInfo
     expect(isAssetEqual(a1, a2)).toBe(true)
-    expect(deepEqual).toHaveBeenCalledWith(a1.location, a2.location)
+  })
+
+  it('returns true for equivalent XCM V3 and V4/V5 X1 locations', () => {
+    const a1 = {
+      symbol: 'USDT',
+      location: { parents: 1, interior: { X1: { Parachain: 1000 } } }
+    } as unknown as TAssetInfo
+    const a2 = {
+      symbol: 'USDT',
+      location: { parents: 1, interior: { X1: [{ Parachain: 1000 }] } }
+    } as TAssetInfo
+    expect(isAssetEqual(a1, a2)).toBe(true)
+  })
+
+  it('returns false for different locations', () => {
+    const a1 = { symbol: 'DOT', location: { parents: 1, interior: 'Here' } } as TAssetInfo
+    const a2 = { symbol: 'KSM', location: { parents: 2, interior: 'Here' } } as TAssetInfo
+    expect(isAssetEqual(a1, a2)).toBe(false)
   })
 })
