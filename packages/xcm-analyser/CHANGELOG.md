@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.5.1](https://github.com/paraspell/xcm-tools/compare/xcm-analyser-v3.5.0...xcm-analyser-v3.5.1) (2026-12-25)
+
+
+### Documentation
+
+* **xcm-tools:** Overhaul docs ([e6835de](https://github.com/paraspell/xcm-tools/commit/e6835de3f0ad74ef5d8e1b224ef2f8af7ab6e9e3))
+
 ## [3.5.0](https://github.com/paraspell/xcm-tools/compare/xcm-analyser-v3.4.1...xcm-analyser-v3.5.0) (2026-11-28)
 
 
