@@ -1,5 +1,25 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/assets-v14.7.0...assets-v14.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **assets:** Fix missing duplicate check for .e symbols 🔧 ([ef2489e](https://github.com/paraspell/xcm-tools/commit/ef2489efbff175da8ff9fad0e2790d1150ed65cd))
+* **assets:** Implement custom asset decimal hard limit ([f20b172](https://github.com/paraspell/xcm-tools/commit/f20b172e3b40dd3ee91d9545428a980e712b4ae0))
+* **sdk-core:** Handle Ethereum Sepolia asset validation correctly 🛠️ ([5830364](https://github.com/paraspell/xcm-tools/commit/5830364f0b5917ad557b2305b68d329e8d4beeb8))
+
+
+### Documentation
+
+* **xcm-tools:** Overhaul docs ([e6835de](https://github.com/paraspell/xcm-tools/commit/e6835de3f0ad74ef5d8e1b224ef2f8af7ab6e9e3))
+
+
+### Continuous Integration
+
+* **assets:** Update SDK assets 📋 ([6aae72f](https://github.com/paraspell/xcm-tools/commit/6aae72fca75e849510f95c41cca6441dee9d2a7a))
+* **swap:** Update swap assets 📋 ([6aae72f](https://github.com/paraspell/xcm-tools/commit/6aae72fca75e849510f95c41cca6441dee9d2a7a))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/assets-v14.6.0...assets-v14.7.0) (2026-12-11)
 
 

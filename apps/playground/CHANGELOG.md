@@ -1,5 +1,17 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/playground-v14.7.0...playground-v14.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **sdk-dedot:** Bump dedot and fix new runtime incompatibility ([adda153](https://github.com/paraspell/xcm-tools/commit/adda153ab062f665385c75b536067f79dbceacbb))
+
+
+### Documentation
+
+* **xcm-tools:** Overhaul docs ([e6835de](https://github.com/paraspell/xcm-tools/commit/e6835de3f0ad74ef5d8e1b224ef2f8af7ab6e9e3))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/playground-v14.6.0...playground-v14.7.0) (2026-12-11)
 
 
