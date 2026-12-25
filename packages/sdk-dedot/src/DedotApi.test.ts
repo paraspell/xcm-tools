@@ -27,13 +27,7 @@ import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import DedotApi from "./DedotApi";
-import type {
-  TDedotApi,
-  TDedotCachedCall,
-  TDedotExtrinsic,
-  TDedotRuntimeCall,
-  TDedotSigner,
-} from "./types";
+import type { TDedotApi, TDedotExtrinsic, TDedotSigner } from "./types";
 import { computeOriginFee } from "./utils/computeOriginFee";
 import { transform } from "./XcmTransformer";
 
@@ -262,7 +256,7 @@ describe("DedotApi", () => {
       expect(result).toBe(mockTx);
     });
 
-    it.each<[string, TDedotRuntimeCall | TDedotCachedCall]>([
+    it.each([
       ["palletCall", { pallet: "System", palletCall: "Remark" }],
       ["value", { type: "System", value: "Remark" }],
     ])(
