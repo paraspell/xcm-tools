@@ -1,5 +1,19 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-pjs-v14.7.0...sdk-pjs-v14.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **sdk-core:** Handle Ethereum Sepolia asset validation correctly 🛠️ ([5830364](https://github.com/paraspell/xcm-tools/commit/5830364f0b5917ad557b2305b68d329e8d4beeb8))
+* **sdk-pjs,sdk-dedot:** Fix explicit fee asset ignored on Hydration 🔧 ([f61cd1b](https://github.com/paraspell/xcm-tools/commit/f61cd1b5861efa4b65ef1a54546c9a20b2fe09d1))
+* **sdk-pjs:** Handle all submitted tx states 🔧 ([f3299aa](https://github.com/paraspell/xcm-tools/commit/f3299aaf4359de23fafc0f81c4d5a0e098a33145))
+
+
+### Documentation
+
+* **xcm-tools:** Overhaul docs ([e6835de](https://github.com/paraspell/xcm-tools/commit/e6835de3f0ad74ef5d8e1b224ef2f8af7ab6e9e3))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-pjs-v14.6.0...sdk-pjs-v14.7.0) (2026-12-11)
 
 

@@ -1,5 +1,22 @@
 # Changelog
 
+## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.7.0...sdk-core-v14.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **assets:** Implement custom asset decimal hard limit ([f20b172](https://github.com/paraspell/xcm-tools/commit/f20b172e3b40dd3ee91d9545428a980e712b4ae0))
+* **sdk-core:** Fix custom chains used before hydration 🔧 ([9c6ffab](https://github.com/paraspell/xcm-tools/commit/9c6ffabefef47b3e6a374051a7740679443e34ff))
+* **sdk-core:** Fix existential deposit check on destination 🔧 ([1b5207c](https://github.com/paraspell/xcm-tools/commit/1b5207c6193641487469261ec266b1feccfdc460))
+* **sdk-core:** Fix incorrect api client type validation 🔧 ([9d2d9ca](https://github.com/paraspell/xcm-tools/commit/9d2d9caf8966ebad5ddb9624a6fef938c5f013b4))
+* **sdk-core:** Fix xcm-fee query destination leg wrong asset ⚙️ ([efa3ac8](https://github.com/paraspell/xcm-tools/commit/efa3ac8ea6b73184a2f806e40efdd80c32d6e4a6))
+* **sdk-core:** Handle Ethereum Sepolia asset validation correctly 🛠️ ([5830364](https://github.com/paraspell/xcm-tools/commit/5830364f0b5917ad557b2305b68d329e8d4beeb8))
+
+
+### Documentation
+
+* **xcm-tools:** Overhaul docs ([e6835de](https://github.com/paraspell/xcm-tools/commit/e6835de3f0ad74ef5d8e1b224ef2f8af7ab6e9e3))
+
 ## [14.7.0](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.6.0...sdk-core-v14.7.0) (2026-12-11)
 
 
