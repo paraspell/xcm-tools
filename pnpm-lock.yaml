@@ -338,8 +338,8 @@ importers:
         specifier: ^2.1.1
         version: 2.1.1
       dedot:
-        specifier: ^1.4.0
-        version: 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+        specifier: ^1.4.1
+        version: 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
       ethers:
         specifier: ^6.17.0
         version: 6.17.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
@@ -1044,8 +1044,8 @@ importers:
         specifier: '>= 14'
         version: 14.0.3(@polkadot/util-crypto@14.0.3(@polkadot/util@14.0.3))(@polkadot/util@14.0.3)
       dedot:
-        specifier: '>= 1.4.0'
-        version: 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+        specifier: '>= 1.4.1'
+        version: 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
     devDependencies:
       '@babel/plugin-syntax-import-attributes':
         specifier: ^7.29.7
@@ -2121,57 +2121,57 @@ packages:
   '@darwinia/types@2.8.10':
     resolution: {integrity: sha512-Iz1Bz06doQ8WXSiVmGIANBxYOh8s3pMUfL97rnxq55MH2Qf6291GzYv9Or18GQ3A0j7yhkBbqnFN6Q8BDwzLYQ==}
 
-  '@dedot/api@1.4.0':
-    resolution: {integrity: sha512-Xz45fc0c7SgNAHWrT8tkj8KrQzVsDoKvS7+a/jBNizoQKRYSFQowOTcF9pkW0EJBGHRBqroK4oERYAvdjwRLGg==}
+  '@dedot/api@1.4.1':
+    resolution: {integrity: sha512-t0ZLMVN/4sDVQND9H6eOO6hymm0aP+YoaJi4eqjfGDyTmBkYQ3UaRJ7FR5zv7C7qRhiyKzMF4P0FN3KA12hHLA==}
     engines: {node: '>=18'}
 
-  '@dedot/cli@1.4.0':
-    resolution: {integrity: sha512-xfkTWWx2omaU7qCCziCG4UvjB7U4ToUkIuuk822K/CjCFRpvUjRVDVJljE9ulvxQtUrfAOYdrHsn2nMXUCp8gg==}
+  '@dedot/cli@1.4.1':
+    resolution: {integrity: sha512-g8/H58+55EZ01S7s4w6yK1f3SKvIYEMsiNnLpX7bBYsjuDHU/4JaQUt3+6NacUhazXyOIeDfuTbYCJME8u//UQ==}
     engines: {node: '>=18'}
     hasBin: true
 
-  '@dedot/codecs@1.4.0':
-    resolution: {integrity: sha512-6U7dOFZQ1dYfwx95yO8Ge4mkoleTIHAB5dINliy1AyrNsQ/sPUljSowDb/8DMxk+e8iKO9lDDrfJzd3h/jKR8w==}
+  '@dedot/codecs@1.4.1':
+    resolution: {integrity: sha512-NBSo4Ojsy54H5DQ1XDbJ+2AW/NU2PWMfkrx2VMkW5cFtvmOG8whEnuG61+YpbXYbl3I1p3jViqRe+KAr67yomg==}
     engines: {node: '>=18'}
 
-  '@dedot/codegen@1.4.0':
-    resolution: {integrity: sha512-603r/tChBf0LUgh+GMIagL1Z/LSQakx2HvDL+Bc7C5YtmDMOwF3QbQZY9Xu8xkNW3NL3f4dr5yt0+vKIS0g1UA==}
+  '@dedot/codegen@1.4.1':
+    resolution: {integrity: sha512-opUh1819kFKnfvZMJ769SIP7X2WJZjULmsA9GxaE/+p6Z+X78PMMfDVTVPPVa5zrJCYBGj31f1ZvWvry/GEoxw==}
     engines: {node: '>=18'}
 
-  '@dedot/contracts@1.4.0':
-    resolution: {integrity: sha512-ChJh4VgPz/KuCLz2WtfxZAHfKcVnUkXIsc1Er/p4aC/mIl45dv/CbbquTCbhaBa/toWqJXYUT7QojhxFkga8eg==}
+  '@dedot/contracts@1.4.1':
+    resolution: {integrity: sha512-meNHdk13EZt+n8YsQaA4qbZp83LuaSnBaFrNxNoLvTAq1N2MmVacGExSE0XiC2ZYJ6VhG/p8BZeoBbIRVHK1bQ==}
     engines: {node: '>=18'}
 
-  '@dedot/merkleized-metadata@1.4.0':
-    resolution: {integrity: sha512-3GbFs8bMdknNgESLzb39K06/gCHUziM2vlVgJVepq3RGL7WjaGsVv2tTe+mNWInHLeRnUFsJEv8bHkGGo/Ynew==}
+  '@dedot/merkleized-metadata@1.4.1':
+    resolution: {integrity: sha512-EoCvkjW891DPMq6xQUNEAE/83CCodgGNknDyX6PSdaMoUJaXyQ0inxjYdtzRCGNhxfp1wy1jnTsdwutVW58D0g==}
     engines: {node: '>=18'}
 
-  '@dedot/providers@1.4.0':
-    resolution: {integrity: sha512-8T15ve2fHshS5Ee2GS3YhObqUwFjWFrgQboV0ZE1DZq1qFP3/U3CoapwLjcpaoDn3JsD20fscqT26q1Li2Vm1w==}
+  '@dedot/providers@1.4.1':
+    resolution: {integrity: sha512-OBD94yApUtVCJ4NqTXKmoIe2v85d0ZcG4JWgakKxHgOfpbW895uOpJ+Jxj1ZKKX8d8wYV54QIwA/J1MTA1Dnvw==}
     engines: {node: '>=18'}
 
-  '@dedot/runtime-specs@1.4.0':
-    resolution: {integrity: sha512-wZFmx5k+7hGCmXxxOHehHjALOut/R7yrzZB3ZiZKdm8uf8rY/DTMwnBvvGqs5ysN4uap+mTVn9wU4zNTF2DY5Q==}
+  '@dedot/runtime-specs@1.4.1':
+    resolution: {integrity: sha512-qSH6l38gXsqLvclnnb+eGM2RM4d99DfIcesMepyQKA/FLKhyBc3r2TnC+1jVr5sI05hHF9R+Yrl9F8G5X7yw6A==}
     engines: {node: '>=18'}
 
-  '@dedot/shape@1.4.0':
-    resolution: {integrity: sha512-vNUBbPw0n+QEYBJGLAqZlbmvUbJ5PWVKZc/oGC3dk6a38JgNaAEf9i1XEjaCQbOus4DIbPte5mOdQHXO9G1Vew==}
+  '@dedot/shape@1.4.1':
+    resolution: {integrity: sha512-P9BZKk239DTbgM8CnrcjI17KibfG4PYrTdk191DilI5wKrVAaqyJ5iPlFDrmwbnQgGNSOg8lGt2dLCdyJBJzbw==}
     engines: {node: '>=18'}
 
-  '@dedot/smoldot@1.4.0':
-    resolution: {integrity: sha512-W5B8pnsy3VCTSB/5S4BaToS3dAo6o1llA6sRKYWdM6Vu5Jz8S6ISoEhJf/tbLmQ++HyJwiEpM4GliE+sj4uxtQ==}
+  '@dedot/smoldot@1.4.1':
+    resolution: {integrity: sha512-EXW7JdAVg5wjZgLS0cptpOJY+NoAq9QUrGqCHvYe+vhFGoYZILkXAWIIJV8dAZMAeosjDZLKMooLY/8vQSK8Cw==}
     engines: {node: '>=18'}
 
-  '@dedot/storage@1.4.0':
-    resolution: {integrity: sha512-zEKdrq0PUBaEcreVuVCY7EpyTTpO6eCRjWx6ptccQ8zZQq9HONGBI4r7fHCkFLziOjuPslGf/rITzJ8aZV6Apg==}
+  '@dedot/storage@1.4.1':
+    resolution: {integrity: sha512-mzbXJL1VewYN+tgmdO2PAov9mKwkSKMwOVO8mYFUIrI8uI4MmUmQGf7iADGFr333LjpWGt0knynPGn5kpA7Xjg==}
     engines: {node: '>=18'}
 
-  '@dedot/types@1.4.0':
-    resolution: {integrity: sha512-xUCeWNLcfJljqIp2GW19JAkG92RTAsXQXRRxCP2hy/b95jJrJy5g+yDVT7jj51U6HWAyWafTHPFtI7qdiaXb4A==}
+  '@dedot/types@1.4.1':
+    resolution: {integrity: sha512-VVqOxuViJGDTMojOSZSulSkBUlxkzigndy1qEwdvq/aQwvYWae6KP5yDxni/fAb8w8a1mWYPPZE3KqJZO8mi/w==}
     engines: {node: '>=18'}
 
-  '@dedot/utils@1.4.0':
-    resolution: {integrity: sha512-oclOsxJw6HU4opJalQ85iEa7EKFsf0skRXvsXBQr0Kkrr/tkod84mMpTRY9/hHH5zW8HvtuyJqEgvNZFymLzWQ==}
+  '@dedot/utils@1.4.1':
+    resolution: {integrity: sha512-LPnqzsCUUtr7imLKPGiub7YuA1CuS6ElyEY0KF8Bmv9nwM/I9w6UUJlJ9WKos0J2oRtBTFQB1d3bw8h1Pg4DHg==}
     engines: {node: '>=18'}
 
   '@dedot/wasm@0.1.0':
@@ -4693,10 +4693,6 @@ packages:
 
   '@polkadot/types-support@12.4.2':
     resolution: {integrity: sha512-bz6JSt23UEZ2eXgN4ust6z5QF9pO5uNH7UzCP+8I/Nm85ZipeBYj2Wu6pLlE3Hw30hWZpuPxMDOKoEhN5bhLgw==}
-    engines: {node: '>=18'}
-
-  '@polkadot/types-support@16.5.6':
-    resolution: {integrity: sha512-Hqpa/hCvXZXUTUiJMAE55UXpzAeCVLaFlzzXQXLkne0vhmv3/JkWcBnX755a/b9+C4b3MKEz2i0tSKLsa3DldA==}
     engines: {node: '>=18'}
 
   '@polkadot/types-support@17.0.2':
@@ -7618,8 +7614,8 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  dedot@1.4.0:
-    resolution: {integrity: sha512-mKoBUmC3xzWdhVdYKufJExEJBumem8V3eNTwp+nzczFM8WDAzArH44FmT1TPHlWx1PuTuJsUpyL++Mj0u29Y7g==}
+  dedot@1.4.1:
+    resolution: {integrity: sha512-2By9Az43oW7CpNh0UX+3QeWI+FOAj2PVgVg8HhM+tiqFeOe/1d+ci2zFnugCPCm/7qu57izmM7QFmDrAS3IqbQ==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -10806,9 +10802,6 @@ packages:
   smoldot@2.0.26:
     resolution: {integrity: sha512-F+qYmH4z2s2FK+CxGj8moYcd1ekSIKH8ywkdqlOz88Dat35iB1DIYL11aILN46YSGMzQW/lbJNS307zBSDN5Ig==}
 
-  smoldot@2.0.40:
-    resolution: {integrity: sha512-h6XC/kKDLdZBBTI0X8y4ZxmaZ2KYVVB0+5isCQm6j26ljeNjHZUDOV+hf8VyoE23+jg00wrxNJ2IVcIAURxwtg==}
-
   smoldot@3.7.0:
     resolution: {integrity: sha512-49/jSn4hVysTu6SL8wTk6JRedG1GhxgDkxQ9hEC9gKMadZvWIoxgBVS2N8OQn4UTpWAd3hpifiBh8tRYPh8EkQ==}
 
@@ -13271,26 +13264,25 @@ snapshots:
 
   '@darwinia/types@2.8.10': {}
 
-  '@dedot/api@1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
+  '@dedot/api@1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
     dependencies:
-      '@dedot/codecs': 1.4.0
-      '@dedot/providers': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/runtime-specs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/storage': 1.4.0
-      '@dedot/types': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/codecs': 1.4.1
+      '@dedot/providers': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/runtime-specs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/storage': 1.4.1
+      '@dedot/types': 1.4.1
+      '@dedot/utils': 1.4.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@dedot/cli@1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@dedot/cli@1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@dedot/api': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/codecs': 1.4.0
-      '@dedot/codegen': 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@dedot/api': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/codecs': 1.4.1
+      '@dedot/codegen': 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
       '@dedot/wasm': 0.1.0
-      '@polkadot/types-support': 16.5.6
       ora: 9.4.1
       yargs: 17.7.3
     transitivePeerDependencies:
@@ -13300,21 +13292,21 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@dedot/codecs@1.4.0':
+  '@dedot/codecs@1.4.1':
     dependencies:
-      '@dedot/shape': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/shape': 1.4.1
+      '@dedot/utils': 1.4.1
 
-  '@dedot/codegen@1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@dedot/codegen@1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@dedot/api': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/codecs': 1.4.0
-      '@dedot/contracts': 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@dedot/providers': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/runtime-specs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/types': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/api': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/codecs': 1.4.1
+      '@dedot/contracts': 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@dedot/providers': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/runtime-specs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/types': 1.4.1
+      '@dedot/utils': 1.4.1
       handlebars: 4.7.10
       prettier: 3.10.1
     transitivePeerDependencies:
@@ -13324,12 +13316,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@dedot/contracts@1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
+  '@dedot/contracts@1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)':
     dependencies:
-      '@dedot/api': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/codecs': 1.4.0
-      '@dedot/types': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/api': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/codecs': 1.4.1
+      '@dedot/types': 1.4.1
+      '@dedot/utils': 1.4.1
       viem: 2.58.8(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
@@ -13338,47 +13330,47 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@dedot/merkleized-metadata@1.4.0':
+  '@dedot/merkleized-metadata@1.4.1':
     dependencies:
-      '@dedot/codecs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/codecs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/utils': 1.4.1
 
-  '@dedot/providers@1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
+  '@dedot/providers@1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
     dependencies:
-      '@dedot/utils': 1.4.0
+      '@dedot/utils': 1.4.1
       '@polkadot/x-ws': 14.0.3(bufferutil@4.2.0)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@dedot/runtime-specs@1.4.0':
+  '@dedot/runtime-specs@1.4.1':
     dependencies:
-      '@dedot/codecs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/types': 1.4.0
+      '@dedot/codecs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/types': 1.4.1
 
-  '@dedot/shape@1.4.0':
+  '@dedot/shape@1.4.1':
     dependencies:
-      '@dedot/utils': 1.4.0
+      '@dedot/utils': 1.4.1
       deshape: 0.1.0
 
-  '@dedot/smoldot@1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
+  '@dedot/smoldot@1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)':
     dependencies:
-      smoldot: 2.0.40(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      smoldot: 3.7.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@dedot/storage@1.4.0': {}
+  '@dedot/storage@1.4.1': {}
 
-  '@dedot/types@1.4.0':
+  '@dedot/types@1.4.1':
     dependencies:
-      '@dedot/codecs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/utils': 1.4.0
+      '@dedot/codecs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/utils': 1.4.1
 
-  '@dedot/utils@1.4.0':
+  '@dedot/utils@1.4.1':
     dependencies:
       '@noble/hashes': 1.8.0
       '@scure/base': 1.2.6
@@ -16646,11 +16638,6 @@ snapshots:
   '@polkadot/types-support@12.4.2':
     dependencies:
       '@polkadot/util': 13.5.9
-      tslib: 2.9.1
-
-  '@polkadot/types-support@16.5.6':
-    dependencies:
-      '@polkadot/util': 14.0.3
       tslib: 2.9.1
 
   '@polkadot/types-support@17.0.2':
@@ -19974,20 +19961,20 @@ snapshots:
 
   dedent@1.7.2: {}
 
-  dedot@1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7):
+  dedot@1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7):
     dependencies:
-      '@dedot/api': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/cli': 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@dedot/codecs': 1.4.0
-      '@dedot/contracts': 1.4.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
-      '@dedot/merkleized-metadata': 1.4.0
-      '@dedot/providers': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/runtime-specs': 1.4.0
-      '@dedot/shape': 1.4.0
-      '@dedot/smoldot': 1.4.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-      '@dedot/types': 1.4.0
-      '@dedot/utils': 1.4.0
-      smoldot: 2.0.40(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/api': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/cli': 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@dedot/codecs': 1.4.1
+      '@dedot/contracts': 1.4.1(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7)
+      '@dedot/merkleized-metadata': 1.4.1
+      '@dedot/providers': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/runtime-specs': 1.4.1
+      '@dedot/shape': 1.4.1
+      '@dedot/smoldot': 1.4.1(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@dedot/types': 1.4.1
+      '@dedot/utils': 1.4.1
+      smoldot: 3.7.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
     transitivePeerDependencies:
       - bufferutil
       - mppx
@@ -23803,13 +23790,6 @@ snapshots:
       - bufferutil
       - utf-8-validate
     optional: true
-
-  smoldot@2.0.40(bufferutil@4.2.0)(utf-8-validate@5.0.10):
-    dependencies:
-      ws: 8.23.0(bufferutil@4.2.0)(utf-8-validate@5.0.10)
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   smoldot@3.7.0(bufferutil@4.2.0)(utf-8-validate@5.0.10):
     dependencies:

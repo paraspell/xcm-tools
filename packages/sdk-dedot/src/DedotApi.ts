@@ -69,6 +69,7 @@ import {
 import type { TDedotApi, TDedotExtrinsic, TDedotSigner } from "./types";
 import { findCodecByType } from "./utils";
 import { computeOriginFee } from "./utils/computeOriginFee";
+import { isRuntimeCall, toCachedCall } from "./utils/runtimeCall";
 import { createKeyringPair } from "./utils/signer";
 import { transform } from "./XcmTransformer";
 
@@ -165,7 +166,14 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
     const transformedParams = transform(params, this.api.registry);
     const values = Object.values(transformedParams);
     const { module, method } = this.convertToDedotCall(serialized);
-    return this.api.tx[module][method](...values);
+    const txMethod = this.api.tx[module][method];
+    const args = values.map((value, i) => {
+      const field = txMethod.meta?.fields[i];
+      if (!field || !isRuntimeCall(value)) return value;
+      const { valueKey } = this.api.registry.getEnumOptions(field.typeId);
+      return valueKey === "palletCall" ? value : toCachedCall(value);
+    });
+    return txMethod(...args);
   }
 
   txFromHex(hex: string): Promise<TDedotExtrinsic> {

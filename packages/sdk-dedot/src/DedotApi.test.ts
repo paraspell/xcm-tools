@@ -27,7 +27,13 @@ import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import DedotApi from "./DedotApi";
-import type { TDedotApi, TDedotExtrinsic, TDedotSigner } from "./types";
+import type {
+  TDedotApi,
+  TDedotCachedCall,
+  TDedotExtrinsic,
+  TDedotRuntimeCall,
+  TDedotSigner,
+} from "./types";
 import { computeOriginFee } from "./utils/computeOriginFee";
 import { transform } from "./XcmTransformer";
 
@@ -107,7 +113,9 @@ const createMockApi = (mockTx: TDedotExtrinsic) => ({
     utility: {
       batch: vi.fn().mockReturnValue(mockTx),
       batchAll: vi.fn().mockReturnValue(mockTx),
-      dispatchAs: vi.fn().mockReturnValue(mockTx),
+      dispatchAs: Object.assign(vi.fn().mockReturnValue(mockTx), {
+        meta: { fields: [{ typeId: 1 }, { typeId: 2 }] },
+      }),
     },
     xcmPallet: {
       methodName: vi.fn().mockReturnValue(mockTx),
@@ -147,6 +155,7 @@ const createMockApi = (mockTx: TDedotExtrinsic) => ({
   },
   registry: {
     findErrorMeta: vi.fn(),
+    getEnumOptions: vi.fn(),
   },
   metadata: {
     latest: {
@@ -252,6 +261,34 @@ describe("DedotApi", () => {
       expect(mockApiRaw.tx.xcmPallet.methodName).toHaveBeenCalled();
       expect(result).toBe(mockTx);
     });
+
+    it.each<[string, TDedotRuntimeCall | TDedotCachedCall]>([
+      ["palletCall", { pallet: "System", palletCall: "Remark" }],
+      ["value", { type: "System", value: "Remark" }],
+    ])(
+      "passes a nested call in the shape keyed by %s",
+      (valueKey, nestedCall) => {
+        const asOrigin = { type: "System" };
+        const call = { pallet: "System", palletCall: "Remark" };
+        vi.mocked(transform).mockReturnValue({ asOrigin, call });
+        mockApiRaw.registry.getEnumOptions.mockReturnValue({ valueKey });
+
+        const result = dedotApi.deserializeExtrinsics({
+          module: "Utility",
+          method: "dispatch_as",
+          params: { as_origin: asOrigin, call: mockTx },
+        });
+
+        expect(
+          mockApiRaw.registry.getEnumOptions,
+        ).toHaveBeenCalledExactlyOnceWith(2);
+        expect(mockApiRaw.tx.utility.dispatchAs).toHaveBeenCalledWith(
+          asOrigin,
+          nestedCall,
+        );
+        expect(result).toBe(mockTx);
+      },
+    );
   });
 
   describe("txFromHex", () => {
