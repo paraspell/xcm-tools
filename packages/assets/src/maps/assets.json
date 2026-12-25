@@ -3492,6 +3492,31 @@
         "isFeeAsset": true
       },
       {
+        "assetId": "5552",
+        "symbol": "jBTC",
+        "decimals": 18,
+        "existentialDeposit": "106803374987",
+        "erc20": {
+          "balanceSlot": 51
+        },
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X2": [
+              {
+                "Parachain": 2034
+              },
+              {
+                "AccountKey20": {
+                  "network": null,
+                  "key": "0x507b64e0f1b2044be9971bb3112349f79e796ee9"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
         "assetId": "40",
         "symbol": "jitoSOL",
         "decimals": 9,
@@ -9947,6 +9972,21 @@
         },
         "existentialDeposit": "10000000",
         "isFeeAsset": true
+      },
+      {
+        "symbol": "KAB",
+        "decimals": 12,
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X1": [
+              {
+                "Parachain": 2113
+              }
+            ]
+          }
+        },
+        "existentialDeposit": "1000000"
       },
       {
         "symbol": "vKSM",
