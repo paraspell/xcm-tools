@@ -537,6 +537,34 @@ describe('Builder', () => {
       expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
     })
 
+    it('should not replay a batch on a second buildBatch call', async () => {
+      const builder = Builder(mockApi)
+        .from(CHAIN)
+        .to(CHAIN_2)
+        .currency(CURRENCY)
+        .recipient(ADDRESS)
+        .addToBatch()
+
+      await builder.buildBatch()
+
+      await expect(builder.buildBatch()).rejects.toThrow('No transactions to batch.')
+      expect(createTransferOrSwap).toHaveBeenCalledTimes(1)
+    })
+
+    it('should allow a plain build after the batch has been built', async () => {
+      const builder = Builder(mockApi)
+        .from(CHAIN)
+        .to(CHAIN_2)
+        .currency(CURRENCY)
+        .recipient(ADDRESS)
+        .addToBatch()
+
+      await builder.buildBatch()
+
+      await expect(builder.build()).resolves.toBeDefined()
+      expect(createTransferOrSwap).toHaveBeenCalledTimes(2)
+    })
+
     it('should throw if trying to build when transactions are batched', async () => {
       await expect(
         Builder(mockApi)

@@ -129,6 +129,70 @@ describe('BatchTransactionManager', () => {
       )
     })
 
+    it('clears the batch after a successful build', async () => {
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions())
+      manager.addTransaction(createTransferOptions())
+      vi.mocked(createTransferOrSwap).mockResolvedValue({ hash: 'hash' })
+
+      await manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+
+      expect(manager.isEmpty()).toBe(true)
+    })
+
+    it('throws on a second buildBatch call instead of replaying the same transfers', async () => {
+      const batchSpy = vi.spyOn(mockApi, 'callBatchMethod')
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions())
+      vi.mocked(createTransferOrSwap).mockResolvedValue({ hash: 'hash' })
+
+      await manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+
+      await expect(
+        manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+      ).rejects.toThrow('No transactions to batch.')
+      expect(createTransferOrSwap).toHaveBeenCalledTimes(1)
+      expect(batchSpy).toHaveBeenCalledTimes(1)
+    })
+
+    it('keeps the batch when building fails', async () => {
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions())
+      manager.addTransaction(createTransferOptions({ from: 'Karura' }))
+
+      await expect(
+        manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+      ).rejects.toThrow('All transactions must have the same origin.')
+      expect(manager.isEmpty()).toBe(false)
+    })
+
+    it('keeps the batch when the batch call fails', async () => {
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions())
+      vi.mocked(createTransferOrSwap).mockResolvedValue({ hash: 'hash' })
+      vi.spyOn(mockApi, 'callBatchMethod').mockRejectedValueOnce(new Error('batch failed'))
+
+      await expect(
+        manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+      ).rejects.toThrow('batch failed')
+      expect(manager.isEmpty()).toBe(false)
+    })
+
+    it('keeps transactions added while a batch was being built', async () => {
+      const manager = new BatchTransactionManager()
+      manager.addTransaction(createTransferOptions())
+      const lateTx = createTransferOptions({ recipient: 'otherAddress' })
+      vi.mocked(createTransferOrSwap).mockResolvedValue({ hash: 'hash' })
+      vi.spyOn(mockApi, 'callBatchMethod').mockImplementationOnce(() => {
+        manager.addTransaction(lateTx)
+        return Promise.resolve({ hash: 'batch' })
+      })
+
+      await manager.buildBatch(mockApi, 'Acala', { mode: BatchMode.BATCH_ALL })
+
+      expect(manager.transactionOptions).toEqual([lateTx])
+    })
+
     it('should fail if different origins are used', async () => {
       const manager = new BatchTransactionManager()
       manager.addTransaction(createTransferOptions())

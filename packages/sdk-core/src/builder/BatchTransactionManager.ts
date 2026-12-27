@@ -27,18 +27,21 @@ class BatchTransactionManager<TApi, TRes, TSigner, TCustomChain extends string =
     await api.init(from, TX_CLIENT_TIMEOUT_MS)
 
     const { mode } = options
-    if (this.transactionOptions.length === 0) {
+    // Work on a snapshot so the batch can be cleared once it has been built.
+    const batched = [...this.transactionOptions]
+
+    if (batched.length === 0) {
       throw new BatchValidationError('No transactions to batch.')
     }
 
-    const sameFrom = this.transactionOptions.every(tx => tx.from === from)
+    const sameFrom = batched.every(tx => tx.from === from)
 
     if (!sameFrom) {
       throw new BatchValidationError('All transactions must have the same origin.')
     }
 
     const normalized = await Promise.all(
-      this.transactionOptions.map(async opts => {
+      batched.map(async opts => {
         const { builder } = opts
         return normalizeAmountAll(api, builder, opts)
       })
@@ -52,12 +55,19 @@ class BatchTransactionManager<TApi, TRes, TSigner, TCustomChain extends string =
       })
     )
 
-    for (const [i, { builder }] of this.transactionOptions.entries()) {
+    for (const [i, { builder }] of batched.entries()) {
       const { options } = normalized[i]
       await builder['maybePerformXcmFormatCheck'](txs[i], { ...options, from }, false)
     }
 
-    return api.callBatchMethod(txs, mode)
+    const batchTx = await api.callBatchMethod(txs, mode)
+
+    // The batch has been consumed. Remove the built transactions so that a second
+    // buildBatch() call does not return the same transfers again, and so that the
+    // builder can be used for a plain build() afterwards.
+    this.transactionOptions = this.transactionOptions.filter(opts => !batched.includes(opts))
+
+    return batchTx
   }
 }
 
