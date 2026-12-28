@@ -331,6 +331,14 @@ describe('Parachain', () => {
       expect(await chain.transfer(options)).toBe(sendTx)
     })
 
+    it('throws when transact is used with XTokens', async () => {
+      const chain = new XTokensChain('Pendulum', 'TestChain', 'Polkadot', Version.V5)
+
+      await expect(
+        chain.transfer(createOptions('Hydration', PEN, { transactOptions: { call: '0x01' } }))
+      ).rejects.toThrow(UnsupportedOperationError)
+    })
+
     it('passes the user fee asset to the chain transfer', async () => {
       const chain = new PolkadotXcmChain('Astar', 'TestChain', 'Polkadot', Version.V5)
       const feeAsset = { symbol: 'USDT', decimals: 6, location: RELAY_LOCATION } as TAssetInfo

@@ -218,6 +218,10 @@ abstract class SubstrateChain<
     } else if (supportsXTokens<TApi, TRes, TSigner, TCustomChain>(this)) {
       validateFeeAssetSupport(asset, feeAsset, overriddenAsset, 'XTokens')
 
+      if (transactOptions?.call) {
+        throw new UnsupportedOperationError('Transact cannot be used with XTokens')
+      }
+
       const input: TXTokensTransferOptions<TApi, TRes, TSigner, TCustomChain> = {
         api,
         asset,
