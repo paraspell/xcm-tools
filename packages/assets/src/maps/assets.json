@@ -9949,6 +9949,21 @@
         "isFeeAsset": true
       },
       {
+        "symbol": "KAB",
+        "decimals": 12,
+        "location": {
+          "parents": 1,
+          "interior": {
+            "X1": [
+              {
+                "Parachain": 2113
+              }
+            ]
+          }
+        },
+        "existentialDeposit": "1000000"
+      },
+      {
         "symbol": "vKSM",
         "decimals": 12,
         "location": {
