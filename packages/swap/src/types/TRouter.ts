@@ -41,6 +41,7 @@ type TSwapOptionsCommon<TApi, TRes, TSigner, TCustomChain extends string = never
   feeCalcAddress: string;
   origin?: TOriginInfo<TApi>;
   isForFeeEstimation?: boolean;
+  isExecute?: boolean;
 };
 
 export type TSwapOptions<TApi, TRes, TSigner, TCustomChain extends string = never> = WithApiVariant<
@@ -76,11 +77,11 @@ export type TGenericSwapOptions<
 
 type TGetAmountOutOptionsCommon<TApi, TRes, TSigner, TCustomChain extends string = never> = {
   api: PolkadotApi<TApi, TRes, TSigner, TCustomChain>;
-  origin?: TOriginInfo<TApi>;
   assetFrom: TAssetInfo;
   assetTo: TAssetInfo;
   amount: bigint;
   slippagePct?: string;
+  isExecute?: boolean;
 };
 
 export type TGetAmountOutOptions<

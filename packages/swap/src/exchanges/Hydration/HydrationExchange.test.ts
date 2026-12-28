@@ -1,6 +1,7 @@
 import type { Asset, SdkCtx } from '@galacticcouncil/sdk-next';
 import { createSdkContext } from '@galacticcouncil/sdk-next';
 import type { AssetClient } from '@galacticcouncil/sdk-next/client';
+import { PoolType } from '@galacticcouncil/sdk-next/pool';
 import type { Trade, TradeRouter } from '@galacticcouncil/sdk-next/sor';
 import type { TxBuilderFactory } from '@galacticcouncil/sdk-next/tx';
 import type { TAssetInfo } from '@paraspell/sdk-core';
@@ -49,6 +50,7 @@ describe('HydrationExchange', () => {
 
     mockTradeRouter = {
       getBestSell: vi.fn(),
+      withFilter: vi.fn(),
       getPools: vi.fn(),
       getSpotPrice: vi.fn(),
     } as unknown as TradeRouter;
@@ -233,13 +235,18 @@ describe('HydrationExchange', () => {
         slippagePct: '1',
         amount: 10000n,
         apiPapi,
+        isExecute: true,
       } as TPapiSwapOptions<unknown, unknown, unknown>;
       const toDestTransactionFee = 10n;
 
       const tradeSpy = vi.spyOn(mockTxBuilderFactory, 'trade');
       const slippageSpy = vi.spyOn(mockTxBuilderFactory.trade(mockTrade), 'withSlippage');
 
+      const withFilterSpy = vi.spyOn(mockTradeRouter, 'withFilter');
+
       const result = await chain.swapCurrency(options, toDestTransactionFee);
+
+      expect(withFilterSpy).toHaveBeenCalledWith({ exclude: [PoolType.V3] });
 
       expect(result.tx).toBe('mockExtrinsic');
       expect(typeof result.amountOut).toBe('bigint');
@@ -340,27 +347,37 @@ describe('HydrationExchange', () => {
   });
 
   describe('getAmountOut', () => {
-    it('returns the correct amountOut', async () => {
-      vi.spyOn(mockTradeRouter, 'getBestSell').mockResolvedValue({
-        amountOut: 100n,
-      } as unknown as Trade);
+    it.each([
+      { isExecute: true, filterCalls: 1 },
+      { isExecute: false, filterCalls: 0 },
+    ])(
+      'skips Uniswap V3 pools only for execute swaps ($isExecute)',
+      async ({ isExecute, filterCalls }) => {
+        const withFilterSpy = vi.spyOn(mockTradeRouter, 'withFilter');
+        vi.spyOn(mockTradeRouter, 'getBestSell').mockResolvedValue({
+          amountOut: 100n,
+        } as unknown as Trade);
 
-      vi.spyOn(utils, 'getAssetInfo').mockResolvedValueOnce({ decimals: 12, id: 1 } as Asset);
-      vi.spyOn(utils, 'getAssetInfo').mockResolvedValueOnce({ decimals: 12, id: 2 } as Asset);
+        vi.spyOn(utils, 'getAssetInfo').mockResolvedValueOnce({ decimals: 12, id: 1 } as Asset);
+        vi.spyOn(utils, 'getAssetInfo').mockResolvedValueOnce({ decimals: 12, id: 2 } as Asset);
 
-      const options = {
-        assetFrom: { symbol: 'DOT' },
-        assetTo: { symbol: 'HDX' },
-        amount: 100n,
-        origin: {},
-        apiPapi,
-      } as TPapiGetAmountOutOptions<unknown, unknown, unknown>;
+        const options = {
+          assetFrom: { symbol: 'DOT' },
+          assetTo: { symbol: 'HDX' },
+          amount: 100n,
+          isExecute,
+          apiPapi,
+        } as TPapiGetAmountOutOptions<unknown, unknown, unknown>;
 
-      const amountOut = await chain.getAmountOut(options);
+        const amountOut = await chain.getAmountOut(options);
 
-      expect(amountOut).toBe(100n);
-      expect(mockDestroy).toHaveBeenCalledTimes(1);
-    });
+        expect(amountOut).toBe(100n);
+        expect(withFilterSpy.mock.calls).toEqual(
+          Array(filterCalls).fill([{ exclude: [PoolType.V3] }]),
+        );
+        expect(mockDestroy).toHaveBeenCalledTimes(1);
+      },
+    );
 
     it('destroys the sdk context when the asset lookup fails', async () => {
       vi.spyOn(utils, 'getAssetInfo').mockResolvedValue(undefined);
@@ -369,7 +386,6 @@ describe('HydrationExchange', () => {
         assetFrom: { symbol: 'DOT' },
         assetTo: { symbol: 'HDX' },
         amount: 100n,
-        origin: {},
         apiPapi,
       } as TPapiGetAmountOutOptions<unknown, unknown, unknown>;
 

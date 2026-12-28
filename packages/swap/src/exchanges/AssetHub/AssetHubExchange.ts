@@ -145,17 +145,14 @@ class AssetHubExchange extends ExchangeChain<'GENERIC'> {
   async getAmountOut<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TGenericGetAmountOutOptions<TApi, TRes, TSigner, TCustomChain>,
   ) {
-    const { api, assetFrom, assetTo, amount, origin, slippagePct = '0' } = options;
-
-    const pctDestFee = origin ? DEST_FEE_BUFFER_PCT : 0;
-    const amountWithoutFee = padValueBy(amount, pctDestFee);
+    const { api, assetFrom, assetTo, amount, slippagePct = '0' } = options;
 
     const { amountOut } = await this.quoteSwapOrThrow(
       api,
       assetFrom,
       assetTo,
       findNativeAssetInfoOrThrow(this.chain),
-      amountWithoutFee,
+      amount,
     );
 
     return padValueBy(amountOut, -Number(slippagePct));

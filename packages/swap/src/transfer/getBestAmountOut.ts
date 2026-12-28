@@ -2,14 +2,17 @@ import {
   applyDecimalAbstraction,
   convertBuilderConfig,
   createChainClient,
+  padValueBy,
 } from '@paraspell/sdk-core';
 
+import { DEST_FEE_BUFFER_PCT } from '../consts';
 import { createExchangeInstance } from '../exchanges/ExchangeChainFactory';
 import type { TGetBestAmountOutOptions, TGetBestAmountOutResult } from '../types';
 import { canBuildToExchangeTx } from './canBuildToExchangeTx';
 import { selectBestExchangeAmountOut } from './selectBestExchangeAmountOut';
 import { buildExchangeApiVariant } from './utils/buildExchangeApiVariant';
 import { resolveAssets } from './utils/resolveAssets';
+import { isExecuteSwap } from './utils/swapExecute';
 
 export const getBestAmountOut = async <TApi, TRes, TSigner, TCustomChain extends string = never>(
   options: TGetBestAmountOutOptions<TApi, TRes, TSigner, TCustomChain>,
@@ -37,22 +40,23 @@ export const getBestAmountOut = async <TApi, TRes, TSigner, TCustomChain extends
   const exchangeConfig = convertBuilderConfig<TApi>(config);
   const exchangeApi = await api.createApiForChain(dex.chain);
 
+  const parsedAmount = applyDecimalAbstraction(
+    amount,
+    assetFromOrigin?.decimals ?? assetFrom.decimals,
+    exchangeConfig?.abstractDecimals !== false,
+  );
+
+  const isRoutedSwap = assetFromOrigin && !dex.supportsExecute;
+
   return {
     exchange: dex.chain,
     amountOut: await dex.getAmountOut({
       ...(await buildExchangeApiVariant(dex, exchangeConfig)),
       api: exchangeApi,
-      origin:
-        from && originApi && assetFromOrigin && !dex.supportsExecute
-          ? { api: originApi, chain: from, assetFrom: assetFromOrigin }
-          : undefined,
       assetFrom,
       assetTo,
-      amount: applyDecimalAbstraction(
-        amount,
-        assetFromOrigin?.decimals ?? assetFrom.decimals,
-        exchangeConfig?.abstractDecimals !== false,
-      ),
+      amount: isRoutedSwap ? padValueBy(parsedAmount, DEST_FEE_BUFFER_PCT) : parsedAmount,
+      isExecute: isExecuteSwap(dex, options),
     }),
   };
 };

@@ -126,7 +126,7 @@ class AcalaExchange extends ExchangeChain<'PJS'> {
   async getAmountOut<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TPjsGetAmountOutOptions<TApi, TRes, TSigner, TCustomChain>,
   ) {
-    const { apiPjs, assetFrom, assetTo, amount, origin } = options;
+    const { apiPjs, assetFrom, assetTo, amount } = options;
 
     const wallet = new Wallet(apiPjs);
     await wallet.isReady;
@@ -142,19 +142,12 @@ class AcalaExchange extends ExchangeChain<'PJS'> {
       providers: [acalaDex],
     });
 
-    const pctDestFee = origin ? DEST_FEE_BUFFER_PCT : 0;
-
-    const amountWithoutFee = padValueBy(amount, pctDestFee);
-
     const tradeResult = await firstValueFrom(
       dex.swap({
         path: [fromToken, toToken],
         source: 'aggregate',
         mode: 'EXACT_INPUT',
-        input: new FixedPointNumber(
-          formatUnits(amountWithoutFee, fromToken.decimals),
-          fromToken.decimals,
-        ),
+        input: new FixedPointNumber(formatUnits(amount, fromToken.decimals), fromToken.decimals),
       }),
     );
 

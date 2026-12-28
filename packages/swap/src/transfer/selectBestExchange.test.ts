@@ -20,6 +20,7 @@ const dummyDex = (): ExchangeChain =>
   ({
     chain: 'Acala',
     exchangeChain: 'Acala',
+    supportsExecute: true,
     createApiInstance: vi.fn().mockResolvedValue({}),
     createApiInstancePapi: vi.fn().mockResolvedValue({}),
     swapCurrency: vi.fn().mockResolvedValue({ amountOut: '123' }),
@@ -82,7 +83,7 @@ describe('selectBestExchange', () => {
 
     expect(calculateFromExchangeFee).toHaveBeenCalledTimes(1);
 
-    expect(vi.mocked(spy).mock.calls[0][1]).toBe(fee);
+    expect(spy).toHaveBeenCalledWith(expect.objectContaining({ isExecute: true }), fee);
   });
 
   it('propagates errors from selectBestExchangeCommon (e.g. unsupported asset)', async () => {

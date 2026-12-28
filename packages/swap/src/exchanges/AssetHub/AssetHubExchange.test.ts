@@ -250,20 +250,6 @@ describe('AssetHubExchange', () => {
       );
     });
 
-    it('returns amountOut for single hop with origin fee deduction', async () => {
-      mockPolkadotApi.queryRuntimeApi.mockResolvedValueOnce(2000n);
-
-      const amountOut = await instance.getAmountOut({
-        ...baseOptions,
-        origin,
-      });
-
-      expect(amountOut).toBe(2000n);
-      expect(mockPolkadotApi.queryRuntimeApi).toHaveBeenCalledExactlyOnceWith(
-        quoteCall(assetNative.location, assetB.location, 990n),
-      );
-    });
-
     it('chains quotes through native asset when both assets are non-native', async () => {
       mockPolkadotApi.queryRuntimeApi.mockResolvedValueOnce(500n).mockResolvedValueOnce(950n);
 
@@ -278,27 +264,6 @@ describe('AssetHubExchange', () => {
       expect(mockPolkadotApi.queryRuntimeApi).toHaveBeenNthCalledWith(
         1,
         quoteCall(assetA.location, assetNative.location, 1000n),
-      );
-      expect(mockPolkadotApi.queryRuntimeApi).toHaveBeenNthCalledWith(
-        2,
-        quoteCall(assetNative.location, assetB.location, 500n),
-      );
-    });
-
-    it('chains quotes with origin fee deduction applied once', async () => {
-      mockPolkadotApi.queryRuntimeApi.mockResolvedValueOnce(500n).mockResolvedValueOnce(950n);
-
-      const amountOut = await instance.getAmountOut({
-        ...baseOptions,
-        assetFrom: assetA,
-        assetTo: assetB,
-        origin,
-      });
-
-      expect(amountOut).toBe(950n);
-      expect(mockPolkadotApi.queryRuntimeApi).toHaveBeenNthCalledWith(
-        1,
-        quoteCall(assetA.location, assetNative.location, 990n),
       );
       expect(mockPolkadotApi.queryRuntimeApi).toHaveBeenNthCalledWith(
         2,

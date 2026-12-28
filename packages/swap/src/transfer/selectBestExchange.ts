@@ -5,6 +5,7 @@ import type { TCommonRouterOptions, TExchangeInfo, TTransformedOptions } from '.
 import { calculateFromExchangeFee } from './createSwapTx';
 import { selectBestExchangeCommon } from './selectBestExchangeCommon';
 import { buildExchangeApiVariant, pickExchangeApiVariant } from './utils/buildExchangeApiVariant';
+import { isExecuteSwap } from './utils/swapExecute';
 import { determineFeeCalcAddress } from './utils/utils';
 
 export const selectBestExchange = async <TApi, TRes, TSigner, TCustomChain extends string = never>(
@@ -50,6 +51,7 @@ export const selectBestExchange = async <TApi, TRes, TSigner, TCustomChain exten
           assetFrom: modifiedOptions.exchange.assetFrom,
           assetTo: modifiedOptions.exchange.assetTo,
           isForFeeEstimation,
+          isExecute: isExecuteSwap(dex, options),
         },
         toDestTxFee,
       );

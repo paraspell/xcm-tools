@@ -45,7 +45,7 @@ describe('getBestAmountOut', () => {
     vi.mocked(selectBestExchangeAmountOut).mockResolvedValue({} as ExchangeChain);
 
     const fakeAssets = {
-      assetFromOrigin: { symbol: 'BTC' } as TAssetInfo,
+      assetFromOrigin: undefined,
       assetFromExchange: { symbol: 'BTC_EXCHANGE' } as TAssetInfo,
       assetTo: { symbol: 'ETH_EXCHANGE' } as TAssetInfo,
       feeAssetFromOrigin: undefined,
@@ -97,7 +97,7 @@ describe('getBestAmountOut', () => {
     vi.mocked(createExchangeInstance).mockReturnValue({} as ExchangeChain);
 
     const fakeAssets = {
-      assetFromOrigin: { symbol: 'BTC' } as TAssetInfo,
+      assetFromOrigin: undefined,
       assetFromExchange: { symbol: 'USD_EXCHANGE' } as TAssetInfo,
       assetTo: { symbol: 'EUR_EXCHANGE' } as TAssetInfo,
       feeAssetFromOrigin: undefined,
@@ -131,20 +131,20 @@ describe('getBestAmountOut', () => {
   });
 
   it.each([
-    { exchange: 'BifrostPolkadot', supportsExecute: false },
-    { exchange: 'AssetHubPolkadot', supportsExecute: true },
+    { from: 'Astar', exchange: 'BifrostPolkadot', isExecute: false, quotedAmount: 990n },
+    { from: 'Astar', exchange: 'AssetHubPolkadot', isExecute: true, quotedAmount: 1000n },
+    { from: 'Hydration', exchange: 'Hydration', isExecute: false, quotedAmount: 1000n },
   ] as const)(
-    'passes origin to the quote unless the swap runs as execute ($exchange)',
-    async ({ exchange, supportsExecute }) => {
-      const originApi = {};
+    'quotes the amount and swap type the swap will use ($from -> $exchange)',
+    async ({ from, exchange, isExecute, quotedAmount }) => {
       const assetFromOrigin = { symbol: 'DOT', decimals: 10 } as TAssetInfo;
       const getAmountOut = vi.fn().mockResolvedValue(200n);
 
-      vi.mocked(createChainClient).mockResolvedValue(originApi);
+      vi.mocked(createChainClient).mockResolvedValue({});
       vi.mocked(createExchangeInstance).mockReturnValue({
         chain: exchange,
         apiType: 'GENERIC',
-        supportsExecute,
+        supportsExecute: exchange !== 'BifrostPolkadot',
         getAmountOut,
       } as unknown as ExchangeChain);
       vi.mocked(resolveAssets).mockReturnValue({
@@ -157,19 +157,15 @@ describe('getBestAmountOut', () => {
 
       await getBestAmountOut({
         api: mockApi,
-        from: 'Astar',
+        from,
         exchange,
-        amount: 100n,
+        amount: 1000n,
         currencyFrom: { symbol: 'DOT' },
         currencyTo: { symbol: 'USDT' },
       });
 
       expect(getAmountOut).toHaveBeenCalledWith(
-        expect.objectContaining({
-          origin: supportsExecute
-            ? undefined
-            : { api: originApi, chain: 'Astar', assetFrom: assetFromOrigin },
-        }),
+        expect.objectContaining({ amount: quotedAmount, isExecute }),
       );
     },
   );

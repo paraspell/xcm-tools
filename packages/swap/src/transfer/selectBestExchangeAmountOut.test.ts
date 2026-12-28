@@ -31,6 +31,7 @@ describe('selectBestExchangeAmountOut', () => {
       getAmountOut: vi.fn().mockResolvedValue(300n),
       chain: 'dummyDex',
       exchangeChain: 'dummyExchange',
+      supportsExecute: true,
     } as unknown as ExchangeChain;
 
     vi.mocked(selectBestExchangeCommon).mockImplementation(
@@ -61,6 +62,7 @@ describe('selectBestExchangeAmountOut', () => {
         assetFrom: 'assetFrom',
         assetTo: 'assetTo',
         amount: BigInt(mockOptions.amount),
+        isExecute: true,
       }),
     );
   });

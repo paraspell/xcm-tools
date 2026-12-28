@@ -3,6 +3,7 @@ import { convertBuilderConfig, type WithApi } from '@paraspell/sdk-core';
 import type { TGetBestAmountOutOptions } from '../types';
 import { selectBestExchangeCommon } from './selectBestExchangeCommon';
 import { buildExchangeApiVariant } from './utils/buildExchangeApiVariant';
+import { isExecuteSwap } from './utils/swapExecute';
 
 export const selectBestExchangeAmountOut = async <
   TApi,
@@ -31,6 +32,7 @@ export const selectBestExchangeAmountOut = async <
         assetFrom: assetFromExchange,
         assetTo,
         amount: BigInt(parsedAmount),
+        isExecute: isExecuteSwap(dex, options),
       });
     },
   );

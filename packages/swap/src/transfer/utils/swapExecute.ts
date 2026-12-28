@@ -37,6 +37,7 @@ export const callDexAmountOut = <TApi, TRes, TSigner, TCustomChain extends strin
     api: options.exchange.api,
     assetFrom: options.exchange.assetFrom,
     assetTo: overrides.assetTo ?? options.exchange.assetTo,
+    isExecute: true,
     ...(overrides.slippagePct !== undefined && { slippagePct: overrides.slippagePct }),
   });
 
@@ -101,6 +102,9 @@ export const canUseExecuteTransfer = <TApi, TRes, TSigner, TCustomChain extends 
   dex: ExchangeChain,
   options: TSwapTransformedOptions<TApi, TRes, TSigner, TCustomChain>,
 ): boolean => Boolean(options.origin || options.destination) && dex.supportsExecute;
+
+export const isExecuteSwap = (dex: ExchangeChain, { from, to }: { from?: string; to?: string }) =>
+  dex.supportsExecute && [from, to].some((chain) => chain && chain !== dex.chain);
 
 export const isFilteredError = (error: unknown): boolean =>
   error instanceof DryRunFailedError &&

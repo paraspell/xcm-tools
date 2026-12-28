@@ -1,10 +1,10 @@
 import { createSdkContext } from '@galacticcouncil/sdk-next';
+import { PoolType } from '@galacticcouncil/sdk-next/pool';
 import type { TPapiApi } from '@paraspell/sdk';
 import type { TAssetInfo } from '@paraspell/sdk-core';
 import {
   AmountTooLowError,
   findNativeAssetInfoOrThrow,
-  formatUnits,
   getAssets,
   getNativeAssetSymbol,
   InvalidCurrencyError,
@@ -13,7 +13,7 @@ import {
 } from '@paraspell/sdk-core';
 import { parseUnits } from 'ethers-v6';
 
-import { DEST_FEE_BUFFER_PCT, FEE_BUFFER_PCT } from '../../consts';
+import { FEE_BUFFER_PCT } from '../../consts';
 import Logger from '../../Logger/Logger';
 import type {
   TDexConfigStored,
@@ -34,7 +34,7 @@ class HydrationExchange extends ExchangeChain<'PAPI'> {
     options: TPapiSwapOptions<TApi, TRes, TSigner, TCustomChain>,
     toDestTransactionFee: bigint,
   ): Promise<TSwapResult<TRes>> {
-    const { apiPapi, origin, assetFrom, assetTo, sender, slippagePct, amount } = options;
+    const { apiPapi, origin, assetFrom, assetTo, sender, slippagePct, amount, isExecute } = options;
 
     const sdk = await createSdkContext(apiPapi);
 
@@ -54,6 +54,8 @@ class HydrationExchange extends ExchangeChain<'PAPI'> {
         throw new InvalidCurrencyError("Currency to doesn't exist");
       }
 
+      if (isExecute) await tradeRouter.withFilter({ exclude: [PoolType.V3] });
+
       const tradeFee = await calculateFee(
         options,
         tradeRouter,
@@ -68,15 +70,13 @@ class HydrationExchange extends ExchangeChain<'PAPI'> {
 
       if (amountWithoutFee <= 0n) throw new AmountTooLowError();
 
-      const amountNormalized = formatUnits(amountWithoutFee, currencyFromInfo.decimals);
-
       Logger.log('Original amount', amount);
       Logger.log('Amount modified', amountWithoutFee);
 
       const trade = await tradeRouter.getBestSell(
         currencyFromInfo.id,
         currencyToInfo.id,
-        amountNormalized,
+        amountWithoutFee,
       );
 
       const substrateTx = await txBuilderFactory
@@ -138,7 +138,7 @@ class HydrationExchange extends ExchangeChain<'PAPI'> {
   async getAmountOut<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TPapiGetAmountOutOptions<TApi, TRes, TSigner, TCustomChain>,
   ): Promise<bigint> {
-    const { apiPapi, assetFrom, assetTo, amount, origin, slippagePct = '0' } = options;
+    const { apiPapi, assetFrom, assetTo, amount, slippagePct = '0', isExecute } = options;
     const sdk = await createSdkContext(apiPapi);
 
     const {
@@ -158,16 +158,10 @@ class HydrationExchange extends ExchangeChain<'PAPI'> {
         throw new InvalidCurrencyError("Currency to doesn't exist");
       }
 
-      const pctDestFee = origin ? DEST_FEE_BUFFER_PCT : 0;
-      const amountWithoutFee = padValueBy(amount, pctDestFee);
+      // XCM swaps use Hydration's on-chain routes, which do not include Uniswap V3 pools
+      if (isExecute) await tradeRouter.withFilter({ exclude: [PoolType.V3] });
 
-      const amountNormalized = formatUnits(amountWithoutFee, currencyFromInfo.decimals);
-
-      const trade = await tradeRouter.getBestSell(
-        currencyFromInfo.id,
-        currencyToInfo.id,
-        amountNormalized,
-      );
+      const trade = await tradeRouter.getBestSell(currencyFromInfo.id, currencyToInfo.id, amount);
 
       const amountOut = trade.amountOut;
 
