@@ -489,14 +489,10 @@ class PapiApi<TCustomChain extends string = never> extends PolkadotApi<
 
     const destParaId = extractDestParaId(forwardedXcms)
 
-    const USE_XCM_PAYMENT_API_CHAINS: TSubstrateChain[] = ['Astar']
-
     if (
       (this.hasXcmPaymentApiSupport(chain) &&
         result.value.local_xcm &&
-        (feeAsset ||
-          USE_XCM_PAYMENT_API_CHAINS.includes(chain) ||
-          (chain.startsWith('AssetHub') && destination === 'Ethereum'))) ||
+        (feeAsset || (chain.startsWith('AssetHub') && destination === 'Ethereum'))) ||
       resolvedFeeAsset.isCustomAsset
     ) {
       const overriddenWeight = !result.value.local_xcm

@@ -538,13 +538,10 @@ class DedotApi<TCustomChain extends string = never> extends PolkadotApi<
 
     const localXcm = resValue?.localXcm;
 
-    const USE_XCM_PAYMENT_API_CHAINS: TSubstrateChain[] = ["Astar"];
-
     if (
       (this.hasXcmPaymentApiSupport(chain) &&
         localXcm &&
         (feeAsset ||
-          USE_XCM_PAYMENT_API_CHAINS.includes(chain) ||
           (chain.startsWith("AssetHub") && destination === "Ethereum"))) ||
       resolvedFeeAsset.isCustomAsset
     ) {
