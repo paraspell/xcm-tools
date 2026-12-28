@@ -10,8 +10,8 @@ import type {
   TTransferBaseOptions
 } from '../../types'
 import { assertToIsString } from '../assertions'
-import { isConfig } from '../guards'
 import { executeWithSwap } from '../swap'
+import { abstractDecimals } from '../transfer'
 import { parseUnits } from '../unit'
 
 export const computeOverridenAmount = <TApi, TRes, TSigner, TCustomChain extends string = never>(
@@ -23,16 +23,10 @@ export const computeOverridenAmount = <TApi, TRes, TSigner, TCustomChain extends
 
   const amount = (options.currency as WithComplexAmount<TCurrencyCore>).amount
 
-  const { config } = api
-  if (!(isConfig(config) && config.abstractDecimals === false) && typeof amount !== 'bigint') {
-    const base = relative ? Number(amount) : 0
-    return Number(increaseAmount) + base
-  } else {
-    assertToIsString(to)
-    const asset = api.findAssetInfoOrThrow(from, currency, to)
-    const base = relative ? BigInt(amount) : 0n
-    return parseUnits(increaseAmount, asset.decimals) + base
-  }
+  assertToIsString(to)
+  const asset = api.findAssetInfoOrThrow(from, currency, to)
+  const base = relative ? abstractDecimals(amount, asset.decimals, api) : 0n
+  return parseUnits(increaseAmount, asset.decimals) + base
 }
 
 export const overrideTxAmount = async <TApi, TRes, TSigner, TCustomChain extends string = never>(

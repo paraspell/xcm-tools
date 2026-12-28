@@ -4,7 +4,6 @@ import type {
   TXcmFeeDetailWithForwardedXcm,
 } from '@paraspell/sdk-core';
 import {
-  applyDecimalAbstraction,
   assertCurrencyCore,
   DryRunFailedError,
   getOriginXcmFee,
@@ -13,6 +12,7 @@ import {
   isAssetEqual,
   isExternalChain,
   localizeLocation,
+  parseUnits,
   pickCompatibleXcmVersion,
   RoutingResolutionError,
 } from '@paraspell/sdk-core';
@@ -91,7 +91,7 @@ export const createSwapExecuteBuildTx =
   async (overrideAmount?: string) => {
     const amt =
       overrideAmount !== undefined
-        ? applyDecimalAbstraction(overrideAmount, options.exchange.assetFrom.decimals, true)
+        ? parseUnits(overrideAmount, options.exchange.assetFrom.decimals)
         : options.amount;
     const { tx } = await buildSwapExecuteTx(dex, options, { amount: amt, feeEstimation: true });
     return tx;

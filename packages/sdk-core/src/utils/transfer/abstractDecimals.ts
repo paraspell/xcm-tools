@@ -53,5 +53,13 @@ export const applyDecimalAbstraction = (
     return BigInt(strAmount)
   }
 
+  const [, fraction = ''] = strAmount.split('.')
+
+  if (Number(fraction.slice(decimals)) > 0) {
+    throw new NumberFormatError(
+      `Amount ${strAmount} exceeds the asset precision of ${decimals} decimals`
+    )
+  }
+
   return parseUnits(strAmount, decimals)
 }

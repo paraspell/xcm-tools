@@ -1,11 +1,6 @@
 import type { PolkadotApi, TAssetInfo } from '@paraspell/sdk-core';
-import {
-  AmountTooLowError,
-  applyDecimalAbstraction,
-  BatchMode,
-  getOriginXcmFee,
-} from '@paraspell/sdk-core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { AmountTooLowError, BatchMode, getOriginXcmFee } from '@paraspell/sdk-core';
+import { describe, expect, it, vi } from 'vitest';
 
 import type ExchangeChain from '../../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions, TTransformedOptions } from '../../types';
@@ -41,10 +36,6 @@ describe('getSwapFee', () => {
     unknown,
     unknown
   >;
-
-  beforeEach(() => {
-    vi.mocked(applyDecimalAbstraction).mockImplementation((amount) => BigInt(amount));
-  });
 
   it('returns fee detail and amountOut on success; passes buildTx factory', async () => {
     vi.mocked(createSwapTx).mockResolvedValue({
@@ -83,7 +74,7 @@ describe('getSwapFee', () => {
     });
   });
 
-  it('buildTx factory applies decimal abstraction on override and rebuilds tx', async () => {
+  it('buildTx factory parses the override in human units and rebuilds tx', async () => {
     vi.mocked(createSwapTx).mockResolvedValue({
       tx: 'tx0',
       amountOut: 150n,
@@ -102,11 +93,10 @@ describe('getSwapFee', () => {
 
     await buildTx('123');
 
-    expect(applyDecimalAbstraction).toHaveBeenCalledWith('123', 10, true);
     expect(createSwapTx).toHaveBeenCalledWith(
       exchange,
       expect.objectContaining({
-        amount: 123n,
+        amount: 1_230_000_000_000n,
       }),
       true,
     );

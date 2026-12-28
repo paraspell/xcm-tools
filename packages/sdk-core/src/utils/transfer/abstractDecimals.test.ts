@@ -21,6 +21,22 @@ describe('applyDecimalAbstraction', () => {
       expect(applyDecimalAbstraction(amount, 10, true)).toBe(expected)
     })
 
+    it.each<[TAmount, number, bigint]>([
+      ['3.00', 0, 3n],
+      ['1.50', 1, 15n]
+    ])('ignores trailing zeros of %s with %i decimals', (amount, decimals, expected) => {
+      expect(applyDecimalAbstraction(amount, decimals, true)).toBe(expected)
+    })
+
+    it.each<[TAmount, number]>([
+      ['0.4', 0],
+      [1.5, 0],
+      ['0.005', 2],
+      ['1.9999999', 6]
+    ])('throws NumberFormatError for %s with %i decimals', (amount, decimals) => {
+      expect(() => applyDecimalAbstraction(amount, decimals, true)).toThrow(NumberFormatError)
+    })
+
     it('leaves bigint amounts as raw units', () => {
       expect(applyDecimalAbstraction(15n, 10, true)).toBe(15n)
     })

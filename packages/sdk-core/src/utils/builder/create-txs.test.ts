@@ -1,4 +1,3 @@
-import type { TAssetInfo } from '@paraspell/assets'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { PolkadotApi } from '../../api'
@@ -11,10 +10,7 @@ import type {
   TSubstrateTransferOptions,
   TTransferBaseOptionsWithSender
 } from '../../types'
-import { assertToIsString } from '../assertions'
-import { isConfig } from '../guards'
 import { executeWithSwap } from '../swap'
-import { parseUnits } from '../unit'
 import {
   computeOverridenAmount,
   createTransferOrSwap,
@@ -25,15 +21,13 @@ import {
 
 vi.mock('@paraspell/assets')
 vi.mock('../assertions')
-vi.mock('../guards')
-vi.mock('../unit')
 vi.mock('../../transfer')
 vi.mock('../swap')
 
 const makeApi = (config: TBuilderConfig<unknown>) =>
   ({
     config,
-    findAssetInfoOrThrow: vi.fn()
+    findAssetInfoOrThrow: vi.fn(() => ({ decimals: 10 }))
   }) as unknown as PolkadotApi<unknown, unknown, unknown>
 
 const baseOptions = {
@@ -46,75 +40,42 @@ const baseOptions = {
 } as TCreateTxsOptions<unknown, unknown, unknown>
 
 describe('computeOverridenAmount', () => {
-  it('adds increase (as BigInt) when config.abstractDecimals is true', () => {
-    const options = { ...baseOptions, api: makeApi({ abstractDecimals: true }) }
-    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
-    vi.mocked(isConfig).mockReturnValue(true)
+  it('adds the increase to a human-readable amount without float errors', () => {
+    const options = {
+      ...baseOptions,
+      api: makeApi({ abstractDecimals: true }),
+      currency: { symbol: 'DOT', amount: '7.6606' }
+    }
 
-    const out = computeOverridenAmount(options, '100')
-    expect(out).toBe(223) // 123 + 100
-    expect(assertToIsString).not.toHaveBeenCalled()
-    expect(findAssetInfoOrThrowSpy).not.toHaveBeenCalled()
-    expect(parseUnits).not.toHaveBeenCalled()
+    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
+
+    expect(computeOverridenAmount(options, '1')).toBe(86_606_000_000n)
+    expect(findAssetInfoOrThrowSpy).toHaveBeenCalledWith('Acala', options.currency, 'Hydration')
   })
 
-  it('uses findAssetInfoOrThrow + parseUnits (increase) and adds to current amount when abstractDecimals is false', () => {
+  it('adds the increase to a raw amount when abstractDecimals is false', () => {
     const options = { ...baseOptions, api: makeApi({ abstractDecimals: false }) }
-    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
-    vi.mocked(isConfig).mockReturnValue(true)
-    findAssetInfoOrThrowSpy.mockReturnValue({ decimals: 12 } as TAssetInfo)
-    vi.mocked(parseUnits).mockReturnValue(999n)
 
-    const out = computeOverridenAmount(options, '100')
-    expect(assertToIsString).toHaveBeenCalledWith('Hydration')
-    expect(findAssetInfoOrThrowSpy).toHaveBeenCalledWith('Acala', options.currency, 'Hydration')
-    expect(parseUnits).toHaveBeenCalledWith('100', 12)
-    expect(out).toBe(1122n) // 999n + 123n
+    expect(computeOverridenAmount(options, '100')).toBe(1_000_000_000_123n)
   })
 
   it('treats non-config objects as supporting abstractDecimals by default', () => {
-    const options = { ...baseOptions, api: makeApi({}) }
-    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
-    vi.mocked(isConfig).mockReturnValue(false)
-
-    const out = computeOverridenAmount(options, '7')
-    expect(out).toBe(130) // 123 + 7
-    expect(assertToIsString).not.toHaveBeenCalled()
-    expect(findAssetInfoOrThrowSpy).not.toHaveBeenCalled()
-    expect(parseUnits).not.toHaveBeenCalled()
+    expect(computeOverridenAmount(baseOptions, '7')).toBe(1_300_000_000_000n)
   })
 
-  it('when relative=false with abstractDecimals=true, ignores existing amount and returns only the increase (number path)', () => {
-    const options = { ...baseOptions, api: makeApi({ abstractDecimals: true }) }
-    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
-    vi.mocked(isConfig).mockReturnValue(true)
+  it.each([true, false])(
+    'returns only the increase when relative=false and abstractDecimals=%s',
+    abstractDecimals => {
+      const options = { ...baseOptions, api: makeApi({ abstractDecimals }) }
 
-    const out = computeOverridenAmount(options, '100', /* relative */ false)
-    expect(out).toBe(100) // not 223
-    expect(assertToIsString).not.toHaveBeenCalled()
-    expect(findAssetInfoOrThrowSpy).not.toHaveBeenCalled()
-    expect(parseUnits).not.toHaveBeenCalled()
-  })
-
-  it('when relative=false with abstractDecimals=false, ignores existing amount and returns only the parsed increase (bigint path)', () => {
-    const options = { ...baseOptions, api: makeApi({ abstractDecimals: false }) }
-    const findAssetInfoOrThrowSpy = vi.spyOn(options.api, 'findAssetInfoOrThrow')
-    vi.mocked(isConfig).mockReturnValue(true)
-    findAssetInfoOrThrowSpy.mockReturnValue({ decimals: 12 } as TAssetInfo)
-    vi.mocked(parseUnits).mockReturnValue(999n)
-
-    const out = computeOverridenAmount(options, '100', /* relative */ false)
-    expect(assertToIsString).toHaveBeenCalledWith('Hydration')
-    expect(findAssetInfoOrThrowSpy).toHaveBeenCalledWith('Acala', options.currency, 'Hydration')
-    expect(parseUnits).toHaveBeenCalledWith('100', 12)
-    expect(out).toBe(999n) // not 1122n
-  })
+      expect(computeOverridenAmount(options, '100', false)).toBe(1_000_000_000_000n)
+    }
+  )
 })
 
 describe('overrideTxAmount', () => {
   it('calls builder.currency with overridden SUM(amount + increase) and builds tx', async () => {
     const options = { ...baseOptions, api: makeApi({ abstractDecimals: true }) }
-    vi.mocked(isConfig).mockReturnValue(true)
 
     const builtTx = { kind: 'tx' }
     const builder = {
@@ -133,7 +94,7 @@ describe('overrideTxAmount', () => {
 
     expect(currencySpy).toHaveBeenCalledWith(
       expect.objectContaining({
-        amount: 173 // 123 + 50
+        amount: 1_730_000_000_000n // 123 + 50
       })
     )
     expect(out).toBe(builtTx)
@@ -161,7 +122,6 @@ describe('createTx', () => {
 
   it('when amount is provided, uses override path and builds once', async () => {
     const options = { ...baseOptions, api: makeApi({ abstractDecimals: true }) }
-    vi.mocked(isConfig).mockReturnValue(true)
 
     const tx = { kind: 'overrideTx' }
     const currency = vi.fn().mockReturnThis()
@@ -176,7 +136,7 @@ describe('createTx', () => {
     const res = await createTxOverrideAmount(options, builder, '200')
 
     expect(currency).toHaveBeenCalledWith(
-      expect.objectContaining({ amount: 323 }) // 123 + 200
+      expect.objectContaining({ amount: 3_230_000_000_000n }) // 123 + 200
     )
     expect(buildInternal).toHaveBeenCalledTimes(1)
     expect(res).toBe(tx)

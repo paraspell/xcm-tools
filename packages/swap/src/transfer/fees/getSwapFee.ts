@@ -1,10 +1,5 @@
 import type { TConditionalXcmFeeDetail } from '@paraspell/sdk-core';
-import {
-  AmountTooLowError,
-  applyDecimalAbstraction,
-  BatchMode,
-  getOriginXcmFee,
-} from '@paraspell/sdk-core';
+import { AmountTooLowError, BatchMode, getOriginXcmFee, parseUnits } from '@paraspell/sdk-core';
 
 import type ExchangeChain from '../../exchanges/ExchangeChain';
 import type { TBuildTransactionsOptions, TTransformedOptions } from '../../types';
@@ -48,9 +43,7 @@ export const getSwapFee = async <
   const buildTx = async (overrideAmount?: string) => {
     const txOptions = {
       ...options,
-      ...(overrideAmount
-        ? { amount: applyDecimalAbstraction(overrideAmount, assetFrom.decimals, true) }
-        : {}),
+      ...(overrideAmount ? { amount: parseUnits(overrideAmount, assetFrom.decimals) } : {}),
     };
     const { tx, amountOut } = await createSwapTx(exchange, txOptions, isForFeeEstimation);
     if (!destination) return tx;
