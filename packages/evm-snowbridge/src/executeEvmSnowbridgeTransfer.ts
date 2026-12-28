@@ -13,6 +13,7 @@ export const executeEvmSnowbridgeTransfer = async <
   api,
   signer,
   recipient,
+  from,
   to,
   currency
 }: TEvmTransferOptions<TApi, TRes, TSigner, TCustomChain>): Promise<string> => {
@@ -33,7 +34,7 @@ export const executeEvmSnowbridgeTransfer = async <
   const { tx, sender } = await buildSnowbridgeTransfer(
     {
       api,
-      from: 'Ethereum',
+      from,
       to,
       currency,
       recipient,
