@@ -4,7 +4,6 @@ import {
   assertHasId,
   DEFAULT_TTL_MS,
   findAssetInfoOrThrow,
-  getParaId,
   RoutingResolutionError,
   UnsupportedOperationError
 } from '@paraspell/sdk-core'
@@ -86,10 +85,10 @@ describe('buildSnowbridgeTransfer', () => {
 
     vi.mocked(findAssetInfoOrThrow).mockReturnValue(ethAsset)
     vi.mocked(abstractDecimals).mockReturnValue(1_000n)
-    vi.mocked(getParaId).mockReturnValue(1000)
 
     vi.mocked(bridgeInfoFor).mockReturnValue({
-      environment: { ethChainId: 1 }
+      environment: { ethChainId: 1 },
+      registry: { ethChainId: 1, relaychain: { tokenSymbols: 'DOT' } }
     } as unknown as BridgeInfo)
     vi.mocked(createEnvironment).mockReturnValue({ ethChainId: 1 } as Environment)
 
@@ -104,6 +103,17 @@ describe('buildSnowbridgeTransfer', () => {
     await expect(
       buildSnowbridgeTransfer(baseOptions({ currency: [] }), publicClient)
     ).rejects.toThrow(UnsupportedOperationError)
+  })
+
+  it.each([
+    ['Ethereum', 'AssetHubPaseo'],
+    ['Ethereum', 'AssetHubKusama'],
+    ['EthereumTestnet', 'AssetHubPolkadot']
+  ] as const)('rejects %s to %s before connecting', async (from, to) => {
+    await expect(buildSnowbridgeTransfer(baseOptions({ from, to }))).rejects.toThrow(
+      UnsupportedOperationError
+    )
+    expect(leaseClient).not.toHaveBeenCalled()
   })
 
   it('returns prepared tx and Snowbridge sender on success', async () => {

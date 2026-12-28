@@ -5,6 +5,7 @@ import {
   DEFAULT_TTL_MS,
   findAssetInfoOrThrow,
   getParaId,
+  getRelayChainSymbol,
   RoutingResolutionError,
   UnsupportedOperationError
 } from '@paraspell/sdk-core'
@@ -24,6 +25,7 @@ export const buildSnowbridgeTransfer = async <
 >(
   {
     api,
+    from,
     to,
     currency,
     recipient,
@@ -41,6 +43,12 @@ export const buildSnowbridgeTransfer = async <
   const amount = abstractDecimals(currency.amount, ethAsset.decimals, api)
 
   const info = bridgeInfoFor('polkadot_mainnet')
+  const { ethChainId, relaychain } = info.registry
+
+  if (getParaId(from) !== ethChainId || getRelayChainSymbol(to) !== relaychain.tokenSymbols) {
+    throw new UnsupportedOperationError(`Transfers from ${from} to ${to} are not supported.`)
+  }
+
   const environment = createEnvironment(info.environment)
   const snowbridgeApi = new SnowbridgeApi({
     info: { ...info, environment },
