@@ -83,15 +83,13 @@ class BifrostExchange extends ExchangeChain<'PJS'> {
   async getAmountOut<TApi, TRes, TSigner, TCustomChain extends string = never>(
     options: TPjsGetAmountOutOptions<TApi, TRes, TSigner, TCustomChain>,
   ): Promise<bigint> {
-    const { apiPjs, assetFrom, assetTo, amount, origin } = options;
-
-    const amountWithoutFee = padValueBy(amount, origin ? DEST_FEE_BUFFER_PCT : 0);
+    const { apiPjs, assetFrom, assetTo, amount } = options;
 
     const { amountOut } = await this.findBestTrade(
       apiPjs,
       assetFrom.symbol,
       assetTo.symbol,
-      amountWithoutFee,
+      amount,
     );
 
     return amountOut;

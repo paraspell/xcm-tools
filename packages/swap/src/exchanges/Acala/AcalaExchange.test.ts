@@ -206,7 +206,7 @@ describe('AcalaExchange', () => {
       amount: 100n,
     } as TPjsSwapOptions<unknown, unknown, unknown>;
 
-    it('should return the amountOut with fee deducted', async () => {
+    it('should return the amountOut', async () => {
       const result = await chain.getAmountOut(baseSwapOptions);
       expect(result).toBe(42000000000000n);
     });
