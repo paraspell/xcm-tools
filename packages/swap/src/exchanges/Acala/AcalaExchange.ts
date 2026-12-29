@@ -56,6 +56,7 @@ class AcalaExchange extends ExchangeChain<'PJS'> {
       wallet,
       providers: [acalaDex],
     });
+    await dex.isReady;
 
     const swapFee = await calculateAcalaSwapFee(dex, wallet, fromToken, toToken, options);
 
@@ -141,6 +142,7 @@ class AcalaExchange extends ExchangeChain<'PJS'> {
       wallet,
       providers: [acalaDex],
     });
+    await dex.isReady;
 
     const tradeResult = await firstValueFrom(
       dex.swap({

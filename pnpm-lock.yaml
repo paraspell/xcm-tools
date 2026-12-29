@@ -1147,6 +1147,9 @@ importers:
       '@acala-network/sdk-swap':
         specifier: 4.1.15
         version: 4.1.15(@acala-network/api@6.3.0(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)))(@acala-network/eth-providers@2.10.0(@acala-network/api@6.3.0(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)))(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10))(@polkadot/util-crypto@13.5.9(@polkadot/util@14.0.3))(bufferutil@4.2.0)(utf-8-validate@5.0.10))(@acala-network/types@6.3.0(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)))(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10))(debug@4.4.3(supports-color@10.2.2))(ethers@5.8.0(bufferutil@4.2.0)(utf-8-validate@5.0.10))
+      '@acala-network/types':
+        specifier: ^6.3.0
+        version: 6.3.0(@polkadot/api@17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10))
       '@crypto-dex-sdk/amm':
         specifier: ^0.1.7
         version: 0.1.7(bufferutil@4.2.0)(react-dom@19.0.0(react@19.3.1))(react@19.3.1)(utf-8-validate@5.0.10)
@@ -1168,12 +1171,18 @@ importers:
       '@crypto-dex-sdk/token-lists':
         specifier: ^0.1.7
         version: 0.1.7(@crypto-dex-sdk/currency@0.1.7(react-dom@19.0.0(react@19.3.1))(react@19.3.1))(@crypto-dex-sdk/format@0.1.7)(@crypto-dex-sdk/math@0.1.7)(@ethersproject/address@5.8.0)
+      '@galacticcouncil/common':
+        specifier: ^1.2.0
+        version: 1.2.0(polkadot-api@3.3.0(bufferutil@4.2.0)(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)(utf-8-validate@5.0.10))(rxjs@7.8.2)
       '@galacticcouncil/descriptors':
         specifier: ^2.11.0
         version: 2.11.0
       '@galacticcouncil/sdk-next':
         specifier: ^2.7.0
         version: 2.7.0(@galacticcouncil/common@1.2.0(polkadot-api@3.3.0(bufferutil@4.2.0)(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)(utf-8-validate@5.0.10))(rxjs@7.8.2))(@galacticcouncil/descriptors@2.11.0)(polkadot-api@3.3.0(bufferutil@4.2.0)(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)(utf-8-validate@5.0.10))(rxjs@7.8.2)(viem@2.58.8(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@5.0.10)(zod@4.6.7))
+      '@paraspell/descriptors':
+        specifier: workspace:*
+        version: link:../descriptors
       '@paraspell/sdk':
         specifier: workspace:*
         version: link:../sdk
@@ -1188,6 +1197,12 @@ importers:
         version: link:../sdk-pjs
       '@polkadot/api':
         specifier: 17.0.2
+        version: 17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@polkadot/api-base':
+        specifier: ^17.0.2
+        version: 17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)
+      '@polkadot/rpc-core':
+        specifier: ^17.0.2
         version: 17.0.2(bufferutil@4.2.0)(utf-8-validate@5.0.10)
       '@polkadot/types':
         specifier: 17.0.2

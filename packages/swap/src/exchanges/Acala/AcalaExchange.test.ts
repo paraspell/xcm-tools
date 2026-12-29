@@ -67,7 +67,12 @@ vi.mock('@acala-network/sdk-swap', () => ({
   AcalaDex: vi.fn(),
   AggregateDex: vi.fn(
     class {
-      swap = swapMock;
+      swap: () => unknown = () => {
+        throw new Error('No Trading Path');
+      };
+      isReady = Promise.resolve().then(() => {
+        this.swap = swapMock;
+      });
       getTradingTx = vi.fn().mockImplementation(() => ({}));
     },
   ),
