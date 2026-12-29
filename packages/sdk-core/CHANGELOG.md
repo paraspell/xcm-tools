@@ -1,5 +1,18 @@
 # Changelog
 
+## [14.7.2](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.7.1...sdk-core-v14.7.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **sdk-core,swap:** Fix over-precise amounts silently rounded 🔧 ([68de08b](https://github.com/paraspell/xcm-tools/commit/68de08bfae8b31f5264eb9fe83940098a11ee8d0)), refs [#2320](https://github.com/paraspell/xcm-tools/issues/2320)
+* **sdk-core:** Fix transact silently dropped on XTokens chains 🔧 ([e278fe4](https://github.com/paraspell/xcm-tools/commit/e278fe478393fa05ec2fd79c0d27991efa52db0f)), refs [#2344](https://github.com/paraspell/xcm-tools/issues/2344)
+
+
+### Build System
+
+* Perform a monthly check 🪄 ([66b480b](https://github.com/paraspell/xcm-tools/commit/66b480bc775934b465913d044b9283a4d7301613))
+
 ## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-core-v14.7.0...sdk-core-v14.7.1) (2026-12-25)
 
 

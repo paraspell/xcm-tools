@@ -1,5 +1,17 @@
 # Changelog
 
+## [14.7.2](https://github.com/paraspell/xcm-tools/compare/sdk-v14.7.1...sdk-v14.7.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **sdk,sdk-dedot:** Fix incorrect Astar origin fee 🔧 ([bdb4c62](https://github.com/paraspell/xcm-tools/commit/bdb4c62aafbe225426fb6112cf1f0c35ece62ae2)), refs [#2315](https://github.com/paraspell/xcm-tools/issues/2315)
+
+
+### Build System
+
+* Perform a monthly check 🪄 ([66b480b](https://github.com/paraspell/xcm-tools/commit/66b480bc775934b465913d044b9283a4d7301613))
+
 ## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-v14.7.0...sdk-v14.7.1) (2026-12-25)
 
 

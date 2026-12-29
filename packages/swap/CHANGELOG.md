@@ -1,5 +1,19 @@
 # Changelog
 
+## [14.7.2](https://github.com/paraspell/xcm-tools/compare/swap-v14.7.1...swap-v14.7.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **sdk-core,swap:** Fix over-precise amounts silently rounded 🔧 ([68de08b](https://github.com/paraspell/xcm-tools/commit/68de08bfae8b31f5264eb9fe83940098a11ee8d0)), refs [#2320](https://github.com/paraspell/xcm-tools/issues/2320)
+* **swap:** Fix Hydration quotes not matching swap execution 🔧 ([60ffdec](https://github.com/paraspell/xcm-tools/commit/60ffdecac235bba300fe1ee50927f41cb9771727)), refs [#2321](https://github.com/paraspell/xcm-tools/issues/2321)
+* **swap:** Fix swap extension crashing on npm and Yarn installs 🔧 ([8488c27](https://github.com/paraspell/xcm-tools/commit/8488c277eabc8ecbb734ab4ceda49e4aa04a30b5))
+
+
+### Build System
+
+* Perform a monthly check 🪄 ([66b480b](https://github.com/paraspell/xcm-tools/commit/66b480bc775934b465913d044b9283a4d7301613))
+
 ## [14.7.1](https://github.com/paraspell/xcm-tools/compare/swap-v14.7.0...swap-v14.7.1) (2026-12-25)
 
 
