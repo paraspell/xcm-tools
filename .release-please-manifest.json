@@ -1,5 +1,5 @@
 {
-  "packages/xcm-analyser": "3.5.1",
+  "packages/xcm-analyser": "3.5.2",
   "packages/swap": "14.7.2",
   "packages/evm": "14.7.2",
   "packages/evm-snowbridge": "14.7.2",
