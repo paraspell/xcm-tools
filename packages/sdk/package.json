@@ -36,33 +36,33 @@
     "test:e2e:chopsticks": "vitest run --config ./vitest.config.chopsticks.e2e.ts"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0",
+    "@noble/hashes": "^2.5.1",
     "@paraspell/sdk-core": "workspace:*",
-    "@polkadot-api/signers-common": "^0.4.0",
-    "@polkadot-api/substrate-bindings": "^0.21.2",
-    "@polkadot-labs/hdkd": "^0.0.32",
-    "@polkadot-labs/hdkd-helpers": "^0.0.34",
-    "viem": "^2.58.8"
+    "@polkadot-api/signers-common": "^0.4.2",
+    "@polkadot-api/substrate-bindings": "^0.21.4",
+    "@polkadot-labs/hdkd": "^0.0.34",
+    "@polkadot-labs/hdkd-helpers": "^0.0.37",
+    "viem": "^2.58.16"
   },
   "peerDependencies": {
     "@paraspell/descriptors": "workspace:*",
     "polkadot-api": ">= 3 < 4"
   },
   "devDependencies": {
-    "@acala-network/chopsticks": "^1.6.4",
-    "@babel/plugin-syntax-import-attributes": "^7.29.7",
-    "@babel/preset-env": "^7.29.14",
+    "@acala-network/chopsticks": "^1.6.5",
+    "@babel/plugin-syntax-import-attributes": "^7.29.17",
+    "@babel/preset-env": "^7.29.20",
     "@codecov/rollup-plugin": "^2.0.1",
-    "@noble/curves": "^2.4.0",
-    "@rollup/plugin-babel": "^7.1.0",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-typescript": "^12.3.1",
-    "@scure/bip32": "^2.4.0",
-    "@scure/bip39": "^2.4.0",
+    "@noble/curves": "^2.5.2",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-json": "^6.2.0",
+    "@rollup/plugin-typescript": "^12.4.0",
+    "@scure/bip32": "^2.5.0",
+    "@scure/bip39": "^2.5.0",
     "@vitest/coverage-v8": "^5.1.2",
     "dotenv": "^18.0.10",
-    "polkadot-api": "^3.3.0",
-    "rollup": "^4.68.8",
+    "polkadot-api": "^3.3.2",
+    "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1"
   }
 }
