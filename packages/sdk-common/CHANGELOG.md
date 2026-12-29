@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.7.2](https://github.com/paraspell/xcm-tools/compare/sdk-common-v14.7.1...sdk-common-v14.7.2) (2026-12-29)
+
+
+### Build System
+
+* Perform a monthly check 🪄 ([66b480b](https://github.com/paraspell/xcm-tools/commit/66b480bc775934b465913d044b9283a4d7301613))
+
 ## [14.7.1](https://github.com/paraspell/xcm-tools/compare/sdk-common-v14.7.0...sdk-common-v14.7.1) (2026-12-25)
 
 
