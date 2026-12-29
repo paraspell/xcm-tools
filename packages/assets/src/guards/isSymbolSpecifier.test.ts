@@ -31,13 +31,11 @@ describe('isSymbolSpecifier', () => {
 
   it('should return false for a non-object input (e.g., string)', () => {
     const nonObjectInput = 'TEST'
-
-    expect(isSymbolSpecifier(nonObjectInput as TCurrencySymbolValue)).toBe(false)
+    expect(isSymbolSpecifier(nonObjectInput)).toBe(false)
   })
 
   it('should return false for a non-object input (e.g., number)', () => {
     const nonObjectInput = 123
-
     expect(isSymbolSpecifier(nonObjectInput as unknown as TCurrencySymbolValue)).toBe(false)
   })
 })

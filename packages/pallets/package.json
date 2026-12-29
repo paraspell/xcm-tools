@@ -37,16 +37,16 @@
     "@paraspell/sdk-common": "workspace:*"
   },
   "devDependencies": {
-    "@babel/plugin-syntax-import-attributes": "^7.29.7",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/plugin-syntax-import-attributes": "^7.29.17",
+    "@babel/preset-env": "^7.29.20",
     "@codecov/rollup-plugin": "^2.0.1",
-    "@rollup/plugin-babel": "^7.1.0",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-typescript": "^12.3.1",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-json": "^6.2.0",
+    "@rollup/plugin-typescript": "^12.4.0",
     "@vitest/coverage-v8": "^5.1.2",
     "dotenv": "^18.0.10",
-    "rollup": "^4.68.8",
+    "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }

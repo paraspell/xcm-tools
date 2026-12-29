@@ -14,7 +14,6 @@ allowBuilds:
   "@apollo/protobufjs": true
   "@parcel/watcher": true
   "@prisma/engines": true
-  "@sentry/cli": true
   "@sentry/node-cpu-profiler": true
   "@swc/core": true
   "@tsparticles/engine": true

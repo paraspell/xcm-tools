@@ -14,6 +14,8 @@ const PAPI_CONSOLE_POLKADOT_URL =
 
 const PAPI_CONSOLE_CHAINS: TSubstrateChain[] = ['Hydration']
 
+const EXCLUDED_ENDPOINT_HOSTS = ['interweb-it.com']
+
 const overrides: Partial<Record<TSubstrateChain, TProviderEntry[]>> = {
   Peaq: [
     {
@@ -206,7 +208,9 @@ export const fetchRpcEndpoints = async (): Promise<void> => {
       obj[chain.chain] = {
         ...config,
         relayChain: undefined,
-        providers: mergedProviders
+        providers: mergedProviders.filter(
+          ({ endpoint }) => !EXCLUDED_ENDPOINT_HOSTS.some(host => endpoint.includes(host))
+        )
       }
     }
   })

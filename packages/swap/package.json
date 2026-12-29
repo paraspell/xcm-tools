@@ -51,8 +51,8 @@
     "@crypto-dex-sdk/parachains-bifrost": "^0.1.7",
     "@crypto-dex-sdk/token-lists": "^0.1.7",
     "@galacticcouncil/common": "^1.2.0",
-    "@galacticcouncil/descriptors": "^2.11.0",
-    "@galacticcouncil/sdk-next": "^2.7.0",
+    "@galacticcouncil/descriptors": "^2.12.0",
+    "@galacticcouncil/sdk-next": "^3.1.0",
     "@paraspell/descriptors": "workspace:*",
     "@paraspell/sdk": "workspace:*",
     "@paraspell/sdk-common": "workspace:*",
@@ -65,22 +65,22 @@
     "@polkadot/util": "^14.0.3",
     "@zenlink-types/bifrost": "^1.7.7",
     "ethers": "^5.8.0",
-    "ethers-v6": "npm:ethers@6.17.0",
-    "polkadot-api": "^3.3.0",
+    "ethers-v6": "npm:ethers@6.18.0",
+    "polkadot-api": "^3.3.2",
     "react": "^19.3.1",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@babel/plugin-syntax-import-attributes": "^7.29.7",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/plugin-syntax-import-attributes": "^7.29.17",
+    "@babel/preset-env": "^7.29.20",
     "@codecov/rollup-plugin": "^2.0.1",
-    "@rollup/plugin-babel": "^7.1.0",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-typescript": "^12.3.1",
+    "@rollup/plugin-babel": "^7.2.1",
+    "@rollup/plugin-json": "^6.2.0",
+    "@rollup/plugin-typescript": "^12.4.0",
     "@vitest/coverage-v8": "^5.1.2",
     "dotenv": "^18.0.10",
-    "rollup": "^4.68.8",
+    "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }

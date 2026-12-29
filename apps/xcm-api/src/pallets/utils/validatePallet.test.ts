@@ -16,13 +16,13 @@ vi.mock('@paraspell/sdk', async (importOriginal) => {
 describe('validatePallet', () => {
   it('should return the pallet if it is supported', () => {
     const validPallet = 'System';
-    expect(PALLETS.includes(validPallet as TPallet)).toBe(true);
+    expect(PALLETS.includes(validPallet)).toBe(true);
     expect(validatePallet(validPallet)).toBe(validPallet);
   });
 
   it('should return another supported pallet', () => {
     const validPallet = 'Assets';
-    expect(PALLETS.includes(validPallet as TPallet)).toBe(true);
+    expect(PALLETS.includes(validPallet)).toBe(true);
     expect(validatePallet(validPallet)).toBe(validPallet);
   });
 
