@@ -78,7 +78,7 @@ export const createSwapBuilder = <TApi, TRes, TSigner, TCustomChain extends stri
     to,
     currency,
     feeAsset,
-    swapOptions: { currencyTo, evmSenderAddress, exchange, slippage, onStatusChange },
+    swapOptions: { currencyTo, evmSenderAddress, evmSigner, exchange, slippage, onStatusChange },
     sender,
     recipient: address
   } = options
@@ -101,6 +101,7 @@ export const createSwapBuilder = <TApi, TRes, TSigner, TCustomChain extends stri
     .amount(currency.amount)
     .sender(sender)
     .evmSenderAddress(evmSenderAddress)
+    .evmSigner(evmSigner)
     .recipient(address)
     .slippagePct(slippage?.toString() ?? DEFAULT_SWAP_SLIPPAGE.toString())
 

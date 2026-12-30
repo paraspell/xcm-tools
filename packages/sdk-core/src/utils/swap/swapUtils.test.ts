@@ -29,6 +29,7 @@ const mockBuilderInstance = {
   amount: vi.fn().mockReturnThis(),
   sender: vi.fn().mockReturnThis(),
   evmSenderAddress: vi.fn().mockReturnThis(),
+  evmSigner: vi.fn().mockReturnThis(),
   recipient: vi.fn().mockReturnThis(),
   slippagePct: vi.fn().mockReturnThis(),
   onStatusChange: vi.fn().mockReturnThis(),
@@ -169,6 +170,22 @@ describe('swapUtils', () => {
 
       expect(mockBuilderInstance.evmSenderAddress).toHaveBeenCalledWith('0xabc123')
       expect(mockBuilderInstance.slippagePct).toHaveBeenCalledWith('2')
+    })
+
+    it('should pass evmSigner to SwapBuilder when provided', () => {
+      const evmSigner = { publicKey: new Uint8Array(20), signTx: vi.fn() }
+      const options = createBaseOptions({
+        swapOptions: {
+          currencyTo: { symbol: 'GLMR' },
+          exchange: undefined,
+          evmSenderAddress: '0xabc123',
+          evmSigner
+        } as TTransferOptionsWithSwap<Api, Res, Signer>['swapOptions']
+      })
+
+      createSwapBuilder(options)
+
+      expect(mockBuilderInstance.evmSigner).toHaveBeenCalledWith(evmSigner)
     })
 
     it('should pass api to SwapBuilder', () => {
