@@ -18,7 +18,7 @@ describe('Relaychain', () => {
     const api = {
       getNativeAssetSymbol: vi.fn().mockReturnValue('DOT')
     } as unknown as PolkadotApi<unknown, unknown, unknown>
-    const asset = { symbol: 'DOT' } as TAssetInfo
+    const asset = { symbol: 'DOT', isNative: true } as TAssetInfo
     const palletGetBalance = vi.fn().mockResolvedValueOnce(55n)
     vi.mocked(getPalletInstance).mockReturnValueOnce({
       getBalance: palletGetBalance
